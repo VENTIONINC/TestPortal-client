@@ -1,0 +1,37 @@
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  s_d7d61ee25bf31b::t_266f5708e4b4a7 101,129-133,165-166,236-239,260,264-265,283-285
+  s_726f9b20b0ad01::t_28d93b205c514c 4,17-28
+src/__tests__/components/test-scenarios/TestScenarioCatalogBoundary.test.tsx
+  s_d7d61ee25bf31b::t_2f71d5d4c0ba17 140
+  s_726f9b20b0ad01::t_14bb00277af23a 4,19-26
+src/__tests__/components/manual-test-runs/RunKeyStartDialog.test.tsx
+  s_726f9b20b0ad01::t_b14cb3f7049c80 106,108,110,140,142
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_726f9b20b0ad01::t_9d4c7ca2772526 4,23-30,179,181,204
+src/__tests__/setup.ts
+  s_726f9b20b0ad01::t_65ef0f2b41f71c 8-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "df3eebcf6676ab24279a23bbf34d94ddbb5b4aec",
+  "prompts": {},
+  "sessions": {
+    "s_726f9b20b0ad01": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a15f04-5534-79b0-8f84-b8210de8708d",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_d7d61ee25bf31b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a06180-e00b-7cb0-8078-4e134a9dbe3c",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}
