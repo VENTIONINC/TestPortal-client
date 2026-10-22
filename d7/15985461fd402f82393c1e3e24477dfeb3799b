@@ -1,0 +1,19 @@
+src/components/test-scenarios/containers/TestSuiteAddScenariosDialogContainer.tsx
+  s_ed88a71855f684::t_09662087c5e881 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "d715985461fd402f82393c1e3e24477dfeb3799b",
+  "prompts": {},
+  "sessions": {
+    "s_ed88a71855f684": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a16274-708e-7500-a46e-a47482912880",
+        "model": "gpt-5.6-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
