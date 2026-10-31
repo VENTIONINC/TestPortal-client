@@ -1,0 +1,48 @@
+src/components/test-scenarios/components/TestSuiteAddScenariosDialogView.tsx
+  h_fb7eb706e816d1 80,101-103,105-107,109-118,122-124,130-134,146-148,152-160,174-182,192-194,206-210,213-222
+src/__tests__/components/results/assign-issue-modal/AssignIssueModalEvidenceTabs.test.tsx
+  h_fb7eb706e816d1 106
+src/__tests__/components/results/assign-issue-modal/AssignIssueModalManagement.test.tsx
+  h_fb7eb706e816d1 139
+src/__tests__/components/results/assign-issue-modal/ResultRelatedScenarios.test.tsx
+  h_fb7eb706e816d1 239,372
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  h_fb7eb706e816d1 228,645,651
+  h_fb7eb706e816d1 362-389,391-399,404,413-426
+src/redux/apis/generatedScenarioManagementApi.ts
+  s_02c960561cd5ec::t_6aa8efe7f1984f 206
+src/components/results/assign-issue-modal/ResultRelatedScenarios.tsx
+  h_fb7eb706e816d1 83-92,96-103,105-107,112-115,117-130,132-134,136-143,158-161,163-178,182-191
+src/redux/apis/generatedApi.ts
+  s_02c960561cd5ec::t_fbe02c579c18f7 1930,1961
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  h_fb7eb706e816d1 39,1887,2269-2317,2319
+  h_fb7eb706e816d1 28,116-118,682-799,1101,1892-1893,1912,1917-1918
+docs/TEST_SCENARIO_ORGANIZATION.md
+  s_02c960561cd5ec::t_24d3f08b2dd455 5
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  s_02c960561cd5ec::t_83415be759654f 148-158,437
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  h_fb7eb706e816d1 238,251,470,549-550
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "64a784c02ed78227f5a3720fd94e366d60b3a08e",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  },
+  "sessions": {
+    "s_02c960561cd5ec": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a18d09-8cd5-7720-89b0-c89db197d0e3",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
