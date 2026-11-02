@@ -1,0 +1,63 @@
+docs/TEST_SCENARIO_ORGANIZATION.md
+  s_6892edbf716987::t_5635bd360c88fe 3,5,7,9,11,13-17
+scripts/generate-scenario-management-api.cjs
+  s_6892edbf716987::t_877a5cf2065b00 21-22,43
+src/__tests__/components/dashboard/ProductQualityWidget.test.ts
+  s_6892edbf716987::t_26eaa5a318187c 116,125,134,143
+src/__tests__/components/results/assign-issue-modal/AssignIssueModalEvidenceTabs.test.tsx
+  s_6892edbf716987::t_6512b1282a0b91 106
+src/__tests__/components/results/assign-issue-modal/AssignIssueModalManagement.test.tsx
+  s_6892edbf716987::t_13c3833bedf738 139
+src/__tests__/components/results/assign-issue-modal/ResultRelatedScenarios.test.tsx
+  s_6892edbf716987::t_3e84caeea83dee 239,372
+src/__tests__/components/test-scenarios/TestScenarioCatalogBoundary.test.tsx
+  s_6892edbf716987::t_b4b09cab6e94a3 39-51,93,101,139-143,145-146,158,163
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_6892edbf716987::t_2b3fe39f6a8278 5,12,15,17-18,20,24,53-65,124-126,141,149,158-166,180-442,452-455,474,491,494,531-533,543-545,553,555-559,568-576,582,585-586,601,605-607,626-628
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  s_6892edbf716987::t_f77d0f836ded6f 4-5,39,48,55-59,63-69,79-83,85-94,121-125,127,132-210,222,244,248-249,252,254,256,258,261,266-270,273-274,276-315,317-359,362,365-421,427-485,502,512-515,535-537,541-542,551-556,575-576,580-586,588,590,596-601,603-604,618-619,621,630-644,646-650,653-654,674,680
+src/__tests__/components/test-scenarios/testScenarioPatch.test.ts
+  s_6892edbf716987::t_df02f88de7dc31 4,11,24,27,30-55,97,99,124-127,144-152,154-156
+src/__tests__/pages/TestScenarios/TestScenariosPage.test.tsx
+  s_6892edbf716987::t_41c7137a459876 100
+src/__tests__/redux/apis/testScenarioApi.test.ts
+  s_6892edbf716987::t_ec6ec4cf5e49cc 28,76,186-192
+src/components/results/assign-issue-modal/ResultRelatedScenarios.tsx
+  s_6892edbf716987::t_e68794b2b7e561 83-92,96-103,105-107,112-115,117-130,132-134,136-143,158-161,163-178,182-191
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  s_6892edbf716987::t_831a612977f93d 4-47,50-59,64,71,78-79,96-100,110-120,130-134,137-141,143-147,149-158,172-177,183-199,201-209,252-276,278-364,398-400,408,424,443-444,461,596,614-630,699-1311,1317-1318,1328-1340,1350-1354,1357,1359,1369-1373,1384-1385,1396-1397,1400-1403,1413,1431,1449-1451,1453-1457,1459-1472,1487,1510-1515,1520,1529-1532,1554-1567,1570-1576,1580,1594,1602-1614,1621,1630-1670,1697-1721,1724-1728,1732-1735,1737-1745,1758,1762-1775,1777-1811,1813-1820,1822-1824,1827-1831,1835-1840,1842-1844,1846-1847,1849-1912,1917,1919-1921,1923,1925-1930,1932,1935-1937,1979-2036,2053,2057,2061,2066-2067,2084-2115,2230-2235,2238-2247,2249-2268,2270-2320,2323-2324,2326-2328,2330-2331,2333-2334,2336-2380,2385-2387,2394-2431,2439-2489,2514-2545,2561,2702-2708,2712,2714-2756,2788
+src/components/test-scenarios/components/TestSuiteAddScenariosDialogView.tsx
+  s_6892edbf716987::t_b7e42ad35ab78f 80,101-103,105-107,109-118,122-124,130-134,146-148,152-160,174-182,192-194,206-210,213-222
+src/components/test-scenarios/constants.ts
+  s_6892edbf716987::t_4759ae099c78f5 6-8
+src/components/test-scenarios/containers/TestScenarioCatalogContainer.tsx
+  s_6892edbf716987::t_32534e8008c993 33,35
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  s_6892edbf716987::t_720dd918e6f7fc 4,21-29,31-32,40,43,45-51,53-54,59-65,67,82-171,181-197,209,213-217,220-222,225-248,251-302,304-451,456-458,467,470-479,487-491,495-496
+src/components/test-scenarios/utils.ts
+  s_6892edbf716987::t_4f3ed0c5cace38 53-110
+src/pages/TestScenarios/TestScenariosPage.tsx
+  s_6892edbf716987::t_434b19906c9e58 48
+src/redux/apis/extendedApi.ts
+  s_6892edbf716987::t_1edf0f860a2be7 119-121
+src/redux/apis/generatedApi.ts
+  s_6892edbf716987::t_467b4e372ee848 1002-1003,1019-1064,1942-1943,1963-1994,2001,2020,2029-2030,2041,2051-2052,3253,3268-3280,3286,3588-3591
+src/redux/apis/generatedScenarioManagementApi.ts
+  s_6892edbf716987::t_20f30e56ceec5a 21-22,207-208,234,253,262-263,274,284-285,463,486
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "97c9240518ce4df786f417a71877303e22f7ec1f",
+  "prompts": {},
+  "sessions": {
+    "s_6892edbf716987": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a18e74-6591-7202-9244-9009c4b26aa8",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
