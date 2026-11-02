@@ -1,0 +1,29 @@
+src/components/test-scenarios/containers/TestScenarioCatalogContainer.tsx
+  s_53045e2e1516ba::t_4e179ed12a0fe8 34-35
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  s_53045e2e1516ba::t_ec69c85c4c3436 56,348-358,487-488
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  s_53045e2e1516ba::t_6f309e87652f50 5,25-30,60,94-95,553,564,572
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_53045e2e1516ba::t_8ef61656c95313 384-392
+src/components/test-scenarios/components/SuitePicker.tsx
+  s_53045e2e1516ba::t_37f543654aa8fa 1-242
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  s_53045e2e1516ba::t_9e683d541e35d0 63,140-141,1356-1357,1369-1370,2296,2298-2299,2324-2340,2345,2362,2377
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bf2293115c5761c2c78c40aeec170a862636f13b",
+  "prompts": {},
+  "sessions": {
+    "s_53045e2e1516ba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19cb9-b6d1-7c00-9433-d9384dcddae0",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
