@@ -1,0 +1,25 @@
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  h_fb7eb706e816d1 1167-1168,1393,1645,1705-1707,1713-1716,1761-1766,1844-1846,1850-1853,2418,2422
+  s_7dc86b9f594ae7::t_a266edc0b23654 701-706,1162,1247-1248
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e86098d9e6c603193d77108db4dbc2ba9f575a50",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  },
+  "sessions": {
+    "s_7dc86b9f594ae7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19ca1-2d41-74d2-a58d-6ff9516e6d34",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
