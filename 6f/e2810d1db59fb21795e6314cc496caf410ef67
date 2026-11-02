@@ -1,0 +1,21 @@
+src/redux/apis/generatedApi.ts
+  s_6892edbf716987::t_6572f0e4a07fc8 1002,1027-1036,1051,1942,1967-1976,1984,3241-3246,3248
+src/redux/apis/generatedScenarioManagementApi.ts
+  s_6892edbf716987::t_605dcbbd6a8dc4 21,207
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6fe2810d1db59fb21795e6314cc496caf410ef67",
+  "prompts": {},
+  "sessions": {
+    "s_6892edbf716987": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a18e74-6591-7202-9244-9009c4b26aa8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
