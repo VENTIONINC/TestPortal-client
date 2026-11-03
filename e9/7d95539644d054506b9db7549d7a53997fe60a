@@ -1,0 +1,21 @@
+src/__tests__/components/test-scenarios/TestScenarioForm.test.tsx
+  s_0c23e6da892d18::t_254bbba3289493 19-20,28-44
+src/components/test-scenarios/components/TestScenarioForm.tsx
+  s_0c23e6da892d18::t_192a74cfaaf177 4,8,10,101-103,112,120,204,214,265-312,314-315,321,346-347,357-358,366,376-377,455,511,515
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e97d95539644d054506b9db7549d7a53997fe60a",
+  "prompts": {},
+  "sessions": {
+    "s_0c23e6da892d18": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1a0f3-8691-7791-9ff1-a5725f8d73f1",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
