@@ -1,0 +1,60 @@
+src/redux/apis/extendedApi.ts
+  s_7bcd41083d9cf3::t_eb3073a09194db 140-145,428-429
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  s_7bcd41083d9cf3::t_4a94294e7a930e 99-100,118,186-187,194-206,218-236,257,259-260,263,277-310,326,723,725-730,735-741,745,749-750,752-767
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  s_7bcd41083d9cf3::t_90debdfd1101cd 13-14,36,87-88,94,96-100,250-251,337,402-408,572-576,587-590,592,594-599,689-690
+scripts/generate-scenario-management-api.cjs
+  s_7bcd41083d9cf3::t_3f46f381ef1c1b 12-13
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  s_b5a1040b293820::t_d0d77b57d150f7 1785,2557-2558
+  s_b5a1040b293820::t_702874618946f8 2550-2552
+  s_b5a1040b293820::t_66fda4c2732d9f 2553,2591-2601
+  s_b5a1040b293820::t_f5d168263037c3 274
+  s_b5a1040b293820::t_680cff525e7c3f 268-270
+  s_b5a1040b293820::t_221f3b19c35023 2542,2544,2547-2549,2666
+  s_b5a1040b293820::t_f21e19a6546603 271-273
+  s_b5a1040b293820::t_f4ea3ffa5f4f3e 2554-2556
+  s_b5a1040b293820::t_df66e0fc1467a4 1782-1784
+  s_b5a1040b293820::t_7adcc845ee71fc 1786-1787
+  s_b5a1040b293820::t_e692546f7f6331 2539-2541
+  s_b5a1040b293820::t_02941a45e3fe99 2543
+  s_b5a1040b293820::t_e54754ed1c31e0 2545-2546
+  s_b5a1040b293820::t_3f3572dbe4fa1c 2663-2665
+rtk-query-scenario-management-codegen.config.cjs
+  s_7bcd41083d9cf3::t_ae404f25033d45 13,23
+src/components/test-scenarios/utils.ts
+  s_7bcd41083d9cf3::t_07e6da02d185a7 58
+src/redux/apis/generatedApi.ts
+  s_7bcd41083d9cf3::t_8901a2ad641c23 1138-1159,2164-2178,2183-2223,2474-2479,3875-3876
+src/redux/apis/generatedScenarioManagementApi.ts
+  s_7bcd41083d9cf3::t_f0600475e33664 88-109,314-328,333-373,526-531,593-594
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_7bcd41083d9cf3::t_389afa028cf285 123-124
+src/components/test-scenarios/components/SuitePicker.tsx
+  s_7bcd41083d9cf3::t_b7c7a635d996fd 11,13,15,21,34,44,49-63,74,80-81,84,111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "249079a66c648303aa322d1b9807fae77f4df45a",
+  "prompts": {},
+  "sessions": {
+    "s_7bcd41083d9cf3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1b0c9-cba5-7632-9ef3-df4748e6a21c",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_b5a1040b293820": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1b057-41fc-76e2-a57e-1ca390933d18",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
