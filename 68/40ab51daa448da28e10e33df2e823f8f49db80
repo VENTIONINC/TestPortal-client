@@ -1,0 +1,21 @@
+src/__tests__/components/test-scenarios/SuitePicker.test.tsx
+  s_98bc5c6f49d0ba::t_852aca194aee12 91,95-97
+src/components/test-scenarios/components/SuitePicker.tsx
+  s_98bc5c6f49d0ba::t_4857527c7b0715 4,26,87,271,276,279,282,285-292,295,300,319-321
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6840ab51daa448da28e10e33df2e823f8f49db80",
+  "prompts": {},
+  "sessions": {
+    "s_98bc5c6f49d0ba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c5b4-81b2-7ed3-81bb-2cce4c18a4d0",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
