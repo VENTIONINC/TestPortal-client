@@ -1,0 +1,51 @@
+src/components/test-scenarios/components/SuitePicker.tsx
+  s_b76aa4fe3904d8::t_b5e146ccd9ef24 113-115,120,123-128,132-133,136
+src/components/test-scenarios/containers/TestScenarioCatalogContainer.tsx
+  s_b76aa4fe3904d8::t_e5ea06a387c07f 24
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_b76aa4fe3904d8::t_95b532c0fb1765 205-218
+src/__tests__/components/test-scenarios/SuitePicker.test.tsx
+  s_b76aa4fe3904d8::t_749e0de8e6a4b1 128-143
+src/components/test-scenarios/hooks/useTestScenarioContextMenu.ts
+  s_b76aa4fe3904d8::t_7591a851fda5b6 27,71-76,81
+src/components/test-scenarios/containers/TestScenarioCreateBoundary.tsx
+  s_b76aa4fe3904d8::t_5542fa6e2d4f2f 4,17-20
+src/components/test-scenarios/containers/TestScenarioCreateContainer.tsx
+  s_b76aa4fe3904d8::t_93be58bf926e08 29-34,111
+src/__tests__/components/test-scenarios/useTestScenarioContextMenu.test.tsx
+  s_b76aa4fe3904d8::t_d759b05716689c 15,55,117-129
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  s_b76aa4fe3904d8::t_9fa35519c3669e 383,385-386,389-392,684
+src/__tests__/components/test-scenarios/TestScenarioEditContainer.test.tsx
+  s_b76aa4fe3904d8::t_c848e136d51e63 4,169
+src/__tests__/components/test-scenarios/TestScenarioForm.test.tsx
+  s_b76aa4fe3904d8::t_59185afb05e0fe 3,38,162,190,194
+src/__tests__/components/test-scenarios/scenarioClone.test.ts
+  s_05d7a4489380ce::t_eff8f2c36f1d3d 1-19
+src/__tests__/components/test-scenarios/TestScenarioDetailContainer.test.tsx
+  s_b76aa4fe3904d8::t_70a0d571435755 165
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "92e5f8c0920ff009343f359635140dbc2ec72d94",
+  "prompts": {},
+  "sessions": {
+    "s_05d7a4489380ce": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c0d7-97ac-79c2-80ec-ef343ebb2c04",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_b76aa4fe3904d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c578-0425-7581-8846-10f914bf191c",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
