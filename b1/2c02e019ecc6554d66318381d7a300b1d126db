@@ -1,0 +1,15 @@
+src/components/test-scenarios/components/TestScenarioForm.tsx
+  h_fb7eb706e816d1 191-208,276-278,306,308,336,342,344,357,359,394,399-411,417,422,538,567
+  h_fb7eb706e816d1 379-381,487
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b12c02e019ecc6554d66318381d7a300b1d126db",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
