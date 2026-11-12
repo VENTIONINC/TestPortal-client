@@ -1,0 +1,45 @@
+src/components/manual-test-runs/containers/ManualTestRunHistoryBoundary.tsx
+  s_4f03b66d3bf7d0::t_5c3bafa1c3786e 4-5,7,14-15,19,21-22
+src/redux/apis/generatedApi.ts
+  s_1bd849138f2ec5::t_09106ea671ff84 1310-1312,1315,1317,1334-1339,1356-1358,1361-1363,1370-1372,1375-1377,1384-1386,1389-1391,1398-1412,1420-1434,2126,2501-2503,2505,2508,2513-2527,2530,2535-2537,2540,2542-2544,2547,2549-2551,2553,2555,2557-2565,2567,2571-2578,3578,3583,3585,3587,3595-3596,3601-3606,3608-3609,3614-3631,3637,3641-3644,3652,3654-3660,3665-3670,3678-3683,3692-3693,3695-3698,3700-3701,3703-3704,3879,3884-3887,3889
+src/router/index.tsx
+  s_4f03b66d3bf7d0::t_bb49df9d2fcf23 164
+src/__tests__/router/index.test.tsx
+  s_4f03b66d3bf7d0::t_91b92e76968389 6,9,32-36,42
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  s_31b2fba4a7a3b5::t_a7772aba15a38c 4-21,23-34,37-38,42,44-51,53-61,64,66-70,73-90,92-97,99-153,155-188,192,194-195,198-238,240,242-277,279-284,287-294,296-298,300-301,303-308,310-311,313-343,345-367,369-430,432-465,470-503,505-545,547-550,552,556-576,579-586,588-591,593-698,701-758,760-772,774-815,817-836,838,840-841,843-844,846,848-855,857,859-862,864-868,870-877,879-887,889-1137,1141-1149,1151,1153-1174,1176-1237,1239-1256,1258-1358,1360-1361,1364-1365,1367
+src/components/manual-test-runs/constants.ts
+  s_31b2fba4a7a3b5::t_9a4c201a4695a8 4,6-9,11-14,16-25,27-33,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8d171a3fbc783833a5cb78ddabd82c3f7587fb7f",
+  "prompts": {},
+  "sessions": {
+    "s_1bd849138f2ec5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1cfdb-847f-7610-b574-f6ab03e6693e",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_31b2fba4a7a3b5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d09e-8646-7590-8eb8-f54e26b6a47f",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_4f03b66d3bf7d0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d057-6d44-7533-8285-5212eec45cb8",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
