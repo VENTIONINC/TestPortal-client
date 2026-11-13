@@ -1,0 +1,51 @@
+src/__tests__/pages/TestScenarios/TestScenariosPage.test.tsx
+  s_31b2fba4a7a3b5::t_5066288cd78403 13,36-37,79-87
+src/components/manual-test-runs/constants.ts
+  s_31b2fba4a7a3b5::t_fd369192de0e6a 4,6-9,11-14,16-25,27-33,35
+src/theme/colors/palette.ts
+  s_31b2fba4a7a3b5::t_5b614dccba9d0d 99
+src/pages/TestScenarios/TestManagementTabs.tsx
+  s_31b2fba4a7a3b5::t_d597beb6633b6c 10,27
+src/__tests__/router/index.test.tsx
+  s_4f03b66d3bf7d0::t_ca4481f9d9eb71 6,9,32-36,42
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  s_31b2fba4a7a3b5::t_d037c831b674bd 4-22,24-35,38-39,42,44,46-53,55-63,66,68-70,73-98,101-105,108-126,128-157,159-246,248-281,285,287-288,291-331,333,335-373,375-380,383-390,392-394,396-397,399-404,406-407,409-439,441-463,465-514,516-561,566-599,601-662,664-682,684-730,732-735,737-741,743-748,750-756,758-761,763-773,775-787,789-806,808-829,831-864,866-868,870,872,874,876-888,890-925,927-949,951-970,972,974-975,977-978,980,982-989,991,993-996,998-1010,1012-1019,1021-1029,1031-1185,1187-1201,1203-1370,1372-1389,1391-1491,1493-1494,1497-1498,1500
+src/redux/apis/generatedApi.ts
+  s_1bd849138f2ec5::t_10426376f5b77d 1310-1312,1315,1317,1334-1339,1356-1358,1361-1363,1370-1372,1375-1377,1384-1386,1389-1391,1398-1412,1420-1434,2126,2501-2503,2505,2508,2513-2527,2530,2535-2537,2540,2542-2544,2547,2549-2551,2553,2555,2557-2565,2567,2571-2578,3578,3583,3585,3587,3595-3596,3601-3606,3608-3609,3614-3631,3637,3641-3644,3652,3654-3660,3665-3670,3678-3683,3692-3693,3695-3698,3700-3701,3703-3704,3879,3884-3887,3889
+src/components/manual-test-runs/containers/ManualTestRunHistoryBoundary.tsx
+  s_4f03b66d3bf7d0::t_b8565b84e1250d 4-5,7,14-15,19,21-22
+src/router/index.tsx
+  s_4f03b66d3bf7d0::t_b8a89f3e31395e 164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ea42e89ce4787d20039155114b03b6ad66cee183",
+  "prompts": {},
+  "sessions": {
+    "s_1bd849138f2ec5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1cfdb-847f-7610-b574-f6ab03e6693e",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_31b2fba4a7a3b5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d09e-8646-7590-8eb8-f54e26b6a47f",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_4f03b66d3bf7d0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d057-6d44-7533-8285-5212eec45cb8",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
