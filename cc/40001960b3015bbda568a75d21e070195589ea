@@ -1,0 +1,33 @@
+src/components/manual-test-runs/containers/ManualTestRunHistoryContainer.tsx
+  s_a3c5b2906441c8::t_c555008fbea2f9 18
+src/redux/apis/extendedApi.ts
+  s_a3c5b2906441c8::t_1d4065e27c54e0 323-326,452
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  s_31b2fba4a7a3b5::t_d037c831b674bd 103,110,644,811,843,1267,1467
+  s_31b2fba4a7a3b5::t_58f4b327e9b500 14,22,28,44,374,376,410,440,448-450,561-579,1012,1014-1017,1020,1043-1044,1050,1058-1079,1083-1087,1089,1414,1419-1420,1423-1424,1426-1428,1439-1442,1452-1454,1464,1547-1558
+  s_31b2fba4a7a3b5::t_eb4ec28c66a1f1 145-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cc40001960b3015bbda568a75d21e070195589ea",
+  "prompts": {},
+  "sessions": {
+    "s_31b2fba4a7a3b5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d09e-8646-7590-8eb8-f54e26b6a47f",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_a3c5b2906441c8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d41c-3e85-7043-ab40-83637931d011",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
