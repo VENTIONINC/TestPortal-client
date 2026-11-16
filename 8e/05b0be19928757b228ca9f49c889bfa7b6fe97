@@ -1,0 +1,24 @@
+src/components/manual-test-runs/components/AssigneePicker.tsx
+  h_fb7eb706e816d1 34-38,45-50,52-54,56-58,61-68,86-87,90-97,127-134
+src/components/manual-test-runs/components/ManageScenariosDialog.tsx
+  h_fb7eb706e816d1 259-262
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  h_fb7eb706e816d1 22-40,54-57,70-76,79-84,95-98,124-130,139-146,148-157,165-174,339-340,379-404,429-434,444-447,474-476,561-563,594-596,601-611,691-696,712-719,721-733,735-743,745-750
+src/components/results/assign-issue-modal/sourceSnippet.tsx
+  h_fb7eb706e816d1 22-26,30-42,68-70,85-91,107-116,119-122,136-147,154-162
+src/pages/ManualTestRuns/ManualTestRunScenarioPage.tsx
+  h_fb7eb706e816d1 56-59,150-152,169-173,207-211,226-230,402-411,438-448,450-457,461-477,479-488,576,670-682,874-899
+src/pages/ManualTestRuns/NewManualTestRunPage.tsx
+  h_fb7eb706e816d1 7-15,42-43,48-53,58-63,65-68,73-86,88-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8e05b0be19928757b228ca9f49c889bfa7b6fe97",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
