@@ -1,0 +1,21 @@
+src/pages/ManualTestRuns/ManualTestRunScenarioPage.tsx
+  s_93cfca8acc745a::t_8dcdb7d762251e 115,117,135,137,782-792
+src/redux/apis/generatedApi.ts
+  s_93cfca8acc745a::t_f7defd60a29da4 3764
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "35756077fb18c6a048b0f131429fc14a65b559c7",
+  "prompts": {},
+  "sessions": {
+    "s_93cfca8acc745a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e520-ce80-7fa2-a1b9-c1b30ed7a129",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
