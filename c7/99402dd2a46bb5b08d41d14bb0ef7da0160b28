@@ -1,0 +1,50 @@
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  s_f5a0c0b9de1381::t_fdc3caf7bf845d 1210-1216,1219
+  s_f5a0c0b9de1381::t_bdacb4e0550645 393,483,547,681
+  s_f5a0c0b9de1381::t_c21b395fb1b9e0 43,1395,1397,1399,1401
+  s_d4aae8efe82f8b::t_0968d7a4679b19 442,625,1692
+  s_f5a0c0b9de1381::t_a6cc15b72a4901 47
+src/pages/ManualTestRuns/NewManualTestRunPage.tsx
+  s_d4aae8efe82f8b::t_e8a9809b2daf75 4,7-9,12,15,22,27-35,37-41,43-47,52,54,56
+src/theme/colors/palette.ts
+  s_f5a0c0b9de1381::t_ff32559996768b 36,58,124
+src/components/manual-test-runs/components/ManageScenariosDialog.tsx
+  s_3a4fd3f123360d::t_aaabca1aacaa35 28-29,61,85
+  s_f5a0c0b9de1381::t_bb45eb6116b203 24-25
+src/components/manual-test-runs/containers/ManualTestRunHistoryContainer.tsx
+  s_f5a0c0b9de1381::t_aee1ce5ec858ba 5,17,19,23
+src/components/manual-test-runs/components/ManualRunDetailsDialog.tsx
+  s_f5a0c0b9de1381::t_44ce9af45cc64a 1-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c799402dd2a46bb5b08d41d14bb0ef7da0160b28",
+  "prompts": {},
+  "sessions": {
+    "s_3a4fd3f123360d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e10a-d5eb-7d13-b7b1-a3a92c2f7bdf",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_d4aae8efe82f8b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e0f0-c246-7552-acf8-8e26b2baa24b",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_f5a0c0b9de1381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e3bd-1148-7023-8b9a-f5c7ecec06da",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
