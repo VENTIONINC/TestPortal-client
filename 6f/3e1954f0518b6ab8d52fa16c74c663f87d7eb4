@@ -1,0 +1,20 @@
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  s_f5a0c0b9de1381::t_fdc3caf7bf845d 1211-1217,1220
+  s_f5a0c0b9de1381::t_bdacb4e0550645 392,483,547,682
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6f3e1954f0518b6ab8d52fa16c74c663f87d7eb4",
+  "prompts": {},
+  "sessions": {
+    "s_f5a0c0b9de1381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e3bd-1148-7023-8b9a-f5c7ecec06da",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
