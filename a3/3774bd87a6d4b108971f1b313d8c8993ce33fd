@@ -1,0 +1,46 @@
+src/pages/ManualTestRuns/NewManualTestRunPage.tsx
+  h_fb7eb706e816d1 99
+src/components/test-scenarios/containers/TestScenarioCreateContainer.tsx
+  h_fb7eb706e816d1 125,132
+src/types/paths.ts
+  h_fb7eb706e816d1 9
+src/components/test-scenarios/containers/TestScenarioCreateBoundary.tsx
+  h_fb7eb706e816d1 9-10,20-31,41-50
+src/pages/TestScenarios/TestManagementTabs.tsx
+  h_fb7eb706e816d1 12,18-23,60-61
+src/components/test-scenarios/hooks/useTestScenarioContextMenu.ts
+  h_fb7eb706e816d1 74
+src/components/test-scenarios/containers/TestScenarioRouteBoundary.tsx
+  h_fb7eb706e816d1 33
+src/__tests__/router/index.test.tsx
+  h_fb7eb706e816d1 15
+src/pages/ManualTestRuns/ManualTestRunScenarioPage.tsx
+  h_fb7eb706e816d1 319
+src/components/test-scenarios/containers/TestScenarioEditContainer.tsx
+  h_fb7eb706e816d1 186
+src/components/test-scenarios/utils.ts
+  h_fb7eb706e816d1 210
+src/router/index.tsx
+  h_fb7eb706e816d1 111
+src/components/test-scenarios/containers/TestScenarioDetailContainer.tsx
+  h_fb7eb706e816d1 41,69,127
+src/components/ui/components/NavigationMenu/config.ts
+  h_fb7eb706e816d1 16
+src/components/manual-test-runs/components/ManageScenariosDialog.tsx
+  h_fb7eb706e816d1 25,49
+src/components/manual-test-runs/components/ManualRunDetailsDialog.tsx
+  h_fb7eb706e816d1 29,65
+src/components/test-scenarios/components/ScenarioDraftNavigationGuard.tsx
+  h_fb7eb706e816d1 15-22,26-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a33774bd87a6d4b108971f1b313d8c8993ce33fd",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
