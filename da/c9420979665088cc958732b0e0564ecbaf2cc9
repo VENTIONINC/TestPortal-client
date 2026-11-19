@@ -1,0 +1,23 @@
+src/components/manual-test-runs/components/ManageScenariosDialog.tsx
+  s_352023aa8e2c3f::t_5ff48fe5056f22 3,13-14,41-65,90,92-93,95,118,121,123,125-128,131-132,134,141-143,146,163,172
+src/components/manual-test-runs/components/useManageScenarioFilters.ts
+  s_352023aa8e2c3f::t_4b55e9410bc3a0 1-144
+src/components/manual-test-runs/components/useManageScenarioSelection.ts
+  s_352023aa8e2c3f::t_6cc57bf4372a0a 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dac9420979665088cc958732b0e0564ecbaf2cc9",
+  "prompts": {},
+  "sessions": {
+    "s_352023aa8e2c3f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f3c7-36f3-79c2-bf96-3a341ed574dc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
