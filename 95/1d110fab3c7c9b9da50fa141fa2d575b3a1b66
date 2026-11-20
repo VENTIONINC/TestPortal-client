@@ -1,0 +1,19 @@
+src/components/manual-test-runs/components/ManualRunScenarioTable.tsx
+  s_4a6986f5e30b02::t_3a63a05c731f96 16-26,83-86,201-206,221-224,226-227,266,273-275,277,281-283
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "951d110fab3c7c9b9da50fa141fa2d575b3a1b66",
+  "prompts": {},
+  "sessions": {
+    "s_4a6986f5e30b02": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f8d6-6f17-7a30-ba74-369c96b5a28c",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
