@@ -1,0 +1,87 @@
+src/components/test-scenarios/components/catalog/utils.ts
+  s_5a9d90d5c86e1f::t_c4793e52b74549 40-49
+src/components/manual-test-runs/components/workspace/useManualRunEditing.ts
+  s_9a417d1720f7df::t_60169be391d5b4 1-116
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  s_5a9d90d5c86e1f::t_18103d8d232b97 23,25-27
+src/components/test-scenarios/hooks/useTestScenarioEdit.ts
+  s_5a9d90d5c86e1f::t_8e27039e604192 1-150
+src/components/manual-test-runs/components/workspace/useManualRun.ts
+  s_9a417d1720f7df::t_cb4a53d8ad0a7d 1-230
+src/components/test-scenarios/hooks/useTestScenarioEditNavigation.ts
+  s_5a9d90d5c86e1f::t_731542813e4918 1-52
+src/components/manual-test-runs/components/workspace/ManualRunScenarioPagination.tsx
+  s_9a417d1720f7df::t_e549bc9c160184 1-85
+src/components/test-scenarios/components/catalog/CatalogPagination.tsx
+  s_5a9d90d5c86e1f::t_dadf85b2129feb 1-72
+src/components/manual-test-runs/components/ManualRunSidebar/ManualRunSidebarFilters.tsx
+  s_9a417d1720f7df::t_60cb80bbde5cd7 1-246
+src/components/manual-test-runs/components/ManualRunSidebar/index.ts
+  s_9a417d1720f7df::t_90135ad5d7aced 1-4
+src/components/manual-test-runs/components/ManualRunSidebar/ManualRunSidebarItem.tsx
+  s_9a417d1720f7df::t_a00887b0f28be3 1-104
+src/components/manual-test-runs/components/ManualRunSidebar/ManualRunSidebar.tsx
+  s_9a417d1720f7df::t_c192df4cbbf80a 1-56
+src/components/test-scenarios/components/catalog/CatalogTableStates.tsx
+  s_5a9d90d5c86e1f::t_e8da5d208c1095 1-50
+src/components/manual-test-runs/components/workspace/ManualRunScenarioFilters.tsx
+  s_9a417d1720f7df::t_e81b54f516d1c9 1-114
+src/components/manual-test-runs/components/workspace/ManualRunEmptyState.tsx
+  s_9a417d1720f7df::t_f3c00e9800b15a 1-73
+src/components/manual-test-runs/components/workspace/ManualRunBulkActions.tsx
+  s_9a417d1720f7df::t_3d517e558056cd 1-137
+src/components/manual-test-runs/components/workspace/useManualRunScenarios.ts
+  s_9a417d1720f7df::t_98446f448da5f0 1-166
+src/components/manual-test-runs/components/ManualRunSidebar/ManualRunSidebarList.tsx
+  s_9a417d1720f7df::t_6823972fb465de 4,6,8-10,24-42,47,66-68,71,110,129,153
+src/components/test-scenarios/containers/TestScenarioEditContainer.tsx
+  s_5a9d90d5c86e1f::t_7f2ef841a564de 8-9,15-16,23,25-28,31,33-38,40,44-59
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  s_9a417d1720f7df::t_31ed0b9d43eeab 4,8-9,14-20,31-44,63-70,72-73,76,84-85,87-92,94,96,99,101-102,107-112,117-127,129-130,135-148,153,156-157,159-162,165,169-175,177-179,182,185-186,188-189,192,194-195,197-200
+src/components/manual-test-runs/components/scenario-execution/ManualRunScenarioEvidence.tsx
+  s_91f3b27e7d8749::t_d814effe9607eb 1-57
+src/components/manual-test-runs/components/scenario-execution/ManualRunScenarioResults.tsx
+  s_91f3b27e7d8749::t_04cbbc2b346de7 1-197
+src/components/manual-test-runs/components/scenario-execution/ManualRunScenarioSidebar.tsx
+  s_91f3b27e7d8749::t_7725c46ca31213 1-181
+src/components/manual-test-runs/components/scenario-execution/ManualRunScenarioStep.tsx
+  s_91f3b27e7d8749::t_2a485f5cb31d47 1-183
+src/components/manual-test-runs/components/scenario-execution/ManualRunScenarioSteps.tsx
+  s_91f3b27e7d8749::t_d3ebc0d539b23c 1-132
+src/components/manual-test-runs/components/scenario-execution/resultColors.ts
+  s_91f3b27e7d8749::t_862d3dfe0ff4ed 1-10
+src/pages/ManualTestRuns/ManualTestRunScenarioPage.tsx
+  s_91f3b27e7d8749::t_25c49a06a5484a 6,8-19,57,200,228-235,297-304,387-410,429-437,449-455
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "91a972e1e271ec4dcb39a380f4fee0175ab22a2c",
+  "prompts": {},
+  "sessions": {
+    "s_5a9d90d5c86e1f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f8e9-98c8-7d43-a1ed-eb5065269979",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_91f3b27e7d8749": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f8f0-72b7-7070-818f-48d4da9e06aa",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_9a417d1720f7df": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f8df-1f74-71c2-b5d9-1d8408da3471",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
