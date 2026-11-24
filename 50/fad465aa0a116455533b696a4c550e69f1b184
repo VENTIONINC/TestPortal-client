@@ -1,0 +1,29 @@
+src/components/test-scenarios/components/catalog/ScenarioSummaryCells.tsx
+  s_267793e0141e74::t_86bd0aa793988d 21-22
+src/components/test-scenarios/tags/TagControls.tsx
+  s_0477bf3506c224::t_8bb2927d013a65 496-502
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "50fad465aa0a116455533b696a4c550e69f1b184",
+  "prompts": {},
+  "sessions": {
+    "s_0477bf3506c224": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20da5-7e4f-7d83-a3a0-562194342a41",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_267793e0141e74": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2083d-ac1d-7642-b864-62bc60504f3b",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
