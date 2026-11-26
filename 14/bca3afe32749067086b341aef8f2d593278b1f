@@ -1,0 +1,21 @@
+src/__tests__/components/test-scenarios/tags/ManageTagsDialog.test.tsx
+  s_b540c47c80a1bf::t_13d57bc7d8e28b 37,40,64-93,122
+src/components/test-scenarios/tags/ManageTagsDialog.tsx
+  s_b540c47c80a1bf::t_4d7b78e4c2d620 5-6,8,185-186,195,202-216,218,220-239,242-252,254,257-261,263,265-271,273-276,278-394,398-399,408,410,412-422,440,442-448,455-460,463-473,516-526
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "14bca3afe32749067086b341aef8f2d593278b1f",
+  "prompts": {},
+  "sessions": {
+    "s_b540c47c80a1bf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21791-182b-77d1-8a50-a939ebdb4c65",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
