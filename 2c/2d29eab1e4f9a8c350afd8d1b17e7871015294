@@ -1,0 +1,31 @@
+src/__tests__/components/test-scenarios/components/catalog/dialogs/manage-tags/ManageTagsDialog.test.tsx
+  s_d9dcb35506cd69::t_e4698c62b8b501 82-94
+src/__tests__/components/test-scenarios/tags/TagPicker.test.tsx
+  s_d9dcb35506cd69::t_38556d28695885 48-64
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/ManageTagsDialog.tsx
+  s_d9dcb35506cd69::t_82dcbcf364e8b2 45,239,279
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/TagEditorForm.tsx
+  s_d9dcb35506cd69::t_fa519b4226692c 13,24,58,64,66,102
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/hooks/useTagEditor.ts
+  s_d9dcb35506cd69::t_2520c19985c7af 11,24-26,31,44
+src/components/test-scenarios/tags/TagPanel.tsx
+  s_d9dcb35506cd69::t_969813d53b274c 11,59-60,194,200,202
+src/components/test-scenarios/tags/tagUtils.ts
+  s_d9dcb35506cd69::t_c73d97a6d73edf 9-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2c2d29eab1e4f9a8c350afd8d1b17e7871015294",
+  "prompts": {},
+  "sessions": {
+    "s_d9dcb35506cd69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c82-5de7-74c0-9a2d-8d351c631a32",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
