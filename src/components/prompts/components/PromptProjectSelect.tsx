@@ -11,7 +11,7 @@ type ProjectOption = Pick<Project, 'id' | 'name'>;
 
 interface PromptProjectSelectProps {
   projects: ProjectOption[];
-  selectedProject?: ProjectOption;
+  selectedProjectId: string;
   isLoading: boolean;
   hasError: boolean;
   validationError?: string;
@@ -21,7 +21,7 @@ interface PromptProjectSelectProps {
 
 export function PromptProjectSelect({
   projects,
-  selectedProject,
+  selectedProjectId,
   isLoading,
   hasError,
   validationError,
@@ -51,29 +51,15 @@ export function PromptProjectSelect({
     return <Text>No active projects are available. Create or activate a project to continue.</Text>;
   }
 
-  const items = [
-    { value: '', label: 'Select a project' },
-    ...projects.map((project) => ({ value: project.id, label: project.name })),
-  ];
+  const items = projects.map((project) => ({ value: project.id, label: project.name }));
 
   return (
-    <VStack align="stretch">
-      <NativeSelect
-        label="Project"
-        error={validationError}
-        value={selectedProject?.id ?? ''}
-        onChange={handleChange}
-        items={items}
-      />
-      {selectedProject ? (
-        <Text fontSize="sm">
-          {selectedProject.name} — {selectedProject.id}
-        </Text>
-      ) : (
-        <Text fontSize="sm" color="status.error.text">
-          Select an active project to generate a prompt.
-        </Text>
-      )}
-    </VStack>
+    <NativeSelect
+      label="Project"
+      error={validationError}
+      value={selectedProjectId}
+      onChange={handleChange}
+      items={items}
+    />
   );
 }

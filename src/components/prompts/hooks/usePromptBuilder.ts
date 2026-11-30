@@ -158,6 +158,7 @@ export const usePromptBuilder = (name: string) => {
     handleGenerate,
     isTms,
     project,
+    selectedProjectId,
     activeProjects,
     projectsLoading,
     projectsError,

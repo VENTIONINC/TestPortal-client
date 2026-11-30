@@ -18,16 +18,20 @@ vi.mock('@/components/prompts/hooks', () => ({
     validationErrors: {},
     generatedPrompt: '',
     isGenerating: false,
-    requiredFieldsEmpty: true,
+    requiredFieldsEmpty: false,
     handleParameterChange: vi.fn(),
     handleGenerate: vi.fn(),
     isTms: true,
-    activeProjects: [{ id: 'a', name: 'Alpha' }],
+    selectedProjectId: 'a',
+    activeProjects: [
+      { id: 'a', name: 'Alpha' },
+      { id: 'b', name: 'Beta' },
+    ],
     projectsLoading: false,
     setSelectedProjectId: state.select,
   }),
 }));
-it('offers selection and blocks generation until a project is resolved', async () => {
+it('shows the selected project and lets the user switch to another active project', async () => {
   render(
     <ChakraProvider>
       <MemoryRouter initialEntries={['/prompts/tms-workflow-assistant']}>
@@ -37,7 +41,12 @@ it('offers selection and blocks generation until a project is resolved', async (
       </MemoryRouter>
     </ChakraProvider>,
   );
-  expect(screen.getByRole('button', { name: /Generate Prompt/ })).toBeDisabled();
-  await userEvent.selectOptions(screen.getByRole('combobox'), 'a');
-  expect(state.select).toHaveBeenCalledWith('a');
+  const projectSelect = screen.getByRole('combobox');
+  expect(projectSelect).toHaveValue('a');
+  expect(screen.getAllByRole('option')).toEqual([
+    screen.getByRole('option', { name: 'Alpha' }),
+    screen.getByRole('option', { name: 'Beta' }),
+  ]);
+  await userEvent.selectOptions(projectSelect, 'b');
+  expect(state.select).toHaveBeenCalledWith('b');
 });

@@ -27,7 +27,7 @@ export const PromptBuilderView = memo(() => {
     handleParameterChange,
     handleGenerate,
     isTms,
-    project,
+    selectedProjectId,
     activeProjects,
     projectsLoading,
     projectsError,
@@ -82,7 +82,7 @@ export const PromptBuilderView = memo(() => {
               {isTms && (
                 <PromptProjectSelect
                   projects={activeProjects}
-                  selectedProject={project}
+                  selectedProjectId={selectedProjectId}
                   isLoading={projectsLoading}
                   hasError={Boolean(projectsError)}
                   validationError={validationErrors.project_id}
