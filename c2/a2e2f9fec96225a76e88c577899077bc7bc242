@@ -1,0 +1,88 @@
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  s_d8e4e2365f770e::t_59ace6552b60c6 544-554,653,691,1227,1231,1238,1329
+src/__tests__/components/test-scenarios/TestScenarioEditContainer.test.tsx
+  s_d8e4e2365f770e::t_1b9dd7adb86ac8 69-70,73,119-129,136,145-148,215,220,230,236
+src/components/ProjectGuard.tsx
+  s_d8e4e2365f770e::t_43e151ba8cf487 17
+src/__tests__/components/test-scenarios/TestScenarioDetailBoundary.test.tsx
+  s_d8e4e2365f770e::t_49a25eea3047f8 82-83,86,135,143,149,177
+src/components/ui/components/Dialogs/generate-api-key/hooks.ts
+  s_d8e4e2365f770e::t_d69825c4f063dd 15
+src/components/manual-test-runs/components/ManualTestRunDetailsView.tsx
+  s_d8e4e2365f770e::t_17ef015580613e 4,9,28-46,50,190,192,296,356-365,821-861,985-995,1003-1004,1027,1030-1034,1038-1041
+  s_d8e4e2365f770e::t_b74367b154ab74 1042
+src/components/test-scenarios/hooks/useTestScenarioDetail.ts
+  s_d8e4e2365f770e::t_8a21fb8567bfb7 25-26
+docs/MANUAL_TEST_RUNS.md
+  s_d8e4e2365f770e::t_a5061032964fb7 18-29
+src/components/ui/components/Dialogs/results-file-upload/hooks.ts
+  s_d8e4e2365f770e::t_7b75bae9a4dd01 43
+src/__tests__/components/test-scenarios/TestScenarioDetailContainer.test.tsx
+  s_d8e4e2365f770e::t_64bc9d2b4ec8f7 28-29,32
+src/__tests__/components/test-scenarios/testScenarioPatch.test.ts
+  s_d8e4e2365f770e::t_cdc3c13c7b2c29 20,33,83,86-87,118-137
+src/redux/apis/generatedApi.ts
+  s_d8e4e2365f770e::t_5f27ff7bb3b488 672,1375,1391,1420,1426,1452,1458,1476,1482,1530,1537,1543,1707,1926,2832,3031-3032,3052-3053,3121-3122
+src/components/ui/components/Dialogs/update-project/hooks.ts
+  s_d8e4e2365f770e::t_d18bcb8021b44b 19
+src/__tests__/schemas/testScenarioSchemas.test.ts
+  s_d8e4e2365f770e::t_7d84c6de0e001f 21-22,25,32-33,36,41,44,73-85
+src/components/manual-test-runs/hooks/useManualTestRunExecution.ts
+  s_d8e4e2365f770e::t_fbcf4ecfde0d3f 35,70,78-79,109,126-128,150,161-175,177-195,200-201,223,242,245-248,260,267-268,271,300,311,313,315,332,347,357,363-367,369-398,402,456,508,514-516,520-522,541-542,545-551,553,555-557,593-625,628,647-656,659,671-677,718-719,730,737-738,850,857-859
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  s_d8e4e2365f770e::t_9451478a95273c 270-322
+src/components/test-scenarios/components/TestScenarioDetailsView.tsx
+  s_d8e4e2365f770e::t_b88914bb6d929a 21-24,37,94-112
+src/__tests__/components/manual-test-runs/useManualTestRunExecution.test.tsx
+  s_d8e4e2365f770e::t_a471f8165e2115 1-272
+src/__tests__/components/test-scenarios/TestScenarioStepsEditor.test.tsx
+  s_d8e4e2365f770e::t_e1920c9d8ceed9 50-51,54
+src/__tests__/components/test-scenarios/TestScenarioForm.test.tsx
+  s_d8e4e2365f770e::t_e074db06303433 15-16,19,39,42,63,76,84-85,88,153,166-186,188
+docs/TEST_SCENARIO_ORGANIZATION.md
+  s_d8e4e2365f770e::t_17e74a38bae100 10-12
+src/pages/UserSettings/ProjectsSettings.tsx
+  s_d8e4e2365f770e::t_86aaa8210ad565 13
+src/components/test-scenarios/types.ts
+  s_d8e4e2365f770e::t_3e393a9cf4f54c 11-12,20-22
+src/__tests__/components/test-scenarios/useTestScenarioDetail.test.tsx
+  s_d8e4e2365f770e::t_8d4e9f8bf6b3ff 27-28,31
+src/components/test-scenarios/utils.ts
+  s_d8e4e2365f770e::t_1dd2553da3bdc5 11,56-60,67,77-79,93,97,104-105
+src/__tests__/redux/apis/testScenarioApi.test.ts
+  s_d8e4e2365f770e::t_d6e398df642d77 50-51,54,148,158,295,302,325
+src/hooks/useSelectedProject.ts
+  s_d8e4e2365f770e::t_19a4f0b2766081 6
+src/components/ui/components/Dialogs/analysis-export/hooks.ts
+  s_d8e4e2365f770e::t_5b21551038e809 20
+src/__tests__/components/test-scenarios/TestScenarioCreateContainer.test.tsx
+  s_d8e4e2365f770e::t_1fce7768049a57 47-57,65,75
+src/__tests__/components/manual-test-runs/ManualTestRunDetailContainer.test.tsx
+  s_d8e4e2365f770e::t_d5d762a46a20a3 93-94
+src/schemas/testScenarioSchemas.ts
+  s_d8e4e2365f770e::t_a4bf5bc46da3a4 17-22
+src/__tests__/components/test-scenarios/TestScenarioDetailsView.test.tsx
+  s_d8e4e2365f770e::t_33ca8169a2ae8c 1-46
+src/__tests__/components/manual-test-runs/ManualTestRunDetailsView.test.tsx
+  s_d8e4e2365f770e::t_f91b66074d70c0 6,191,195-196,204,392,402-403,535-536,540,544,546-547,549-558,563-584,592-593,610-611,615,622,624-625,627,634,644-645,648
+src/components/test-scenarios/components/TestScenarioForm.tsx
+  s_d8e4e2365f770e::t_fb9efbe9828624 50,53,70,73,98,101,107,110,114-115,157-158,260-264,268-269,271-284
+src/components/ui/components/Header/components/ProjectSelect.tsx
+  s_d8e4e2365f770e::t_68da1566a1cbbb 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "c2a2e2f9fec96225a76e88c577899077bc7bc242",
+  "prompts": {},
+  "sessions": {
+    "s_d8e4e2365f770e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a16829-1398-7073-a717-61faa481e94d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

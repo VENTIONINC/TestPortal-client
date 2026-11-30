@@ -1,0 +1,38 @@
+src/redux/apis/extendedApi.ts
+  s_a3c5b2906441c8::t_1d4065e27c54e0 323-326,452
+src/components/manual-test-runs/containers/ManualTestRunHistoryContainer.tsx
+  s_a3c5b2906441c8::t_c555008fbea2f9 18
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  s_31b2fba4a7a3b5::t_eb4ec28c66a1f1 157-161
+  s_31b2fba4a7a3b5::t_8db150176eab95 375
+  s_31b2fba4a7a3b5::t_e3d8b25d8ee0b0 1621
+  s_31b2fba4a7a3b5::t_d037c831b674bd 43,114,121,686,801-802,804-809,816-819,859-860,891-892,932,935,938,964-975,977,1146-1149,1322,1384-1386,1403,1411-1412,1458,1523,1624,1626-1628,1631-1641
+  s_31b2fba4a7a3b5::t_08d52593225704 152
+  s_31b2fba4a7a3b5::t_58f4b327e9b500 14,22,28,44,387,389,408-417,433,452-453,465,473-475,586-604,680,1064,1066-1069,1072,1095-1096,1102,1110-1131,1135-1141,1143,1470,1475-1476,1479-1480,1482-1484,1495-1498,1508-1510,1520,1603-1614
+  s_31b2fba4a7a3b5::t_cb263baf3d0ae7 677-679
+  s_31b2fba4a7a3b5::t_b9a8b1d3ddd213 69-79,664-676
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "522f312313fb044830cc40f6bc7f63ddf0223c71",
+  "prompts": {},
+  "sessions": {
+    "s_31b2fba4a7a3b5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d09e-8646-7590-8eb8-f54e26b6a47f",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_a3c5b2906441c8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1d41c-3e85-7043-ab40-83637931d011",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+src/pages/ManualTestRuns/NewManualTestRunPage.tsx
+  s_d4aae8efe82f8b::t_e8a9809b2daf75 16,50-51,72-85,92-96
+  s_0de27542bb296e::t_4ecf22b513245c 28-41,97-98,102,104-107,118,123,130-131
+  h_fb7eb706e816d1 12,86-89,91
+  s_0de27542bb296e::t_1ce49c14c83cd3 42-43
+  h_fb7eb706e816d1 90,134
+src/components/manual-test-runs/recoveryLock.ts
+  s_0de27542bb296e::t_f243f1d98b01bc 1-26
+src/pages/ManualTestRuns/ManualTestRunScenarioPage.tsx
+  s_d4aae8efe82f8b::t_a5363d44badd3f 660-669,671-681
+  h_fb7eb706e816d1 19,57,99,126,128,134,146,148,163,168,177,206,218,229,240,251,260,267-284,816,919-925
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  s_0de27542bb296e::t_4d32e02516ec26 67,366-367,531-549,551-552,554,556,559,602,610,647,656-658,664,677,697,1231,1243,1252,1269,1280,1361-1368,1493,1608,1696,1812,1839,1864,1888,1919,1922,1968,1971
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b4e850ac44d083d7e58cef6b350efee923220c72",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  },
+  "sessions": {
+    "s_0de27542bb296e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e5db-a707-7cb0-9065-b48a019d1046",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_d4aae8efe82f8b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e0f0-c246-7552-acf8-8e26b2baa24b",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

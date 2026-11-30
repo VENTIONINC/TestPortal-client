@@ -1,0 +1,25 @@
+src/__tests__/components/manual-test-runs/ManualTestRunDetailsView.test.tsx
+  s_06f03f0e41cad1::t_b32c62545c3e19 20-22,92-116,122-129,135-136,138-140,200-203,213,227,229,232-238,245-254,256-262,270-276,283-293,300,307-311,314-318,325,342-347,366-372,386-389,395,406,418-420,457-476,495-496,505-514,522-527,539,553,562,576,594,596,606,609,627,638,651-655,719-721,756-764,782-821
+src/components/manual-test-runs/components/ManualTestRunCompletionDialog.tsx
+  s_06f03f0e41cad1::t_6179baad9e6327 8,10,16,23,34,45-48,51-59,73-75,81-83
+src/components/manual-test-runs/components/ManualTestRunDetailsView.tsx
+  s_06f03f0e41cad1::t_7c6b6918a356e7 5,12-17,27-28,48,66-74,77-79,99,111-114,117-119,145,165,177-180,189-190,213-237,241-246,275-276,282-288,311-317,341,343-345,350-351,356,364-467,497-510,513-515,544-546,552-560,562-564,575-579,595-597,622-624,634-636,658-661,671-672,677-681,692-714,716-725,727,734-743,745-769,772-775,784-785,788-795,802,809-830,832-853,855-883,892-899,908-914,918-919,922,925-927,929-931,940-945,959-1019,1023
+src/components/manual-test-runs/containers/ManualTestRunDetailContainer.tsx
+  s_06f03f0e41cad1::t_3463763ce9b917 190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "1bc7c860d4e9bf8756780988f4e6bc241e7a681b",
+  "prompts": {},
+  "sessions": {
+    "s_06f03f0e41cad1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a159c1-0f15-71a0-827b-d33ff71e3e6e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

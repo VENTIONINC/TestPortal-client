@@ -1,0 +1,27 @@
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  h_fb7eb706e816d1 228,596,602
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  h_fb7eb706e816d1 38,2158-2206,2208
+  h_fb7eb706e816d1 1766
+src/__tests__/components/results/assign-issue-modal/AssignIssueModalEvidenceTabs.test.tsx
+  h_fb7eb706e816d1 106
+src/__tests__/components/results/assign-issue-modal/AssignIssueModalManagement.test.tsx
+  h_fb7eb706e816d1 139
+src/__tests__/components/results/assign-issue-modal/ResultRelatedScenarios.test.tsx
+  h_fb7eb706e816d1 239,372
+src/components/results/assign-issue-modal/ResultRelatedScenarios.tsx
+  h_fb7eb706e816d1 83-92,96-103,105-107,112-115,117-130,132-134,136-143,158-161,163-178,182-191
+src/components/test-scenarios/components/TestSuiteAddScenariosDialogView.tsx
+  h_fb7eb706e816d1 80,101-103,105-107,109-118,122-124,130-134,146-148,152-160,174-182,192-194,206-210,213-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bc10010b197b26405ca74f3e21671b9c5b4db754",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

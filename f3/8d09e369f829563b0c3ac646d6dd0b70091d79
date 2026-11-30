@@ -1,0 +1,65 @@
+src/__tests__/components/test-scenarios/components/catalog/dialogs/manage-tags/ManageTagsDialog.test.tsx
+  s_69d35a046479f3::t_ef4871cd873029 9
+src/__tests__/components/test-scenarios/tags/BulkTagPicker.test.tsx
+  s_69d35a046479f3::t_30edc00fbed54f 1-51
+src/__tests__/components/test-scenarios/tags/TagFilter.test.tsx
+  s_69d35a046479f3::t_d2158128424273 10,14,26
+src/__tests__/components/test-scenarios/tags/TagPicker.test.tsx
+  s_69d35a046479f3::t_3fa7f8a18ba13b 1-81
+src/components/manual-test-runs/components/ManualRunScenarioTable.tsx
+  s_69d35a046479f3::t_4dac64b6248022 16-29,101-106,193,199,219
+src/components/test-scenarios/components/TestScenarioCatalogView/TestScenarioCatalogView.tsx
+  s_69d35a046479f3::t_55604859c8b7b8 179,974,1016,1023,1039
+src/components/test-scenarios/components/TestScenarioCatalogView/hooks/useCatalogDialogs.ts
+  s_69d35a046479f3::t_689c8a63effeea 11,28,42
+src/components/test-scenarios/components/catalog/CatalogFilters.tsx
+  s_69d35a046479f3::t_db3eb758f55094 481
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/ManageTagsDialog.tsx
+  s_69d35a046479f3::t_19d2a15c1c9c22 5-6,8,10,12-16,40-57,74-75,78,88,98,101,207-219,235-242,244-247,260
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/TagEditorForm.tsx
+  s_69d35a046479f3::t_35f2c6f6b8d546 1-110
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/TagsTable.tsx
+  s_69d35a046479f3::t_f91eef863da74f 1-136
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/hooks/useManageTagsDialog.ts
+  s_69d35a046479f3::t_a592ca2272f304 1-12
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/hooks/useTagDeletion.ts
+  s_69d35a046479f3::t_7635994b9ded25 1-88
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/hooks/useTagEditor.ts
+  s_69d35a046479f3::t_6476ec5a83f77a 1-43
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/hooks/useTagRequest.ts
+  s_69d35a046479f3::t_5f780f9c325f50 1-29
+src/components/test-scenarios/components/catalog/types.ts
+  s_69d35a046479f3::t_51379cc0d8cfaa 51
+src/components/test-scenarios/tags/BulkPanel.tsx
+  s_69d35a046479f3::t_e5834fb19c0cc8 1-93
+src/components/test-scenarios/tags/BulkTagPicker.tsx
+  s_69d35a046479f3::t_e8a6a6bf759178 1-38
+src/components/test-scenarios/tags/ManageTagsButton.tsx
+  s_69d35a046479f3::t_6d4d99ce8c2b64 1-17
+src/components/test-scenarios/tags/TagDisclosure.tsx
+  s_69d35a046479f3::t_8cf5bf289f6bb5 1-90
+src/components/test-scenarios/tags/TagFilter.tsx
+  s_69d35a046479f3::t_e6962a2d42e2d5 1-88
+src/components/test-scenarios/tags/TagPanel.tsx
+  s_69d35a046479f3::t_058fb5897b9d36 4-6,8,11,13,15,17-18,27,39
+src/components/test-scenarios/tags/TagPicker.tsx
+  s_69d35a046479f3::t_32ccfbb517c6fa 1-51
+src/components/test-scenarios/tags/index.ts
+  s_69d35a046479f3::t_e3c645f936b51b 5-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f38d09e369f829563b0c3ac646d6dd0b70091d79",
+  "prompts": {},
+  "sessions": {
+    "s_69d35a046479f3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22bc4-41c5-79d2-b475-c9a32ec6ba8d",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+src/redux/apis/generatedApi.ts
+  s_e7ed38e1558a6b::t_aa01f4ddaa4d05 1050-1051,2050-2051,2390-2391
+src/redux/apis/generatedScenarioManagementApi.ts
+  s_e7ed38e1558a6b::t_3cbef918dac1a7 442-443
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6880406c3965fb94647114cb920093580c392e55",
+  "prompts": {},
+  "sessions": {
+    "s_e7ed38e1558a6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ac3c-eacd-7502-af79-d74c3ff58a4f",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

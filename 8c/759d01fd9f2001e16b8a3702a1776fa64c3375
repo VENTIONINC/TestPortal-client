@@ -1,0 +1,43 @@
+src/components/manual-test-runs/components/ManualRunScenarioTable.tsx
+  s_05402b433d81e0::t_52870b3ab521b1 1-319
+src/components/manual-test-runs/components/CompleteManualRunDialog.tsx
+  s_05402b433d81e0::t_ca799bbc7ec458 1-73
+src/components/manual-test-runs/components/useManualRunScenarioFilters.ts
+  s_05402b433d81e0::t_13f5a7d9407c81 1-67
+src/components/manual-test-runs/components/useManualRunList.ts
+  s_05402b433d81e0::t_461243a60590d3 1-129
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  s_05402b433d81e0::t_c5cec14673a6b6 4-5,7,20,27,30-36,39-49,59-60,94-113,170-175,182-188,382,441-458,540-555,756-763,766-773
+src/components/manual-test-runs/components/BulkAssigneePicker.tsx
+  s_05402b433d81e0::t_ea0912e467b14a 1-67
+src/components/manual-test-runs/components/ManualRunSidebar.tsx
+  s_05402b433d81e0::t_d439f889f716e1 1-457
+src/components/manual-test-runs/components/manualRunResults.ts
+  s_05402b433d81e0::t_3f926bd2785bef 1-28
+src/components/manual-test-runs/components/SearchableFilter.tsx
+  s_05402b433d81e0::t_674c1fe503ff7f 1-132
+src/components/manual-test-runs/components/ManualRunHeader.tsx
+  s_05402b433d81e0::t_be6871ef6c23d9 1-189
+src/components/manual-test-runs/components/DeleteManualRunDialog.tsx
+  s_05402b433d81e0::t_1735e838426692 1-54
+src/components/manual-test-runs/components/useRunFiltersPopover.ts
+  s_05402b433d81e0::t_bb2a7b99468905 1-26
+src/components/results/assign-issue-modal/ResultRelatedScenarios.tsx
+  s_05402b433d81e0::t_7a99841e744195 21-24,85-87,146,173-174,181-182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8c759d01fd9f2001e16b8a3702a1776fa64c3375",
+  "prompts": {},
+  "sessions": {
+    "s_05402b433d81e0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f3ce-14ce-74f3-8d3f-c95eac3670da",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+src/redux/apis/generatedApi.ts
+  s_8d5d9b54dfaea7::t_e34176655f4cd0 1041-1061,1221-1264,2043-2056,2153,2174,2187,2202,2224,2280-2377,2386-2387,3461-3466,3780-3781,3798-3801
+src/components/test-scenarios/containers/TestSuiteAddScenariosDialogContainer.tsx
+  s_8d5d9b54dfaea7::t_c42836429236da 6,9,21-22,24-28,41,45,47,50,59,62-69,75,78,82,88,90-91,93-107,118-120,127,141
+src/redux/apis/generatedScenarioManagementApi.ts
+  s_8d5d9b54dfaea7::t_e2f2b7a3883cdf 307,328,341,356,378,442-443
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8927e83429f97cabfd68f8491d275c65d34cdd39",
+  "prompts": {},
+  "sessions": {
+    "s_8d5d9b54dfaea7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1aafc-3f34-7eb1-93da-7065ea5cee83",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

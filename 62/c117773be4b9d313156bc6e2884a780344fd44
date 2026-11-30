@@ -1,0 +1,35 @@
+rtk-query-scenario-management-codegen.config.cjs
+  s_7bcd41083d9cf3::t_ae404f25033d45 13,23
+scripts/generate-scenario-management-api.cjs
+  s_7bcd41083d9cf3::t_3f46f381ef1c1b 12-13
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_7bcd41083d9cf3::t_389afa028cf285 123-124
+src/components/test-scenarios/components/SuitePicker.tsx
+  s_7bcd41083d9cf3::t_b7c7a635d996fd 11,13,15,21,34,44,49-62,73,79-80,83,110
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  s_7bcd41083d9cf3::t_90debdfd1101cd 13-14,36,87-88,246-247,397-403,579-582,584,586-591,681-682
+src/components/test-scenarios/utils.ts
+  s_7bcd41083d9cf3::t_07e6da02d185a7 58
+src/redux/apis/extendedApi.ts
+  s_7bcd41083d9cf3::t_eb3073a09194db 140-145,428-429
+src/redux/apis/generatedApi.ts
+  s_7bcd41083d9cf3::t_8901a2ad641c23 1138-1159,2164-2178,2183-2223,2474-2479,3875-3876
+src/redux/apis/generatedScenarioManagementApi.ts
+  s_7bcd41083d9cf3::t_f0600475e33664 88-109,314-328,333-373,526-531,593-594
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "62c117773be4b9d313156bc6e2884a780344fd44",
+  "prompts": {},
+  "sessions": {
+    "s_7bcd41083d9cf3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1b0c9-cba5-7632-9ef3-df4748e6a21c",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

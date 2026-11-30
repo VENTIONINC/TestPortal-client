@@ -1,0 +1,23 @@
+package.json
+  s_3b073162ef71bf::t_4d991b69746e57 12
+rtk-query-result-detail-codegen.config.cjs
+  s_3b073162ef71bf::t_d00500b76cf420 3
+rtk-query-scenario-management-codegen.config.cjs
+  s_3b073162ef71bf::t_c8dc89a36e4389 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "676676a62d7b05d96ad34755125578c872547fa6",
+  "prompts": {},
+  "sessions": {
+    "s_3b073162ef71bf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20882-d339-74f3-bf24-95b43cad305b",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+src/components/manual-test-runs/components/ManageScenariosDialog.tsx
+  s_7e712ef80ebb10::t_9b8a438c92155d 4-5,14,16-19,24,151-159,188-201,203,210-224
+src/components/manual-test-runs/components/ManualRunDetailsDialog.tsx
+  s_490ac9a97ff53c::t_60aea89cf21d50 4,6,9,12-13,84-96
+src/components/manual-test-runs/components/ManualRunEnvironmentEditor.tsx
+  s_490ac9a97ff53c::t_b43388af630727 1-144
+src/components/manual-test-runs/components/ManualRunScenarioSummary.tsx
+  s_490ac9a97ff53c::t_3a831897ddef1f 1-92
+src/components/manual-test-runs/components/ScenarioFolderList.tsx
+  s_7e712ef80ebb10::t_e3ac012c96a042 1-57
+src/components/manual-test-runs/components/ScenarioSelectionTable.tsx
+  s_7e712ef80ebb10::t_fb0cb93ed61384 1-137
+src/components/manual-test-runs/components/ScenarioSuiteFilter.tsx
+  s_7e712ef80ebb10::t_e199e45230513b 1-150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0cccf7e51cce76eadcc1a098615a6392f69ae379",
+  "prompts": {},
+  "sessions": {
+    "s_490ac9a97ff53c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f3c2-5162-72c0-916a-c9a36921cddb",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_7e712ef80ebb10": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f3c1-9c1b-7f12-baa9-ad32b916a838",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

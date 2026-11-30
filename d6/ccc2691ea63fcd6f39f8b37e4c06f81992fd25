@@ -1,0 +1,104 @@
+src/components/manual-test-runs/components/CompleteManualRunDialog.tsx
+  s_05402b433d81e0::t_ca799bbc7ec458 1-68
+src/components/manual-test-runs/components/BulkAssigneePicker.tsx
+  s_05402b433d81e0::t_ea0912e467b14a 1-71
+src/components/results/assign-issue-modal/ResultRelatedScenarios.tsx
+  s_05402b433d81e0::t_7a99841e744195 21-24,85-87,146,173-174,181-182
+src/components/manual-test-runs/components/ManualRunScenarioTable.tsx
+  s_05402b433d81e0::t_52870b3ab521b1 1-327
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  s_05402b433d81e0::t_c5cec14673a6b6 4-5,7,20,27,30-36,39-49,59-60,72,87,97-116,170-175,182-188,306,320,332,338,342,372-401,403-408,423,482-494,576-591,609,621,630,752,765,771,776-783,786-794
+src/components/test-scenarios/components/catalog/CatalogFilters.tsx
+  s_f9ea3ade7ef898::t_bcd5a6143ce0d2 30,110,156-165,169,262,321-325,338,425-433,435-438,440,442,445-447,449-459,461,463-470,472,474-513,516-545
+  s_ecd3eba82d6bb1::t_a31ef91815b5fe 27-29,31
+src/components/test-scenarios/components/catalog/CatalogSidebar.tsx
+  s_f9ea3ade7ef898::t_d8bde03d953249 124,154,167-186,273,305,348
+  s_ecd3eba82d6bb1::t_707897b768fca6 99-102
+src/components/manual-test-runs/components/manualRunResults.ts
+  s_05402b433d81e0::t_3f926bd2785bef 1-28
+src/components/manual-test-runs/components/useManualRunScenarioFilters.ts
+  s_05402b433d81e0::t_13f5a7d9407c81 1-67
+src/components/manual-test-runs/components/SearchableFilter.tsx
+  s_05402b433d81e0::t_674c1fe503ff7f 1-136
+src/components/manual-test-runs/components/ManualRunHeader.tsx
+  s_05402b433d81e0::t_be6871ef6c23d9 1-189
+src/components/test-scenarios/components/SuitePicker.tsx
+  s_53045e2e1516ba::t_37f543654aa8fa 152
+  s_ecd3eba82d6bb1::t_4648f406915f2e 116-119,288-299,301,311,330
+src/components/test-scenarios/components/catalog/CatalogTables.tsx
+  s_f9ea3ade7ef898::t_0632dc6fda45bd 117-131,154,253-254,415-421,442,499-509,526,538
+  s_ecd3eba82d6bb1::t_31fce2496e0ea8 116
+src/components/manual-test-runs/components/useManualRunList.ts
+  s_05402b433d81e0::t_461243a60590d3 1-129
+src/components/manual-test-runs/components/DeleteManualRunDialog.tsx
+  s_05402b433d81e0::t_1735e838426692 1-53
+src/components/manual-test-runs/components/ManualRunSidebar.tsx
+  s_05402b433d81e0::t_d439f889f716e1 1-461
+src/components/manual-test-runs/components/useRunFiltersPopover.ts
+  s_05402b433d81e0::t_bb2a7b99468905 1-26
+src/components/manual-test-runs/components/ScenarioSuiteFilter.tsx
+  s_7e712ef80ebb10::t_e199e45230513b 47,139,146
+  s_ecd3eba82d6bb1::t_5f3b65ce1c6b36 29-43
+src/components/manual-test-runs/components/AssigneePicker.tsx
+  s_ecd3eba82d6bb1::t_3486d3ae6ffd55 89-98,102,137
+src/components/manual-test-runs/components/ManualRunDetailsDialog.tsx
+  s_ecd3eba82d6bb1::t_0c8bf07361fea9 63-67,154
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  s_ecd3eba82d6bb1::t_f757d0e8564e44 748-785,850,958,960,962-963,1081
+src/components/test-scenarios/components/TestScenarioForm.tsx
+  s_ecd3eba82d6bb1::t_683682b303787a 134-165,171-172,433,536,610
+src/components/test-scenarios/components/TestSuiteAddScenariosDialogView.tsx
+  s_ecd3eba82d6bb1::t_b2860912e6864b 76-101,103,105-119,121-135,138-144,146-149,151-190,192-221,224-227
+src/pages/ManualTestRuns/ManualTestRunScenarioPage.tsx
+  s_ecd3eba82d6bb1::t_7cfaeb37e40ef0 268-276,281,316-328,638-680,717,734,774,828
+src/pages/ManualTestRuns/NewManualTestRunPage.tsx
+  s_ecd3eba82d6bb1::t_ee8b35ec880cb6 135-149,157,159,161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d6ccc2691ea63fcd6f39f8b37e4c06f81992fd25",
+  "prompts": {},
+  "sessions": {
+    "s_05402b433d81e0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f3ce-14ce-74f3-8d3f-c95eac3670da",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_53045e2e1516ba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19cb9-b6d1-7c00-9433-d9384dcddae0",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_7e712ef80ebb10": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f3c1-9c1b-7f12-baa9-ad32b916a838",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_ecd3eba82d6bb1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f3fb-58af-7f60-843a-a95f224376e7",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_f9ea3ade7ef898": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f3b0-8964-7e42-8ead-baaa4314c87e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

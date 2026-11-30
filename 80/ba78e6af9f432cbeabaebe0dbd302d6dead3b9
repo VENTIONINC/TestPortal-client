@@ -1,0 +1,16 @@
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  h_fb7eb706e816d1 5,546-547,551,559,561,574-575,624-625
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  h_fb7eb706e816d1 1769-1777,2295-2314,2316-2366,2369-2370,2372-2374,2376-2377,2379-2380,2382-2423,2425-2426,2428-2430,2432-2435
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "80ba78e6af9f432cbeabaebe0dbd302d6dead3b9",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+src/components/manual-test-runs/components/ManualTestRunWorkspace.tsx
+  s_f5a0c0b9de1381::t_fdc3caf7bf845d 1211-1217,1220
+  s_f5a0c0b9de1381::t_bdacb4e0550645 392,483,547,682
+  s_f5a0c0b9de1381::t_c21b395fb1b9e0 43,1396,1398,1400,1402
+src/theme/colors/palette.ts
+  s_f5a0c0b9de1381::t_ff32559996768b 36,58,124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "284088dfa47c117c379607b4b6bd525cb567344c",
+  "prompts": {},
+  "sessions": {
+    "s_f5a0c0b9de1381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e3bd-1148-7023-8b9a-f5c7ecec06da",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

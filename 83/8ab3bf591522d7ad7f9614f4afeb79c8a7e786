@@ -1,0 +1,15 @@
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  h_fb7eb706e816d1 950-1038,2135-2150,2152-2154
+  h_fb7eb706e816d1 190-205,1853-1856,1860-1862,1867-1868
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "838ab3bf591522d7ad7f9614f4afeb79c8a7e786",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

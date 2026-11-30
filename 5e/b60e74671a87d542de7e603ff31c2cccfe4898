@@ -1,0 +1,64 @@
+src/components/manual-test-runs/components/ManualTestRunHistoryView.tsx
+  s_c3e2eff3ffb570::t_6468752c041e23 71-72,141
+src/__tests__/components/manual-test-runs/ManualTestRunHistoryView.test.tsx
+  s_c3e2eff3ffb570::t_cd034cda3d772a 87,106,114
+src/components/manual-test-runs/components/ManualTestRunDetailsView.tsx
+  s_06f03f0e41cad1::t_7c6b6918a356e7 559
+src/components/test-scenarios/components/TestScenarioForm.tsx
+  s_1f2ca70b609f7c::t_101463b0c897ab 4,253,296,336-346,349,352,365-392,394-430,432-457
+  s_59ad9adedaa0f2::t_abd2a445abfbf7 229,238-239,251,334
+  s_c3e2eff3ffb570::t_87fb2928aec6ca 252,273-292,297-325
+  s_f59f6e3a14953b::t_dfb8e07cbb1317 326-333,335
+  s_1f2ca70b609f7c::t_00b8526d04d91d 458
+  s_1f2ca70b609f7c::t_73dae3a8c82777 293-295
+src/__tests__/components/test-scenarios/TestScenarioForm.test.tsx
+  s_59ad9adedaa0f2::t_21b79141fda5fa 33-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "5eb60e74671a87d542de7e603ff31c2cccfe4898",
+  "prompts": {},
+  "sessions": {
+    "s_06f03f0e41cad1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a159c1-0f15-71a0-827b-d33ff71e3e6e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_1f2ca70b609f7c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a07c0c-3143-7df2-9d6d-caaf4bf381fe",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    },
+    "s_59ad9adedaa0f2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a06786-b302-7ad3-9e1c-5d2917d52ccf",
+        "model": "unknown"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    },
+    "s_c3e2eff3ffb570": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a15dcc-f65b-7d10-901f-7cc176eb2d05",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_f59f6e3a14953b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0f6ca-9eff-7a80-b6b7-feee75aa8760",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}

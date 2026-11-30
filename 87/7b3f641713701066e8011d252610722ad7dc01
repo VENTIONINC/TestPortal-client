@@ -1,0 +1,14 @@
+src/__tests__/components/test-scenarios/TestScenarioEditContainer.test.tsx
+  h_fb7eb706e816d1 115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "877b3f641713701066e8011d252610722ad7dc01",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

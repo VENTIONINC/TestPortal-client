@@ -1,0 +1,55 @@
+src/components/test-scenarios/components/TestScenarioForm.tsx
+  s_21eba61bd8dc40::t_50b1fb5305fd63 21,24,79-93,95,98-119,121-133,184,365,488
+src/components/test-scenarios/components/catalog/CatalogDialogs.tsx
+  s_f9ea3ade7ef898::t_d4f7194b43c1c2 1-217
+src/components/test-scenarios/components/catalog/CatalogHeader.tsx
+  s_f9ea3ade7ef898::t_e163a7d3aa070c 1-287
+src/components/test-scenarios/components/catalog/CatalogSidebar.tsx
+  s_f9ea3ade7ef898::t_d8bde03d953249 1-407
+src/components/test-scenarios/components/catalog/types.ts
+  s_f9ea3ade7ef898::t_243019c2a87b78 1-158
+src/components/test-scenarios/components/catalog/utils.ts
+  s_f9ea3ade7ef898::t_17b97a0486f42c 1-40
+src/components/test-scenarios/hooks/useScenarioFolderPicker.ts
+  s_21eba61bd8dc40::t_d4257ed21bf7bb 1-42
+src/components/test-scenarios/hooks/useScenarioTextareaAutosize.ts
+  s_21eba61bd8dc40::t_5f9c8c7a771390 1-37
+src/components/test-scenarios/components/catalog/CatalogBulkActions.tsx
+  s_a6fb8895dff949::t_a3c67415470de7 1-223
+src/components/test-scenarios/components/catalog/CatalogFilters.tsx
+  s_f9ea3ade7ef898::t_bcd5a6143ce0d2 1-533
+src/components/test-scenarios/components/catalog/CatalogTables.tsx
+  s_f9ea3ade7ef898::t_0632dc6fda45bd 1-689
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d0cfc6893a94191da7e210763fe443dff57f6a31",
+  "prompts": {},
+  "sessions": {
+    "s_21eba61bd8dc40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f3b4-a50d-7353-949d-6c425f32ee08",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_a6fb8895dff949": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f3b7-2e2c-75f0-8c30-3b8a0ddb4202",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_f9ea3ade7ef898": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f3b0-8964-7e42-8ead-baaa4314c87e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

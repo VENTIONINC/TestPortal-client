@@ -1,0 +1,19 @@
+src/components/test-scenarios/components/TestScenarioDetailsView.tsx
+  s_a08f11e5f078ac::t_fe9607f26a6ec5 30-31,38-56,58-81,84-95,97-98,100-164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "b3c4e2ca60edff3f1fa57698600f4662d5bcce46",
+  "prompts": {},
+  "sessions": {
+    "s_a08f11e5f078ac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a15991-5c8c-7fb3-9d39-860174766498",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

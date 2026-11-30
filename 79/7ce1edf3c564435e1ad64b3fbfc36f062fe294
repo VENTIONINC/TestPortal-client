@@ -1,0 +1,54 @@
+src/redux/slices/contextMenu.ts
+  s_5ebf6d29d5f42c::t_d1262d327b774d 17-18
+src/components/test-scenarios/hooks/useTestScenarioContextMenu.ts
+  s_5ebf6d29d5f42c::t_14f143e2592793 51,67-68
+src/components/context-menu/context-menu.tsx
+  s_5ebf6d29d5f42c::t_3495d0043e7414 140,179-183,188,199
+src/components/test-scenarios/components/TestScenarioDetailsView.tsx
+  s_5ebf6d29d5f42c::t_424a8bc0ffdde5 81
+  h_fb7eb706e816d1 97,101
+  s_5ebf6d29d5f42c::t_5d4b4e1dd17ee1 107
+  s_5ebf6d29d5f42c::t_0fc0ee0ef9367f 114
+  s_5ebf6d29d5f42c::t_d47d3db5d9089e 35-46,116,120-121,123,129,134,136,138-140,158,171
+src/__tests__/components/test-scenarios/TestScenarioDetailContainer.test.tsx
+  s_5ebf6d29d5f42c::t_1a44b2b528f1d1 89,91,94,96-100,107,109,111,113,115,117,119,121
+  s_5ebf6d29d5f42c::t_c1659dc2ff39dd 162,166
+src/components/test-scenarios/components/TestScenarioForm.tsx
+  s_5ebf6d29d5f42c::t_a18c76065c254b 632
+  h_fb7eb706e816d1 191-208,276-278,306,308,336,342,344,357,359,379-381,394,399-411,417,422,487,538,567
+src/components/test-scenarios/containers/TestScenarioDetailContainer.tsx
+  s_5ebf6d29d5f42c::t_9f4785b6362616 39
+  s_5ebf6d29d5f42c::t_5985a305bcf8a0 66-68,132
+src/__tests__/components/ui/components/Dialogs/delete-test-scenario/DeleteTestScenarioDialog.test.tsx
+  s_5ebf6d29d5f42c::t_03d82ed01b95d6 21,27-30,32,38-42,47,50,78
+src/components/test-scenarios/containers/TestScenarioEditContainer.tsx
+  s_5ebf6d29d5f42c::t_01b9c0c2ac2ccf 126
+src/__tests__/components/test-scenarios/TestScenarioDetailsView.test.tsx
+  s_5ebf6d29d5f42c::t_18dca30a8768f9 81-91
+  s_5ebf6d29d5f42c::t_ac2152828f3641 27
+src/components/ui/components/Dialogs/delete-test-scenario/delete-test-scenario-dialog.tsx
+  h_fb7eb706e816d1 7-8,63-70,73-76,78,102,104
+src/__tests__/components/test-scenarios/TestScenarioEditContainer.test.tsx
+  s_5ebf6d29d5f42c::t_bdae5b06419ad1 131,139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "797ce1edf3c564435e1ad64b3fbfc36f062fe294",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  },
+  "sessions": {
+    "s_5ebf6d29d5f42c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c53a-34a1-72d2-9e27-a8f4265a36ca",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

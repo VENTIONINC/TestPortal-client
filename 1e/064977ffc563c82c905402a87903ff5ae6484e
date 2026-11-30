@@ -1,0 +1,70 @@
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  h_fb7eb706e816d1 19-23,33,48,50,77-80,92-99,107,186-196,209-226,228-230,237,239-241,263-266,269,272,282-284,446-521,524-552,554,590-595,597,655-659
+src/redux/apis/extendedApi.ts
+  h_fb7eb706e816d1 122-124,155-166,429-432,434
+src/redux/apis/generatedScenarioManagementApi.ts
+  s_8d5d9b54dfaea7::t_e2f2b7a3883cdf 307,328,341,356,378,442-443
+src/redux/apis/generatedApi.ts
+  s_8d5d9b54dfaea7::t_e34176655f4cd0 1041-1061,1221-1264,2043-2056,2153,2174,2187,2202,2224,2280-2377,2386-2387,3461-3466,3780-3781,3798-3801
+src/components/test-scenarios/components/SuitePicker.tsx
+  h_fb7eb706e816d1 182,204,212,227,258-259,264,270,293,297-302
+scripts/generate-scenario-management-api.cjs
+  h_fb7eb706e816d1 20-23,26
+src/components/test-scenarios/containers/TestSuiteAddScenariosDialogContainer.tsx
+  h_fb7eb706e816d1 5
+  s_8d5d9b54dfaea7::t_c42836429236da 7,10-11,22-23,25-29,42,44,47,49,52,55,61-73,78,81,85,91,93-94,96-110,121-123,130,141,145
+src/components/test-scenarios/constants.ts
+  h_fb7eb706e816d1 7
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  h_fb7eb706e816d1 5,65,103-107,134-151,155,247,254,307-337,611-626,636-639,645-654,660-752
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  h_fb7eb706e816d1 58,111,116-119,226,241,632
+src/components/test-scenarios/components/TestScenarioCatalogView.tsx
+  h_fb7eb706e816d1 2469-2474,2572,2576
+  s_7f0a8432cfc6c6::t_a670599db5bc7b 2476-2485
+  s_53045e2e1516ba::t_9e683d541e35d0 2451,2488
+  s_7f0a8432cfc6c6::t_7bb61ee9145a7f 31,38-39,42,59-62,70-91,109,135,169-173,240-241,243-247,249,262-271,273-280,289-290,309,312-313,334-335,337-338,340-341,344-345,348-349,351-352,359,365,374-396,398-412,427-430,432,434,452-469,477,481,493-494,496-519,783,785-787,797,819-824,1196-1200,1209-1210,1244-1258,1287,1303-1306,1380,1386-1387,1433,1467-1477,1528-1626,1649,1704-1705,1709,1714,1735-1736,1738-1739,1825,1832,1846-1880,1889-1894,1898,1910-1925,1927,1944-2090,2092-2150,2153-2154,2156-2181,2207,2225,2236,2240,2265,2300-2305,2310-2364,2394-2395,2400,2413-2416,2464,2475,2486-2487,2506-2530,2533,2535,2539-2541,2546-2571,2573-2575,2577-2655,2657-2678,2686-2704,2740,2818,2825-2831,2838,2847,2851,2898-2901,2918,2921
+src/components/test-scenarios/components/TestSuiteAddScenariosDialogView.tsx
+  h_fb7eb706e816d1 4-5,7,15,21-23,30,41,44,52-54,61,70,73,78,81-82,84-104,109-110,114,125-126,129-130,133-134,141-143,148-154,156-157,161,166,169,172,175-179,192,195-196,200-202,211,214
+src/components/test-scenarios/components/TestScenarioForm.tsx
+  h_fb7eb706e816d1 676-677
+src/__tests__/components/test-scenarios/TestScenarioForm.test.tsx
+  h_fb7eb706e816d1 126,145-150,162-178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1e064977ffc563c82c905402a87903ff5ae6484e",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  },
+  "sessions": {
+    "s_53045e2e1516ba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19cb9-b6d1-7c00-9433-d9384dcddae0",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_7f0a8432cfc6c6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ab86-dbc3-7c30-985b-29d3dda7a855",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_8d5d9b54dfaea7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1aafc-3f34-7eb1-93da-7065ea5cee83",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+src/__tests__/components/manual-test-runs/ManualTestRunDetailsView.test.tsx
+  s_06f03f0e41cad1::t_b32c62545c3e19 20-22,92-116,122-129,135-136,138-140,200-203,213,227,229,232-238,245-254,256-262,270-276,283-293,300,307-311,314-318,325,342-347,366-372,386-389,395,406,418-420,457-476,495-496,505-514,522-527,539,553,562,576,594,596,606,609,627,638,651-655,719-721,756-764,782-821
+src/components/manual-test-runs/components/ManualTestRunDetailsView.tsx
+  s_678554852b6dde::t_07d3aac5ad41aa 857-862,864-869,893
+  s_06f03f0e41cad1::t_7c6b6918a356e7 5-6,12-17,27-28,48,66-74,77-79,99,111-114,117-119,145,165,177-181,190-191,214-238,242-247,276-277,283-289,312-318,342,344-346,351-352,357,365-468,498-511,514-516,545-547,553-561,563-565,576-580,596-598,623-625,635-637,659-662,672-673,678-682,693-727,729-733,735-745,747-749,756-765,767-791,794-819,826-827,830-838,841,853-854,856,863,870-890,892,894-899,901-907,909-946,955-962,971-977,981-982,985,988-990,992-994,1003-1008,1021-1083,1088
+  s_06f03f0e41cad1::t_02deb60dfd3b56 839-840,842-852,855,891
+src/components/manual-test-runs/components/ManualTestRunCompletionDialog.tsx
+  s_06f03f0e41cad1::t_6179baad9e6327 8,10,16,23,34,45-48,51-59,73-75,81-83
+src/components/manual-test-runs/containers/ManualTestRunDetailContainer.tsx
+  s_06f03f0e41cad1::t_3463763ce9b917 190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "a29047e07cb7e7a8bbe17a277ced31e85d7adaff",
+  "prompts": {},
+  "sessions": {
+    "s_06f03f0e41cad1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a159c1-0f15-71a0-827b-d33ff71e3e6e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_678554852b6dde": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0b4f2-a3ec-7b43-b027-7e741d33c193",
+        "model": "unknown"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+docs/TEST_SCENARIO_ORGANIZATION.md
+  s_6892edbf716987::t_5491849ca15210 13-20
+src/__tests__/components/test-scenarios/TestScenarioCatalogBoundary.test.tsx
+  s_6892edbf716987::t_768691f2dca9bf 27-29,77,148-161
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_6892edbf716987::t_96b5667828a341 51-85,116,162-181,195-198,231-235,239-248,268-278,299-302,318-321
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  s_6892edbf716987::t_355f5503be164a 206,209,222
+src/__tests__/components/test-scenarios/TestScenarioCreateContainer.test.tsx
+  s_6892edbf716987::t_59ec2a49ff8430 4,7-11,13-22,25,28-34,36-45,47-48,52-57,60,62-68,70-81,83-92,94-98,100-114
+src/__tests__/components/test-scenarios/TestScenarioDetailBoundary.test.tsx
+  s_6892edbf716987::t_9ceb47327a3096 59,144,150
+src/__tests__/components/test-scenarios/TestScenarioDetailsView.test.tsx
+  s_6892edbf716987::t_94dd3e9fb63e13 12-13,39-40
+src/__tests__/components/test-scenarios/TestScenarioEditContainer.test.tsx
+  s_6892edbf716987::t_73262f9a5a88b6 7-35,40-50,52-53,55-56,58-59,61,67-75,77-90,92-93,97-106,108-112,114-121,123-129,131-149,151-164,166-179
+src/__tests__/components/test-scenarios/TestScenarioForm.test.tsx
+  s_6892edbf716987::t_040b86ccfe2887 8,15-25,27,29,31-39,41-50,52,54-72,74-89,91-116,118,120-124,127-140
+src/__tests__/components/test-scenarios/TestScenarioStepsEditor.test.tsx
+  s_6892edbf716987::t_ca9af1dac041ef 43,48,51
+src/__tests__/components/test-scenarios/testScenarioPatch.test.ts
+  s_6892edbf716987::t_a4738fe885a02c 43-45,55,69,80,107,113,125-133
+src/__tests__/components/test-scenarios/useTestScenarioDetail.test.tsx
+  s_6892edbf716987::t_4a3cd27188f2d9 19,24,84
+src/__tests__/redux/apis/testScenarioApi.test.ts
+  s_6892edbf716987::t_fbaef7ab53c5c7 42-45,50,129-134,303-306,363-397
+src/__tests__/schemas/testScenarioSchemas.test.ts
+  s_6892edbf716987::t_4105e73454f91f 46-47,62
+src/components/test-scenarios/components/TestScenarioForm.tsx
+  s_6892edbf716987::t_67ec40a1bd101f 4,6,8,11,13,16-24,34-35,43-58,60-62,64-65,69-75,81-83,91-94,98-103,105-114,119-120,123,126-133,135-136,138-146,149-161,163-165,167-188,191,193-206,209-216,218-225,230-232,240-251,253-254,258-269,274-275,278-288,290-390,392-552,555-669,672
+src/components/test-scenarios/containers/TestScenarioCatalogBoundary.tsx
+  s_6892edbf716987::t_256a20cb2b184b 4-7,14-22
+src/components/test-scenarios/containers/TestScenarioCreateContainer.tsx
+  s_6892edbf716987::t_b2d6595da25269 10,15,17,23,25,27,29-40,42-48,50-52,55-66,68-71,73-80,82-84,89-104,107-110
+src/components/test-scenarios/containers/TestScenarioEditContainer.tsx
+  s_6892edbf716987::t_63af7493057056 3,9-14,17-18,20-25,27,32-39,43-45,48-60,62-95,99-102,104-114,118-123,125-127,131-139,142-151,153-163,165,167-177,180-181,183,185-187,190-193
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  s_6892edbf716987::t_e17e61ae41567b 5,24,29-30,39,55-57
+src/components/test-scenarios/hooks/useTestScenarioDetail.ts
+  s_6892edbf716987::t_fdab74bdbf7945 20-24
+src/components/test-scenarios/types.ts
+  s_6892edbf716987::t_40300e23b19c3c 19,25
+src/components/test-scenarios/utils.ts
+  s_6892edbf716987::t_60aaf59b82ca8e 58,70,79,106,116,151-158
+src/redux/apis/baseApi.ts
+  s_6892edbf716987::t_2d0d7a94f68021 60-66,99
+src/redux/apis/extendedApi.ts
+  s_6892edbf716987::t_b52ec816eddc95 120
+src/redux/apis/generatedApi.ts
+  s_6892edbf716987::t_99fd8480fe6592 3026-3040,3042,3046,3066,3068-3077,3144,3147-3150,3162
+src/redux/apis/generatedScenarioManagementApi.ts
+  s_6892edbf716987::t_a4ebf62c900ab1 450
+src/redux/slices/projects.ts
+  s_6892edbf716987::t_009a0c25a43b72 40
+src/schemas/testScenarioSchemas.ts
+  s_6892edbf716987::t_441ebf1b372806 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5031d9bfb8703b10f0e80c3929b91cbeb0a3126f",
+  "prompts": {},
+  "sessions": {
+    "s_6892edbf716987": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a18e74-6591-7202-9244-9009c4b26aa8",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

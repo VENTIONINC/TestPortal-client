@@ -1,0 +1,238 @@
+src/components/manual-test-runs/components/ManageScenariosDialog/hooks/useManageScenariosDialog.ts
+  s_ff922173a90e95::t_635bd9dcb60c4b 1-12
+src/components/test-scenarios/components/catalog/utils.ts
+  s_d6a947a24442f5::t_c74d355667fdb2 4-5,13-19
+src/components/manual-test-runs/components/ManageScenariosDialog/SelectScenariosDialog.tsx
+  s_ff922173a90e95::t_cf75496d774eaf 1-42
+src/__tests__/components/test-scenarios/TestScenarioCatalogBoundary.test.tsx
+  s_1cdb3a72a3145f::t_d3f51e95a772bd 5,17-18,139,154,167-168,170
+src/components/manual-test-runs/components/ManualRunDetailsDialog/hooks/useManualRunDetailsSave.ts
+  s_1cdb3a72a3145f::t_ca5c83fc1f9c0b 1-95
+src/components/test-scenarios/components/TestScenarioCatalogView/hooks/useCatalogDialogs.ts
+  s_1cdb3a72a3145f::t_7ff7103c544aba 1-43
+src/components/manual-test-runs/components/ManageScenariosDialog/hooks/useSelectScenariosDialog.ts
+  s_ff922173a90e95::t_8797deb680a598 1-13
+src/components/manual-test-runs/components/ManualRunDetailsDialog/normalizeEnvironment.ts
+  s_ff922173a90e95::t_440c184ace0f55 1-14
+src/components/manual-test-runs/components/ManualRunDetailsDialog/ManualRunDetailsDialog.tsx
+  s_1cdb3a72a3145f::t_f5daef57287700 4,10,14,16,28-29,33,37,49-50,55-69,73-83,101,107,109,111,120-143,145-147
+src/redux/apis/extendedApi.ts
+  s_5f5cdeb82947ea::t_386a23da83063b 325-328
+src/components/manual-test-runs/components/DeleteManualRunDialog/DeleteManualRunDialog.tsx
+  s_1f404cacbea179::t_ebe71839802d66 4,8-9,11-14,17-20,24-25,29-54,58,65,75,78
+src/components/test-scenarios/containers/TestScenarioEditContainer/TestScenarioEditContainer.tsx
+  s_1cdb3a72a3145f::t_2ee772525ac56d 6-9
+src/components/test-scenarios/components/catalog/CompactScenarioTable.tsx
+  s_1cdb3a72a3145f::t_6a3389aa868b31 16-32,48
+src/components/manual-test-runs/components/DeleteManualRunDialog/hooks/useDeleteManualRunDialog.ts
+  s_1cdb3a72a3145f::t_bc06d07ed5f7d7 1-12
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  s_1cdb3a72a3145f::t_35a334a5e24467 40,95,250-255,460,472,478,585-586,608,610,617
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  s_1cdb3a72a3145f::t_305e25d354aedf 5,15-16,120-131,285,289,296,301,564-576,579,627,703-718,725-736,739,803,819,828,833-859,991-1080
+src/components/manual-test-runs/components/ManualRunDetailsDialog/ManualRunEnvironmentEditor.tsx
+  s_1cdb3a72a3145f::t_d207f07e0fc295 13,18
+src/components/test-scenarios/components/catalog/CatalogFilters.tsx
+  s_1cdb3a72a3145f::t_9ab9f993686563 13-18,23,127-134,141,281-286,291,360-364
+src/components/test-scenarios/components/TestScenarioForm/hooks/useScenarioTextareaAutosize.ts
+  s_1cdb3a72a3145f::t_d5936c9cf9ba44 8
+src/components/test-scenarios/components/catalog/dialogs/DeleteSelectedScenariosDialog.tsx
+  s_1cdb3a72a3145f::t_338a8c97369252 1-67
+src/components/test-scenarios/components/catalog/dialogs/hooks/useDeleteSelectedScenariosDialog.ts
+  s_d6a947a24442f5::t_0e1c4322868fce 1-14
+src/components/test-scenarios/hooks/useCatalogScopeLifetime.ts
+  s_1cdb3a72a3145f::t_23039faeef89db 1-17
+src/components/manual-test-runs/components/CompleteManualRunDialog/hooks/useCompleteManualRunDialog.ts
+  s_1cdb3a72a3145f::t_e2f60b736fee0e 1-12
+src/__tests__/components/test-scenarios/components/catalog/dialogs/manage-suite-scenarios/TestSuiteAddScenariosDialog.test.tsx
+  s_1cdb3a72a3145f::t_bbe3d1052e1a71 1-100
+src/components/test-scenarios/containers/TestScenarioCatalogBoundary.tsx
+  s_1cdb3a72a3145f::t_544dd8bd020ba3 12-16
+src/components/test-scenarios/components/catalog/dialogs/manage-suite-scenarios/hooks/useManageSuiteScenariosDialog.ts
+  s_1cdb3a72a3145f::t_bdaec9f551198e 1-14
+src/components/test-scenarios/components/catalog/dialogs/hooks/useCatalogConfirmation.ts
+  s_1cdb3a72a3145f::t_634144207b2e79 1-43
+src/components/test-scenarios/containers/TestScenarioEditContainer/hooks/useTestScenarioEdit.ts
+  s_1cdb3a72a3145f::t_c00a152cad4df3 12-14
+src/components/manual-test-runs/components/ManualRunDetailsDialog/index.ts
+  s_1cdb3a72a3145f::t_a5e83a4ec4ceca 1-6
+src/components/manual-test-runs/components/ManualRunSidebar/ManualRunSidebar.tsx
+  s_9a417d1720f7df::t_c192df4cbbf80a 9
+src/components/manual-test-runs/components/DeleteManualRunDialog/index.ts
+  s_1cdb3a72a3145f::t_798437f60c668e 1-4
+src/components/manual-test-runs/components/ManageScenariosDialog/ScenarioSelectionTable.tsx
+  s_ff922173a90e95::t_7b96fdc608d4f7 30,40,64,90
+src/components/manual-test-runs/components/ManageScenariosDialog/ManageScenariosDialog.tsx
+  s_ff922173a90e95::t_43757698d181b4 1-41
+src/components/test-scenarios/components/catalog/CatalogTableStates.tsx
+  s_1cdb3a72a3145f::t_377ff787200288 18,25-33
+src/components/manual-test-runs/components/ManualRunDetailsDialog/ManualRunScenarioSummary.tsx
+  s_1cdb3a72a3145f::t_0c5b3b80eebead 10,15-16,90
+src/components/manual-test-runs/components/ManualRunSidebar/ManualRunSidebarFilters.tsx
+  s_9a417d1720f7df::t_60cb80bbde5cd7 8-9
+src/components/manual-test-runs/components/CompleteManualRunDialog/index.ts
+  s_1cdb3a72a3145f::t_6dd1eff5a9d4b2 1-4
+src/components/test-scenarios/components/catalog/CatalogHeader.tsx
+  s_1cdb3a72a3145f::t_bc0f7d7264959b 21,30-52,54,64,68,74,78,84,87,97,100,138,143,149,173,185,203,209,235
+src/__tests__/components/manual-test-runs/ManualTestRunWorkspace.test.tsx
+  s_1f404cacbea179::t_5484ece407bc7e 3-7,11-12,14,16,18-20,22,27,29,38-45,48-83,88,97,100,102,104-105,111,115,122-238,246,271,277,305,307,309,336
+src/components/test-scenarios/components/TestScenarioCatalogView/TestScenarioCatalogView.tsx
+  s_1cdb3a72a3145f::t_b0155260cc3c9a 11-20,22,29-31,33,113,166-173,272,279,281,290,292,300,304,308,317,322,330,657,664-706,708-714,729-737,741-759,762-791,835-836,848,857-858,862,887,983,1052
+src/components/manual-test-runs/components/ManualRunDetailsDialog/EditManualRunDetailsDialog.tsx
+  s_1cdb3a72a3145f::t_df30b2f220e36b 1-58
+src/components/test-scenarios/components/catalog/CatalogBulkActions.tsx
+  s_1cdb3a72a3145f::t_7640657bc46605 186-192,198
+src/components/test-scenarios/components/catalog/CatalogPagination.tsx
+  s_1cdb3a72a3145f::t_23f53d4333d202 11-18,25
+src/pages/ManualTestRuns/NewManualTestRunPage.tsx
+  s_1cdb3a72a3145f::t_81087e16e77ddc 155
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_1cdb3a72a3145f::t_c01da12a97147a 5,23-30,96,107,115,126,146,189,213-221,229-235,242,249,258,500-553,619,634,646,661,670,705,732,747
+  s_53045e2e1516ba::t_16276dbf9371cb 222-224
+  s_53045e2e1516ba::t_91d214391c45fa 240
+  s_53045e2e1516ba::t_168ceea4887232 226-228,236-238
+  s_53045e2e1516ba::t_8ef61656c95313 225,239,557-558
+  s_53045e2e1516ba::t_5ffeb97cf21bb7 554-556
+src/components/test-scenarios/components/catalog/dialogs/manage-suite-scenarios/TestSuiteAddScenariosDialogView.tsx
+  s_1cdb3a72a3145f::t_77a4887aab2cb6 9,84-86,344
+src/components/test-scenarios/components/catalog/dialogs/hooks/useCatalogOrganizationDialog.ts
+  s_1cdb3a72a3145f::t_db0b2390253475 1-12
+src/__tests__/components/manual-test-runs/ManageScenariosDialog.test.tsx
+  s_ff922173a90e95::t_68ac855b050709 8-11,22,28,32-105,107-108,114-117,121,139,141,145,147-152,156-157,162,166
+src/components/test-scenarios/containers/TestScenarioEditContainer/index.ts
+  s_1cdb3a72a3145f::t_64039eb15e3c33 1-4
+src/components/manual-test-runs/components/ManageScenariosDialog/ScenarioSelectionDialog.tsx
+  s_ff922173a90e95::t_2cec1381645f86 13-14,16,18,20-22,25,29,32,34,37-38,41,45-46,69,71-80,84-89,162,187,193,200,206-207,209
+src/components/manual-test-runs/components/ManualRunSidebar/ManualRunSidebarList.tsx
+  s_9a417d1720f7df::t_6823972fb465de 9
+src/redux/slices/dialog.ts
+  s_1cdb3a72a3145f::t_65e83073906e14 4-5,14-15,36,41,46-54,61,63-71,76,79-80,83,95
+src/components/test-scenarios/containers/TestScenarioEditContainer/hooks/useTestScenarioEditNavigation.ts
+  s_1cdb3a72a3145f::t_ed0ae25af0e8f3 9,15-16
+src/__tests__/components/test-scenarios/renderWithCatalogProviders.tsx
+  s_1cdb3a72a3145f::t_2d81b4a142b190 1-31
+src/components/test-scenarios/components/catalog/SuiteScenarioTable.tsx
+  s_1cdb3a72a3145f::t_57ec2d93d8d664 15-36,57
+src/components/manual-test-runs/components/ManageScenariosDialog/hooks/useManageScenarioSelection.ts
+  s_ff922173a90e95::t_5bb6455c5a5815 8,41
+src/components/test-scenarios/components/catalog/CatalogSidebar.tsx
+  s_1cdb3a72a3145f::t_f863efa4a2b1d3 37-67,97
+src/components/test-scenarios/components/TestScenarioForm/hooks/useScenarioFolderPicker.ts
+  s_1cdb3a72a3145f::t_66b5833b864738 6
+src/components/test-scenarios/components/catalog/types.ts
+  s_1cdb3a72a3145f::t_0720d36a9585ed 116,139
+src/components/test-scenarios/components/catalog/dialogs/manage-suite-scenarios/TestSuiteAddScenariosDialog.tsx
+  s_1cdb3a72a3145f::t_7d01f792ad7888 1-76
+src/components/manual-test-runs/components/CompleteManualRunDialog/CompleteManualRunDialog.tsx
+  s_1cdb3a72a3145f::t_7ca8c24ca6e187 4,9-11,13-15,17-22,26-27,30-54,67,75,85,88
+src/components/test-scenarios/components/catalog/dialogs/RemoveScenariosFromSuiteDialog.tsx
+  s_1cdb3a72a3145f::t_61a2d6a7a33036 1-68
+src/components/test-scenarios/components/TestScenarioForm/index.ts
+  s_1cdb3a72a3145f::t_47eda73203fcd5 1-4
+src/components/test-scenarios/components/catalog/dialogs/CatalogOrganizationDialog.tsx
+  s_1cdb3a72a3145f::t_3ceac68c7f2125 4-5,8,10-11,13-20,22-30,32-38,40-49,52-82,85-89,91,94,97-99,102-107,109-117,119,123,128-131,133
+src/__tests__/redux/slices/dialog.test.tsx
+  s_1cdb3a72a3145f::t_44ccf57d834b38 1-37
+src/components/test-scenarios/components/catalog/dialogs/manage-suite-scenarios/hooks/useSuiteScenarioSelection.ts
+  s_1cdb3a72a3145f::t_b0e5a054358d80 12,17,35,52-58,61-80
+src/components/manual-test-runs/components/ManualRunDetailsDialog/hooks/useEditManualRunDetailsDialog.ts
+  s_1cdb3a72a3145f::t_085cb1672bf343 1-12
+src/components/test-scenarios/components/TestScenarioForm/hooks/useTestScenarioForm.ts
+  s_1cdb3a72a3145f::t_45d7cee241af9f 10,13
+src/components/manual-test-runs/components/ManageScenariosDialog/index.ts
+  s_ff922173a90e95::t_7483a2be01e79b 1-5
+src/components/test-scenarios/components/catalog/dialogs/hooks/useRemoveScenariosFromSuiteDialog.ts
+  s_d6a947a24442f5::t_34555198608bb6 1-14
+src/components/ui/dialog.tsx
+  s_1cdb3a72a3145f::t_c75fcb1581e489 92-94
+src/components/test-scenarios/components/TestScenarioForm/TestScenarioForm.tsx
+  s_1cdb3a72a3145f::t_5132f7d813cff0 23-25
+src/components/test-scenarios/components/TestScenarioCatalogView/index.ts
+  s_1cdb3a72a3145f::t_80f89ab9126b1d 1-4
+src/components/test-scenarios/containers/TestScenarioCreateBoundary.tsx
+  s_1cdb3a72a3145f::t_951879e50fe12e 14-19
+src/components/manual-test-runs/components/ManualTestRunWorkspace/ManualRunScenarioFilters.tsx
+  s_1cdb3a72a3145f::t_228ff60f170f6e 13
+src/components/manual-test-runs/components/ManualTestRunWorkspace/ManualRunScenarioPagination.tsx
+  s_1cdb3a72a3145f::t_fca432a8cb3e07 10
+src/components/manual-test-runs/components/ManualTestRunWorkspace/ManualTestRunWorkspace.tsx
+  s_1cdb3a72a3145f::t_bf4d7be6be33e1 4,7-19,32-34,37-39,48-83,125-126,128,130
+src/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/useManualRunEditing.ts
+  s_1cdb3a72a3145f::t_4df3bf8b276f31 4,6-7,12,16,22,26,29-30,34-42,45-54,57
+src/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/useManualRunList.ts
+  s_1cdb3a72a3145f::t_56a75c953afe51 9
+src/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/useManualRunScenarios.ts
+  s_1cdb3a72a3145f::t_2daebbb4a60b50 19-21
+src/components/manual-test-runs/components/ManualTestRunWorkspace/index.ts
+  s_1cdb3a72a3145f::t_651edf7828eb29 1-4
+src/components/manual-test-runs/components/ManualTestRunWorkspace/runWriteLock.ts
+  s_1cdb3a72a3145f::t_43f10414ee2e35 1-29
+src/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/useManualRun.ts
+  s_1f404cacbea179::t_d384b8b1ef2b13 4,13,20-21,30-31,35-38,48-54,56-66,73-74,76-79,95-96,98,137-142,144-153,156,161,166-172,177,183,188,194,208,216-221
+src/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/useManualRunScenarioFilters.ts
+  s_ff922173a90e95::t_290df58d997257 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "aaf968fdfe6e8fb1663284fccd88473c6764e7e6",
+  "prompts": {},
+  "sessions": {
+    "s_1cdb3a72a3145f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f8f8-66a6-7780-bfc0-6c4f85edbb63",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_1f404cacbea179": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f91c-0390-7ec0-8f27-fe583ff19a63",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_53045e2e1516ba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19cb9-b6d1-7c00-9433-d9384dcddae0",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_5f5cdeb82947ea": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f90f-e4bb-79b3-9fd4-d4e4fa7297f3",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_9a417d1720f7df": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f8df-1f74-71c2-b5d9-1d8408da3471",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_d6a947a24442f5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f907-8a40-7aa1-9a24-a37468c26c33",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_ff922173a90e95": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f907-634f-7c31-8396-b6081d45a3a3",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}

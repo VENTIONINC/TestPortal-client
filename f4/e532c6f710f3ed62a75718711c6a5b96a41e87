@@ -1,0 +1,19 @@
+src/components/manual-test-runs/components/ManageScenariosDialog.tsx
+  s_f5a0c0b9de1381::t_12fba1226853f7 155,165-167,255,258-261
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f4e532c6f710f3ed62a75718711c6a5b96a41e87",
+  "prompts": {},
+  "sessions": {
+    "s_f5a0c0b9de1381": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e3bd-1148-7023-8b9a-f5c7ecec06da",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
