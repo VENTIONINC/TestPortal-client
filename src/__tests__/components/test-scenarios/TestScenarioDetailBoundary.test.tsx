@@ -5,6 +5,7 @@ import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
+import { Provider } from 'react-redux';
 
 import { TestScenarioDetailBoundary } from '@/components/test-scenarios/containers/TestScenarioDetailBoundary';
 import { TestScenarioEditBoundary } from '@/components/test-scenarios/containers/TestScenarioEditBoundary';
@@ -18,6 +19,7 @@ import {
   usePutApiV2TestScenariosByScenarioIdStepsOrderMutation,
 } from '@/redux/apis/generatedApi';
 import { usePatchApiV2TestScenariosByScenarioIdMutation } from '@/redux/apis/extendedApi';
+import { store } from '@/redux/store';
 
 const routeParams = vi.hoisted(() => ({ scenarioId: 'scenario-1' as string | undefined }));
 const selectedProject = vi.hoisted(() => ({ id: 'project-a' }));
@@ -55,12 +57,28 @@ vi.mock('@/redux/apis/extendedApi', async (importOriginal) => {
   return {
     ...actual,
     usePatchApiV2TestScenariosByScenarioIdMutation: vi.fn(),
+    useDeleteApiV2TestSuitesBySuiteIdMembersMutation: vi.fn(() => [vi.fn(), { isLoading: false }]),
     useGetApiV2TestScenarioFoldersQuery: vi.fn(() => ({ currentData: [] })),
+    useGetApiV2TestSuitesQuery: vi.fn(() => ({ currentData: [] })),
+    usePostApiV2TestSuitesMutation: vi.fn(() => [vi.fn(), { isLoading: false }]),
+    usePostApiV2TestSuitesBySuiteIdMembersMutation: vi.fn(() => [vi.fn(), { isLoading: false }]),
+    usePostApiV2TestSuitesBySuiteIdMembershipChangesMutation: vi.fn(() => [vi.fn(), { isLoading: false }]),
     usePostApiV2TestScenariosByScenarioIdManualRunsMutation: vi.fn(() => [vi.fn(), { isLoading: false }]),
-    useGetApiV2ProjectsByProjectIdManualRunEnvironmentProfilesQuery: vi.fn(() => ({ data: [], isLoading: false, isError: false, refetch: vi.fn() })),
+    useGetApiV2ProjectsByProjectIdManualRunEnvironmentProfilesQuery: vi.fn(() => ({
+      data: [],
+      isLoading: false,
+      isError: false,
+      refetch: vi.fn(),
+    })),
     usePostApiV2ProjectsByProjectIdManualRunEnvironmentProfilesMutation: vi.fn(() => [vi.fn(), { isLoading: false }]),
-    usePatchApiV2ProjectsByProjectIdManualRunEnvironmentProfilesAndProfileIdMutation: vi.fn(() => [vi.fn(), { isLoading: false }]),
-    useDeleteApiV2ProjectsByProjectIdManualRunEnvironmentProfilesAndProfileIdMutation: vi.fn(() => [vi.fn(), { isLoading: false }]),
+    usePatchApiV2ProjectsByProjectIdManualRunEnvironmentProfilesAndProfileIdMutation: vi.fn(() => [
+      vi.fn(),
+      { isLoading: false },
+    ]),
+    useDeleteApiV2ProjectsByProjectIdManualRunEnvironmentProfilesAndProfileIdMutation: vi.fn(() => [
+      vi.fn(),
+      { isLoading: false },
+    ]),
   };
 });
 
@@ -77,16 +95,16 @@ const scenarioFor = (projectId: string) => ({
   projectId,
   createdById: 'user-1',
   title: `${projectId} scenario`,
-    contentMd: `# ${projectId} scenario`,
-    details: `${projectId} details`,
-    priority: null,
-    relatedIssueUrl: `https://example.test/${projectId}`,
-    preconditions: null,
-    testData: null,
+  contentMd: `# ${projectId} scenario`,
+  details: `${projectId} details`,
+  priority: null,
+  relatedIssueUrl: `https://example.test/${projectId}`,
+  preconditions: null,
+  testData: null,
 
-    steps: [],
-    contentMdHash: `${projectId}-hash`,
-    contentMdFormatVersion: 1,
+  steps: [],
+  contentMdHash: `${projectId}-hash`,
+  contentMdFormatVersion: 1,
   createdAt: '2026-09-01T10:00:00.000Z',
   updatedAt: '2026-09-02T11:00:00.000Z',
 });
@@ -96,6 +114,7 @@ const renderWithRouter = (content: ReactNode) =>
     <ChakraProvider>
       <MemoryRouter>{content}</MemoryRouter>
     </ChakraProvider>,
+    { wrapper: ({ children }) => <Provider store={store}>{children}</Provider> },
   );
 
 describe('Test Scenario route boundaries', () => {
@@ -140,13 +159,17 @@ describe('Test Scenario route boundaries', () => {
     renderWithRouter(<TestScenarioEditBoundary />);
 
     expect(mockedDetailQuery).toHaveBeenLastCalledWith({ scenarioId: 'scenario-1', projectId: 'project-a' });
-    expect(screen.getByRole('textbox', { name: 'Related issue URL' })).toHaveValue('https://example.test/project-a');
+    expect(screen.getByRole('textbox', { name: 'Requirement or ticket' })).toHaveValue(
+      'https://example.test/project-a',
+    );
   });
 
   it('clears the edit form immediately and requests the new project scope after a project switch', () => {
     const { rerender } = renderWithRouter(<TestScenarioEditBoundary />);
 
-    expect(screen.getByRole('textbox', { name: 'Related issue URL' })).toHaveValue('https://example.test/project-a');
+    expect(screen.getByRole('textbox', { name: 'Requirement or ticket' })).toHaveValue(
+      'https://example.test/project-a',
+    );
 
     selectedProject.id = 'project-b';
     mockedDetailQuery.mockReturnValue({

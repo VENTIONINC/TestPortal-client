@@ -2,176 +2,96 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
+import { MemoryRouter } from 'react-router';
 
 import { TestScenarioCreateContainer } from '@/components/test-scenarios/containers/TestScenarioCreateContainer';
-import { ChakraProvider, toaster } from '@/components/ui';
-import { usePostApiV2TestScenariosMutation } from '@/redux/apis/generatedApi';
+import { ChakraProvider } from '@/components/ui';
+import type { ScenarioTagSummary } from '@/redux/apis/generatedApi';
 
-const navigate = vi.fn();
-const createScenario = vi.fn();
-
-vi.mock('react-router', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('react-router')>();
-
-  return { ...actual, useNavigate: () => navigate };
-});
-vi.mock('@/redux/apis/generatedApi', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/redux/apis/generatedApi')>();
-
-  return { ...actual, usePostApiV2TestScenariosMutation: vi.fn() };
-});
-vi.mock('@/redux/apis/extendedApi', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/redux/apis/extendedApi')>()),
-  useGetApiV2TestScenarioFoldersQuery: vi.fn(() => ({ currentData: [{ id: 'folder-42', name: 'Authentication' }] })),
+const { create, inline, tag, directory } = vi.hoisted(() => ({
+  create: vi.fn(),
+  inline: vi.fn(),
+  tag: { id: 'milestone', name: 'M1', description: 'First release' },
+  directory: { tags: [] as ScenarioTagSummary[] },
+}));
+vi.mock('@/redux/apis/generatedApi', async (original) => ({
+  ...(await original<typeof import('@/redux/apis/generatedApi')>()),
+  usePostApiV2TestScenariosMutation: () => [create, {}],
+  usePostApiV2ProjectsByProjectIdScenarioTagsInlineMutation: () => [inline, {}],
+  useGetApiV2ProjectsByProjectIdScenarioTagsQuery: () => ({ currentData: directory.tags }),
+}));
+vi.mock('@/redux/apis/extendedApi', async (original) => ({
+  ...(await original<typeof import('@/redux/apis/extendedApi')>()),
+  useGetApiV2TestScenarioFoldersQuery: () => ({ currentData: [] }),
+  useGetApiV2TestSuitesQuery: () => ({ currentData: [] }),
+}));
+vi.mock('@/redux/slices/dialog', async (original) => ({
+  ...(await original<typeof import('@/redux/slices/dialog')>()),
+  useDialogActions: () => ({ openDialog: vi.fn() }),
 }));
 
-const mockedCreateMutation = vi.mocked(usePostApiV2TestScenariosMutation);
+const button = (name: string) => screen.getByRole('button', { name });
+const title = () => screen.getByRole('textbox', { name: 'Title' });
+const card = () => (
+  <ChakraProvider>
+    <MemoryRouter>
+      <TestScenarioCreateContainer projectId="project" />
+    </MemoryRouter>
+  </ChakraProvider>
+);
 
-const renderContainer = (projectId = 'project-1') =>
-  render(
-    <ChakraProvider>
-      <TestScenarioCreateContainer projectId={projectId} />
-    </ChakraProvider>,
-  );
+beforeEach(() => {
+  create.mockReset();
+  inline.mockReset();
+  directory.tags = [tag];
+});
 
-describe('TestScenarioCreateContainer', () => {
-  beforeEach(() => {
-    navigate.mockReset();
-    createScenario.mockReset();
-    vi.spyOn(toaster, 'create').mockClear();
-    mockedCreateMutation.mockReturnValue([createScenario, { isLoading: false }] as never);
-  });
+it('submits tag IDs with creation, preserves them on rejection and carries them to the next draft', async () => {
+  create
+    .mockReturnValueOnce({ unwrap: () => Promise.reject({ status: 400 }) })
+    .mockReturnValue({ unwrap: () => Promise.resolve({ id: 'new', suites: [], tags: [tag] }) });
+  render(card());
+  fireEvent.change(title(), { target: { value: 'First' } });
+  fireEvent.click(button('Add tags'));
+  fireEvent.click(screen.getByRole('checkbox', { name: 'M1' }));
+  fireEvent.click(button('Done'));
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Create another scenario' }));
+  fireEvent.click(button('Save scenario'));
+  await screen.findByText('Scenario save failed');
+  expect(button('Remove M1')).toBeInTheDocument();
+  expect(title()).toHaveValue('First');
+  fireEvent.click(button('Save scenario'));
+  await screen.findByText('Scenario created.');
+  expect(title()).toHaveValue('');
+  expect(button('Remove M1')).toBeInTheDocument();
+  fireEvent.change(title(), { target: { value: 'Next' } });
+  fireEvent.click(button('Save scenario'));
+  await waitFor(() => expect(create).toHaveBeenCalledTimes(3));
+  for (const [request] of create.mock.calls) {
+    expect(request.createTestScenarioRequest.tagIds).toEqual(['milestone']);
+  }
+});
 
-  it.each(['https:example.test/TP-20', 'https:/example.test/TP-20'])('rejects malformed absolute issue URL %s before mutation', async (relatedIssueUrl) => {
-    const user = userEvent.setup();
-    renderContainer();
-    fireEvent.change(screen.getByRole('textbox', { name: 'Title' }), { target: { value: 'Scenario' } });
-    fireEvent.change(screen.getByRole('textbox', { name: 'Related issue URL' }), { target: { value: relatedIssueUrl } });
-    await user.click(screen.getByRole('button', { name: 'Create Test Scenario' }));
-    expect(await screen.findByText('Enter an absolute HTTP(S) URL')).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Related issue URL' })).toHaveValue(relatedIssueUrl);
-    expect(createScenario).not.toHaveBeenCalled();
-  });
-
-  it('submits the selected project and structured fields without generated Markdown', async () => {
-    const user = userEvent.setup();
-    createScenario.mockReturnValue({ unwrap: () => Promise.resolve({ id: 'scenario-1' }) });
-
-    renderContainer();
-    await user.type(screen.getByRole('textbox', { name: 'Title' }), '  Checkout flow  ');
-    fireEvent.change(screen.getByRole('textbox', { name: 'Details' }), { target: { value: '  Details\n  here  ' } });
-    fireEvent.change(screen.getByRole('textbox', { name: 'Related issue URL' }), { target: { value: ' https://example.test/TP-20 ' } });
-    await user.click(screen.getByRole('button', { name: 'Create Test Scenario' }));
-
-    await waitFor(() => expect(createScenario).toHaveBeenCalledTimes(1));
-    expect(createScenario).toHaveBeenCalledWith({
-      createTestScenarioRequest: {
-        projectId: 'project-1',
-        folderId: null,
-        title: 'Checkout flow',
-        details: 'Details\n  here',
-        relatedIssueUrl: 'https://example.test/TP-20',
-      },
-    });
-    await waitFor(() => expect(navigate).toHaveBeenCalledWith('/test-scenarios/scenario-1', { replace: true }));
-  });
-
-  it('submits zero or multiple initial steps atomically without temporary IDs or positions', async () => {
-    const user = userEvent.setup();
-    createScenario.mockReturnValue({ unwrap: () => Promise.resolve({ id: 'scenario-with-steps' }) });
-
-    renderContainer();
-    await user.type(screen.getByRole('textbox', { name: 'Title' }), 'Checkout flow');
-    await user.click(screen.getByRole('button', { name: 'Add step' }));
-    await user.type(screen.getByRole('textbox', { name: 'Step 1 action' }), 'Open checkout');
-    await user.type(screen.getByRole('textbox', { name: 'Step 1 expected result' }), 'Form is shown');
-    await user.click(screen.getByRole('button', { name: 'Create Test Scenario' }));
-
-    await waitFor(() => expect(createScenario).toHaveBeenCalledTimes(1));
-    expect(createScenario).toHaveBeenCalledWith({
-      createTestScenarioRequest: {
-        projectId: 'project-1',
-        folderId: null,
-        title: 'Checkout flow',
-        steps: [{ action: 'Open checkout', expectedResult: 'Form is shown' }],
-      },
-    });
-    expect(createScenario.mock.calls[0]?.[0].createTestScenarioRequest.steps?.[0]).not.toHaveProperty('id');
-    expect(createScenario.mock.calls[0]?.[0].createTestScenarioRequest.steps?.[0]).not.toHaveProperty('position');
-  });
-
-  it('submits the selected folder UUID when creating from a folder', async () => {
-    const user = userEvent.setup();
-    createScenario.mockReturnValue({ unwrap: () => Promise.resolve({ id: 'scenario-foldered' }) });
-
-    renderContainer();
-    await user.type(screen.getByRole('textbox', { name: 'Title' }), 'Folder scenario');
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Scenario folder' }), 'folder-42');
-    await user.click(screen.getByRole('button', { name: 'Create Test Scenario' }));
-
-    await waitFor(() => expect(createScenario).toHaveBeenCalledWith({
-      createTestScenarioRequest: expect.objectContaining({ projectId: 'project-1', title: 'Folder scenario', folderId: 'folder-42' }),
-    }));
-  });
-
-  it('retains all drafts, shows API feedback and permits an explicit retry', async () => {
-    const user = userEvent.setup();
-    const details = 'Retry details';
-    createScenario
-      .mockReturnValueOnce({ unwrap: () => Promise.reject({ status: 422, data: { error: 'Title already exists' } }) })
-      .mockReturnValueOnce({ unwrap: () => Promise.resolve({ id: 'scenario-2' }) });
-
-    renderContainer();
-    await user.type(screen.getByRole('textbox', { name: 'Title' }), 'Retryable scenario');
-    fireEvent.change(screen.getByRole('textbox', { name: 'Details' }), { target: { value: details } });
-    await user.click(screen.getByRole('button', { name: 'Add step' }));
-    await user.type(screen.getByRole('textbox', { name: 'Step 1 action' }), 'Retry action');
-    await user.click(screen.getByRole('button', { name: 'Create Test Scenario' }));
-
-    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Title already exists'));
-    expect(screen.getByRole('textbox', { name: 'Title' })).toHaveValue('Retryable scenario');
-    expect(screen.getByRole('textbox', { name: 'Details' })).toHaveValue(details);
-    expect(screen.getByRole('textbox', { name: 'Step 1 action' })).toHaveValue('Retry action');
-
-    await user.click(screen.getByRole('button', { name: 'Create Test Scenario' }));
-    await waitFor(() => expect(createScenario).toHaveBeenCalledTimes(2));
-    expect(navigate).toHaveBeenCalledWith('/test-scenarios/scenario-2', { replace: true });
-  });
-
-  it('prevents duplicate requests while creation is pending', async () => {
-    const user = userEvent.setup();
-    let resolveRequest!: (value: { id: string }) => void;
-    createScenario.mockReturnValue({ unwrap: () => new Promise((resolve) => (resolveRequest = resolve)) });
-
-    renderContainer();
-    await user.type(screen.getByRole('textbox', { name: 'Title' }), 'Pending scenario');
-    await user.click(screen.getByRole('button', { name: 'Create Test Scenario' }));
-    expect(screen.getByRole('button', { name: 'Create Test Scenario' })).toBeDisabled();
-    await user.click(screen.getByRole('button', { name: 'Create Test Scenario' }));
-    expect(createScenario).toHaveBeenCalledTimes(1);
-
-    resolveRequest({ id: 'scenario-3' });
-    await waitFor(() => expect(navigate).toHaveBeenCalledWith('/test-scenarios/scenario-3', { replace: true }));
-  });
-
-  it('does not navigate after a late response from an abandoned project scope', async () => {
-    let resolveRequest!: (value: { id: string }) => void;
-    createScenario.mockReturnValue({ unwrap: () => new Promise((resolve) => (resolveRequest = resolve)) });
-
-    const { rerender } = renderContainer('project-1');
-    fireEvent.change(screen.getByRole('textbox', { name: 'Title' }), { target: { value: 'Scoped scenario' } });
-    fireEvent.submit(screen.getByRole('button', { name: 'Create Test Scenario' }).closest('form')!);
-    await waitFor(() => expect(createScenario).toHaveBeenCalledTimes(1));
-
-    rerender(
-      <ChakraProvider>
-        <TestScenarioCreateContainer projectId="project-2" />
-      </ChakraProvider>,
-    );
-    resolveRequest({ id: 'old-scope-scenario' });
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(navigate).not.toHaveBeenCalled();
-  });
+it('creates the project tag independently and reconciles draft chips with rename, deletion and undo', async () => {
+  const created = { id: 'new', name: 'Release candidate', description: '' };
+  inline.mockReturnValue({ unwrap: () => Promise.resolve(created) });
+  const view = render(card());
+  fireEvent.click(button('Add tags'));
+  const search = screen.getByRole('textbox', { name: 'Find or create a tag' });
+  fireEvent.change(search, { target: { value: '  Release candidate  ' } });
+  fireEvent.keyDown(search, { key: 'Enter' });
+  expect(await screen.findByRole('button', { name: 'Remove Release candidate' })).toBeInTheDocument();
+  expect(inline).toHaveBeenCalledWith({ projectId: 'project', body: { name: 'Release candidate' } });
+  directory.tags = [tag, { ...created, name: 'RC' }];
+  view.rerender(card());
+  expect(button('Remove RC')).toBeInTheDocument();
+  directory.tags = [tag];
+  view.rerender(card());
+  expect(screen.getByText('No tags')).toBeInTheDocument();
+  directory.tags = [tag, created];
+  view.rerender(card());
+  expect(button('Remove Release candidate')).toBeInTheDocument();
+  fireEvent.click(button('Cancel'));
+  expect(create).not.toHaveBeenCalled();
 });

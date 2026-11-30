@@ -2,10 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ProjectGuard } from '@/components/ProjectGuard';
+import { ChakraProvider } from '@/components/ui/provider';
 import { PATHS } from '@/types/paths';
 import { useGetApiV2ProjectsQuery } from '@/redux/apis/generatedApi';
 import { useIsInitialized, useProjectsActions, useSelectedProjectId } from '@/redux/slices/projects';
@@ -46,6 +48,49 @@ afterEach(() => {
 });
 
 describe('ProjectGuard', () => {
+  it('offers a retry after a failed initial project request on a direct route visit', async () => {
+    const refetch = vi.fn();
+    const setSelectedProjectId = vi.fn();
+    const setIsInitialized = vi.fn();
+    mockedProjectsQuery.mockReturnValue({ isError: true, isLoading: false, refetch } as never);
+    mockedSelectedProjectId.mockReturnValue('');
+    mockedIsInitialized.mockReturnValue(false);
+    mockedProjectsActions.mockReturnValue({ setIsInitialized, setSelectedProjectId, reset: vi.fn() });
+
+    const page = () => (
+      <ChakraProvider>
+        <MemoryRouter initialEntries={['/prompts/tms-workflow-assistant']}>
+          <Routes>
+            <Route
+              path={PATHS.PROMPT_BUILDER}
+              element={
+                <ProjectGuard>
+                  <div>Prompt Builder</div>
+                </ProjectGuard>
+              }
+            />
+          </Routes>
+        </MemoryRouter>
+      </ChakraProvider>
+    );
+    const { rerender } = render(page());
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Unable to load projects.');
+    expect(screen.queryByText('Prompt Builder')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Retry loading projects' }));
+    expect(refetch).toHaveBeenCalledOnce();
+
+    mockedProjectsQuery.mockReturnValue({ data: [{ id: 'project-1', isActive: true }], isLoading: false } as never);
+    rerender(page());
+    expect(setSelectedProjectId).toHaveBeenCalledWith('project-1');
+    expect(setIsInitialized).toHaveBeenCalledWith(true);
+
+    mockedIsInitialized.mockReturnValue(true);
+    rerender(page());
+    expect(screen.getByText('Prompt Builder')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
   it('redirects authenticated routes to project settings when no project is available', async () => {
     const setIsInitialized = vi.fn();
 
@@ -67,4 +112,3 @@ describe('ProjectGuard', () => {
     expect(screen.queryByText('Test Scenario catalog')).not.toBeInTheDocument();
   });
 });
-
