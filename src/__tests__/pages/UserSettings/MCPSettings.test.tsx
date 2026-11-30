@@ -144,17 +144,26 @@ describe('MCPSettings', () => {
     await screen.findByRole('button', { name: 'Cursor configuration copied' });
     await user.click(screen.getByRole('button', { name: 'Cursor configuration copied' }));
 
-    await waitFor(() => expect(mocks.toasterCreate).toHaveBeenCalledWith(expect.objectContaining({
-      title: 'Error',
-      description: 'Failed to copy to clipboard',
-      type: 'error',
-    })));
+    await waitFor(() =>
+      expect(mocks.toasterCreate).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: 'Error',
+          description: 'Failed to copy to clipboard',
+          type: 'error',
+        }),
+      ),
+    );
     expect(screen.queryByRole('button', { name: 'Cursor configuration copied' })).not.toBeInTheDocument();
   });
 
   it('ignores stale clipboard completion after changing endpoints', async () => {
     let resolveCopy!: () => void;
-    mocks.copyToClipboard.mockImplementationOnce(() => new Promise<void>((resolve) => { resolveCopy = resolve; }));
+    mocks.copyToClipboard.mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          resolveCopy = resolve;
+        }),
+    );
     renderSettings();
     const user = userEvent.setup();
     await user.click(getClientTrigger('Codex'));

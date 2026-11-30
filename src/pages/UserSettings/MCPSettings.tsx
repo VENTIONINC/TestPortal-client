@@ -88,10 +88,7 @@ export function MCPSettings() {
               Generate setup configuration for the MCP client you use. Both endpoints use the same MCP token.
             </Text>
             <HStack justify="space-between" align="center" flexWrap="wrap" gap={3}>
-              <Switch.Root
-                checked={useBeta}
-                onCheckedChange={({ checked }) => setUseBeta(checked)}
-              >
+              <Switch.Root checked={useBeta} onCheckedChange={({ checked }) => setUseBeta(checked)}>
                 <Switch.HiddenInput role="switch" />
                 <Switch.Control />
                 <Switch.Label>Use beta MCP endpoint</Switch.Label>

@@ -11,9 +11,12 @@ describe('MCP client configuration recipes', () => {
     [true, 'https://api.example.test/', 'https://api.example.test/api/v2/mcp-beta'],
     [false, 'https://api.example.test/portal/', 'https://api.example.test/portal/api/v2/mcp'],
     [true, 'http://localhost:3001/portal///', 'http://localhost:3001/portal/api/v2/mcp-beta'],
-  ] as [boolean, string, string][])('builds the configured endpoint for beta=%s and base URL %s', (useBeta, baseUrl, expected) => {
-    expect(buildMcpEndpoint(useBeta, baseUrl)).toBe(expected);
-  });
+  ] as [boolean, string, string][])(
+    'builds the configured endpoint for beta=%s and base URL %s',
+    (useBeta, baseUrl, expected) => {
+      expect(buildMcpEndpoint(useBeta, baseUrl)).toBe(expected);
+    },
+  );
 
   it.each([
     ['https://api.example.test/portal/api/v2/mcp', false],
@@ -25,7 +28,9 @@ describe('MCP client configuration recipes', () => {
 
     expect(recipes.map(({ id }) => id)).toEqual(['claude-code', 'claude-desktop', 'cursor', 'codex']);
     for (const recipe of recipes) {
-      expect(recipe.configuration.match(new RegExp(endpoint.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))).toHaveLength(1);
+      expect(recipe.configuration.match(new RegExp(endpoint.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))).toHaveLength(
+        1,
+      );
       expect(recipe.configuration).toContain(`Bearer ${MCP_TOKEN_PLACEHOLDER}`);
       expect(recipe.setupInstructions.join(' ')).toMatch(/merg(e|ing)/i);
       expect(recipe.setupInstructions.join(' ')).toMatch(/replace/i);
@@ -55,6 +60,8 @@ describe('MCP client configuration recipes', () => {
     const endpoint = 'https://api.example.test/path?label="quoted"&value=back\\slash';
     const codex = createMcpClientRecipes(endpoint).find(({ id }) => id === 'codex');
 
-    expect(codex?.configuration).toContain('url = "https://api.example.test/path?label=\\"quoted\\"&value=back\\\\slash"');
+    expect(codex?.configuration).toContain(
+      'url = "https://api.example.test/path?label=\\"quoted\\"&value=back\\\\slash"',
+    );
   });
 });
