@@ -8,7 +8,7 @@ import { FiPlus, FiSearch } from 'react-icons/fi';
 import { useGetApiV2ProjectsByProjectIdScenarioTagsQuery, type ScenarioTagSummary } from '@/redux/apis/generatedApi';
 import { toaster } from '@/components/ui/toaster';
 
-import { matchingTags, tagError } from './tagUtils';
+import { matchingTags, tagError, tagNameLengthError } from './tagUtils';
 
 export interface TagPanelProps {
   projectId: string;
@@ -56,7 +56,8 @@ export function TagPanel({
   const lock = useRef(false);
   const options = matchingTags(tags, search);
   const newName = search.trim();
-  const canCreate = !isLoading && !isError && !!onCreate && !!newName && !options.length;
+  const nameError = onCreate && !options.length ? tagNameLengthError(newName) : undefined;
+  const canCreate = !isLoading && !isError && !!onCreate && !!newName && !options.length && !nameError;
   const placeholder = onCreate ? 'Find or create a tag' : 'Type to find a tag';
   async function choose(tag?: ScenarioTagSummary) {
     if (lock.current || blocked || (!tag && !canCreate)) return;
@@ -190,15 +191,15 @@ export function TagPanel({
             Create tag “{newName}” and add {selectionSize === undefined ? 'it' : `to ${selectionSize}`}
           </Button>
         )}
-        {!isLoading && !isError && !options.length && !canCreate && (
+        {!isLoading && !isError && !options.length && !canCreate && !nameError && (
           <Text fontSize="sm" p={1} color="text.secondary">
             No matching tags
           </Text>
         )}
       </Stack>
-      {error && (
+      {(nameError || error) && (
         <Text role="alert" fontSize="sm" color="fg.error">
-          {error}
+          {nameError || error}
         </Text>
       )}
       <HStack borderTopWidth="1px" borderColor="border.main" pt={2} gap={1}>

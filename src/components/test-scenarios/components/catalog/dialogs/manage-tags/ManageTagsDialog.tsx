@@ -42,7 +42,7 @@ export function ManageTagsDialog({ projectId, closeDialog, onReturn }: Props) {
     editor,
     setEditor,
     startEditor: openEditor,
-    duplicateMessage,
+    nameError,
     save,
   } = useTagEditor(projectId, tags, refetch, request);
   const {
@@ -236,7 +236,7 @@ export function ManageTagsDialog({ projectId, closeDialog, onReturn }: Props) {
             editor={editor}
             nameInput={nameInput}
             busy={busy}
-            duplicateMessage={duplicateMessage}
+            nameError={nameError}
             onNameChange={(name) => {
               clearError();
               setEditor({ ...editor, name });
@@ -276,7 +276,7 @@ export function ManageTagsDialog({ projectId, closeDialog, onReturn }: Props) {
             </HStack>
           </Stack>
         )}
-        {error && error !== duplicateMessage && (
+        {error && error !== nameError && (
           <Text mt={2} role="alert" fontSize="sm" color="fg.error">
             {error}
           </Text>

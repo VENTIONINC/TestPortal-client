@@ -6,6 +6,12 @@ import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import type { ScenarioTagSummary } from '@/redux/apis/generatedApi';
 import { extractApiError } from '@/utils/apiErrors';
 
+const maxTagNameLength = 120;
+
+export function tagNameLengthError(name: string) {
+  if (name.trim().length > maxTagNameLength) return `Tag name must be at most ${maxTagNameLength} characters`;
+}
+
 export function matchingTags<T extends ScenarioTagSummary>(tags: T[], query: string): T[] {
   const search = query.trim().toLocaleLowerCase();
   return tags.filter(

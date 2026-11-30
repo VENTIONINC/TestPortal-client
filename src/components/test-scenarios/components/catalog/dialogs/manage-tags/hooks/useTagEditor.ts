@@ -8,6 +8,7 @@ import {
   usePostApiV2ProjectsByProjectIdScenarioTagsMutation,
   type ManagedScenarioTag,
 } from '@/redux/apis/generatedApi';
+import { tagNameLengthError } from '@/components/test-scenarios/tags/tagUtils';
 
 import type { TagRequest } from './useTagRequest';
 
@@ -20,13 +21,14 @@ export function useTagEditor(projectId: string, tags: ManagedScenarioTag[], refe
   const duplicate =
     editor &&
     tags.find((tag) => tag.id !== editor.tag?.id && tag.name.toLowerCase() === editor.name.trim().toLowerCase());
-  const duplicateMessage =
-    duplicate && `A tag named "${duplicate.name}" already exists. Tag names are not case-sensitive.`;
+  const nameError =
+    (editor && tagNameLengthError(editor.name)) ??
+    (duplicate && `A tag named "${duplicate.name}" already exists. Tag names are not case-sensitive.`);
   function startEditor(tag?: ManagedScenarioTag) {
     setEditor({ tag, name: tag?.name ?? '', description: tag?.description ?? '' });
   }
   async function save() {
-    if (!editor || !editor.name.trim() || duplicate) return;
+    if (!editor || !editor.name.trim() || nameError) return;
     const body = { name: editor.name.trim(), description: editor.description.trim() };
     await request(async () => {
       try {
@@ -39,5 +41,5 @@ export function useTagEditor(projectId: string, tags: ManagedScenarioTag[], refe
       setEditor(undefined);
     });
   }
-  return { editor, setEditor, duplicateMessage, startEditor, save };
+  return { editor, setEditor, nameError, startEditor, save };
 }

@@ -10,7 +10,7 @@ interface Props {
   editor: TagEditorDraft;
   nameInput: Ref<HTMLInputElement>;
   busy: boolean;
-  duplicateMessage?: string;
+  nameError?: string;
   onNameChange: (name: string) => void;
   onDescriptionChange: (description: string) => void;
   onCancel: () => void;
@@ -21,7 +21,7 @@ export function TagEditorForm({
   editor,
   nameInput,
   busy,
-  duplicateMessage,
+  nameError,
   onNameChange,
   onDescriptionChange,
   onCancel,
@@ -55,15 +55,15 @@ export function TagEditorForm({
             required
             value={editor.name}
             disabled={busy}
-            aria-invalid={!!duplicateMessage}
+            aria-invalid={!!nameError}
             onChange={(event) => {
               onNameChange(event.target.value);
             }}
           />
         </Box>
-        {duplicateMessage && (
+        {nameError && (
           <Text role="alert" color="fg.error" fontSize="sm">
-            {duplicateMessage}
+            {nameError}
           </Text>
         )}
         <Box as="label">
@@ -99,7 +99,7 @@ export function TagEditorForm({
               borderRadius: 'lg',
               _disabled: { bg: 'button.secondary.bg.disabled', color: 'text.secondary', opacity: 1 },
             })}
-            disabled={busy || !editor.name.trim() || !!duplicateMessage}
+            disabled={busy || !editor.name.trim() || !!nameError}
           >
             {editor.tag ? 'Save changes' : 'Create tag'}
           </Button>

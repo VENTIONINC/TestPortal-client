@@ -79,6 +79,19 @@ describe('ManageTagsDialog', () => {
     expect(screen.getByRole('dialog', { name: 'Tags' })).toBeInTheDocument();
   });
 
+  it('checks the trimmed name before saving', async () => {
+    const user = mount();
+    await user.click(screen.getByRole('button', { name: 'New tag' }));
+    const input = screen.getByRole('textbox', { name: 'Name' });
+    const submit = screen.getByRole('button', { name: 'Create tag' });
+    await user.paste('x'.repeat(121));
+    expect(submit).toBeDisabled();
+    expect(screen.getByRole('alert')).toHaveTextContent('120 characters');
+    await user.clear(input);
+    await user.paste(` ${'x'.repeat(120)} `);
+    expect(submit).toBeEnabled();
+  });
+
   it('shows tag details in columns and closes with Done', async () => {
     const closeDialog = vi.fn();
     const user = mount(closeDialog);

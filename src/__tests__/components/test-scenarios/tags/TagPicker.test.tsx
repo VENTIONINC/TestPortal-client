@@ -45,6 +45,23 @@ describe('TagPicker', () => {
     expect(trigger).toHaveFocus();
   });
 
+  it('checks the trimmed name before creating with Enter', async () => {
+    const user = userEvent.setup();
+    const create = vi.fn();
+    renderWithCatalogProviders(<TagPicker projectId="p" selectedIds={[]} onToggle={vi.fn()} onCreate={create} />);
+    await user.click(screen.getByRole('button', { name: 'Add tags' }));
+    const input = screen.getByRole('textbox', { name: 'Find or create a tag' });
+    const name = 'x'.repeat(120);
+    await user.paste(name + 'x');
+    await user.keyboard('{Enter}');
+    expect(create).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('120 characters');
+    await user.clear(input);
+    await user.paste(` ${name} `);
+    await user.keyboard('{Enter}');
+    expect(create).toHaveBeenCalledWith(name);
+  });
+
   it('dismisses the manager when its project changes', async () => {
     const user = userEvent.setup();
     const picker = (projectId: string) => (
