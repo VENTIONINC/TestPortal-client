@@ -3,6 +3,7 @@
 
 import { ReactNode, useLayoutEffect } from 'react';
 import { useNavigate } from 'react-router';
+import { Button, Text, VStack } from '@chakra-ui/react';
 
 import { useGetApiV2ProjectsQuery } from '@/redux/apis/generatedApi';
 import { useProjectsActions, useSelectedProjectId, useIsInitialized } from '@/redux/slices/projects';
@@ -14,7 +15,7 @@ interface ProjectGuardProps {
 }
 
 export function ProjectGuard({ children }: ProjectGuardProps) {
-  const { data: projects, isLoading } = useGetApiV2ProjectsQuery();
+  const { data: projects, isLoading, isError, refetch } = useGetApiV2ProjectsQuery();
   const selectedProjectId = useSelectedProjectId();
   const isInitialized = useIsInitialized();
   const { setSelectedProjectId, setIsInitialized } = useProjectsActions();
@@ -43,6 +44,17 @@ export function ProjectGuard({ children }: ProjectGuardProps) {
   }, [projects, selectedProjectId, setSelectedProjectId, isLoading, isInitialized, setIsInitialized, navigate]);
 
   if (!isInitialized) {
+    if (isError && !projects) {
+      return (
+        <VStack minH="100vh" justify="center" bg="bg.page" p={4}>
+          <Text role="alert" color="status.error.text">
+            Unable to load projects.
+          </Text>
+          <Button onClick={() => void refetch()}>Retry loading projects</Button>
+        </VStack>
+      );
+    }
+
     return <LoadingPlaceholder />;
   }
 
