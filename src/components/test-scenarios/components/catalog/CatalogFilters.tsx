@@ -478,9 +478,7 @@ export const CatalogFilters = ({
               error={authorsError}
               onChange={onAuthorChange}
             />
-            {projectId && (
-              <TagFilter projectId={projectId} selectedIds={tagIds} counts={tagCounts} onChange={onTagChange} />
-            )}
+            <TagFilter projectId={projectId} selectedIds={tagIds} counts={tagCounts} onChange={onTagChange} />
             <Box flex="1 1 auto" minW={0} />
             <ScenarioSortSelect value={sort} onChange={onSortChange} allowRunOrder={allowRunOrder} />
             <Tooltip content={sortDirection === 'desc' ? 'Descending' : 'Ascending'}>

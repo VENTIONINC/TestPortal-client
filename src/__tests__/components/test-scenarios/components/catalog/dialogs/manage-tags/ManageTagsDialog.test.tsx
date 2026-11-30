@@ -6,7 +6,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ChakraProvider } from '@/components/ui';
-import { ManageTagsDialog } from '@/components/test-scenarios/tags/ManageTagsDialog';
+import { ManageTagsDialog } from '@/components/test-scenarios/components/catalog/dialogs/manage-tags/ManageTagsDialog';
 import { subscribeToTagDeletion } from '@/components/test-scenarios/tags/tagUtils';
 import type { ManagedScenarioTag } from '@/redux/apis/generatedApi';
 

@@ -7,11 +7,9 @@ import { FiPlus, FiX } from 'react-icons/fi';
 
 import { Wrap } from '@/components/ui';
 import type { DeleteApiV2TestScenarioFoldersByFolderIdApiResponse } from '@/redux/apis/generatedApi';
-import { useDialogActions } from '@/redux/slices/dialog';
 
 import { scenarioOriginSearch } from '../../scenarioOrigin';
 import type { ScenarioOperationReport } from '../../utils';
-import { ManageTagsDialog } from '../../tags/ManageTagsDialog';
 import { CatalogBulkActions, CatalogUndoNotification, type SuitePickerCompletion } from '../catalog/CatalogBulkActions';
 import { CatalogFilters } from '../catalog/CatalogFilters';
 import { CatalogHeader } from '../catalog/CatalogHeader';
@@ -119,7 +117,6 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
 }: TestScenarioCatalogViewProps) {
   const isScenariosTab = organizationTab === CATALOG_TAB.scenarios;
   const isSuitesTab = organizationTab === CATALOG_TAB.suites;
-  const { openDialog } = useDialogActions(projectId);
   const currentProjectId = useRef(projectId);
   currentProjectId.current = projectId;
   const selectedAuthorIds = authorIds ?? (authorId ? [authorId] : []);
@@ -179,6 +176,7 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
   const {
     dialogScopeLifetime,
     openOrganizationDialog,
+    openManageTags,
     openManageSuiteScenariosDialog,
     openDeleteSelectedDialog,
     openRemoveFromSuiteDialog,
@@ -973,9 +971,7 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
             )}
             {selectedIds.length > 0 && !pendingSuiteUndo && (
               <CatalogBulkActions
-                openTagManager={(onReturn) => {
-                  if (projectId) openDialog(ManageTagsDialog, { projectId, onReturn });
-                }}
+                openTagManager={openManageTags}
                 onBulkTagsApplied={onBulkTagsApplied}
                 selectedIds={selectedIds}
                 total={pagination.total}
@@ -1017,14 +1013,14 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
                       <CompactScenarioTable
                         onScenarioActions={onScenarioActions}
                         originSearch={scenarioOriginSearch(
-                          projectId ?? '',
+                          projectId,
                           scope.kind === 'folder' && scope.id
                             ? { kind: 'folder', id: scope.id }
                             : scope.kind === 'unfiled'
                               ? { kind: 'unfiled' }
                               : { kind: 'all' },
                         )}
-                        projectId={projectId ?? ''}
+                        projectId={projectId}
                         scenarios={scenarios}
                         isLoading={isLoading}
                         selectedIds={selectedIds}
@@ -1040,7 +1036,7 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
                     ) : (
                       <SuiteScenarioTable
                         originSearch={scenarioOriginSearch(
-                          projectId ?? '',
+                          projectId,
                           scope.kind === 'suite' && scope.id ? { kind: 'suite', id: scope.id } : { kind: 'all' },
                         )}
                         projectId={projectId}

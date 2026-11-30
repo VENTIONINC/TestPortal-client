@@ -13,6 +13,20 @@ import { MANUAL_RUN_RESULT } from '../constants';
 import { AssigneePicker } from './AssigneePicker';
 import { RESULTS, resultExplanations, resultLabels } from './manualRunResults';
 
+const resultPalettes = {
+  passed: 'green',
+  failed: 'red',
+  blocked: 'orange',
+  skipped: 'gray',
+} as const;
+
+const resultIcons = {
+  passed: FiCheck,
+  failed: FiX,
+  blocked: FiSlash,
+  skipped: FiSkipForward,
+} as const;
+
 const selectedResultColors: Partial<Record<(typeof RESULTS)[number], string>> = {
   [MANUAL_RUN_RESULT.BLOCKED]: orange_300,
   [MANUAL_RUN_RESULT.SKIPPED]: grey_2100,
@@ -82,6 +96,12 @@ export const ManualRunScenarioTable = ({
 
   const handleToggleInstructions = (scenarioId: string) => {
     setExpandedScenarioId((current) => (current === scenarioId ? undefined : scenarioId));
+  };
+
+  const handleScenarioSelectionChange = (scenarioId: string, checked: boolean) => {
+    setSelectedScenarioIds((current) =>
+      checked ? [...current, scenarioId] : current.filter((id) => id !== scenarioId),
+    );
   };
 
   return (
@@ -170,29 +190,13 @@ export const ManualRunScenarioTable = ({
                     style={{ width: '16px', height: '16px', display: 'block', margin: 'auto' }}
                     disabled={completed}
                     checked={isRowSelected}
-                    onChange={(event) =>
-                      setSelectedScenarioIds((current) =>
-                        event.target.checked ? [...current, scenario.id] : current.filter((id) => id !== scenario.id),
-                      )
-                    }
+                    onChange={(event) => handleScenarioSelectionChange(scenario.id, event.currentTarget.checked)}
                   />
                 </Table.Cell>
                 <Table.Cell>
                   <HStack gap={1}>
                     {RESULTS.map((result) => {
-                      const palettes = {
-                        passed: 'green',
-                        failed: 'red',
-                        blocked: 'orange',
-                        skipped: 'gray',
-                      } as const;
-                      const icons = {
-                        passed: FiCheck,
-                        failed: FiX,
-                        blocked: FiSlash,
-                        skipped: FiSkipForward,
-                      } as const;
-                      const ResultIcon = icons[result];
+                      const ResultIcon = resultIcons[result];
                       const isSelected = scenario.result === result;
                       const selectedColor = selectedResultColors[result];
                       const background = isSelected ? selectedColor : 'bg.panel';
@@ -212,7 +216,7 @@ export const ManualRunScenarioTable = ({
                           justifyContent="center"
                           fontSize="18px"
                           lineHeight="1"
-                          colorPalette={palettes[result]}
+                          colorPalette={resultPalettes[result]}
                           variant={isSelected ? 'solid' : 'outline'}
                           bg={background}
                           borderColor={borderColor}

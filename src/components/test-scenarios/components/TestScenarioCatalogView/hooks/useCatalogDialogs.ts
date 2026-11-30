@@ -8,6 +8,7 @@ import { useCatalogOrganizationDialog } from '../../catalog/dialogs/hooks/useCat
 import { useDeleteSelectedScenariosDialog } from '../../catalog/dialogs/hooks/useDeleteSelectedScenariosDialog';
 import { useRemoveScenariosFromSuiteDialog } from '../../catalog/dialogs/hooks/useRemoveScenariosFromSuiteDialog';
 import { useManageSuiteScenariosDialog } from '../../catalog/dialogs/manage-suite-scenarios/hooks/useManageSuiteScenariosDialog';
+import { useManageTagsDialog } from '../../catalog/dialogs/manage-tags/hooks/useManageTagsDialog';
 import type { TestScenarioCatalogViewProps } from '../../catalog/types';
 
 type UseCatalogDialogsOptions = Pick<
@@ -24,6 +25,7 @@ export const useCatalogDialogs = ({
 }: UseCatalogDialogsOptions) => {
   const scopeKey = JSON.stringify([projectId, organizationTab, scope.kind, scope.id]);
   const dialogScopeLifetime = useCatalogScopeLifetime(scopeKey);
+  const openManageTags = useManageTagsDialog(projectId);
   const openOrganizationDialog = useCatalogOrganizationDialog(scopeKey);
   const openManageSuiteScenariosDialog = useManageSuiteScenariosDialog(scopeKey);
   const openDeleteSelectedDialog = useDeleteSelectedScenariosDialog(scopeKey);
@@ -37,6 +39,7 @@ export const useCatalogDialogs = ({
   return {
     dialogScopeLifetime,
     openOrganizationDialog,
+    openManageTags,
     openManageSuiteScenariosDialog,
     openDeleteSelectedDialog,
     openRemoveFromSuiteDialog,
