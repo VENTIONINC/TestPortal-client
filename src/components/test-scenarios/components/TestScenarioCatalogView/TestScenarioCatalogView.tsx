@@ -65,6 +65,10 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
   priority,
   priorityCounts,
   onPriorityChange,
+  tagIds,
+  tagCounts,
+  onTagChange,
+  onBulkTagsApplied,
   authorId,
   authorIds,
   onAuthorChange,
@@ -172,6 +176,7 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
   const {
     dialogScopeLifetime,
     openOrganizationDialog,
+    openManageTags,
     openManageSuiteScenariosDialog,
     openDeleteSelectedDialog,
     openRemoveFromSuiteDialog,
@@ -473,20 +478,19 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
       return;
     }
   };
+  const hasActiveFilters = Boolean(
+    search.trim() || priority || tagIds.length || selectedAuthorIds.length || activeColumnFilters.length,
+  );
   const canReorderSuite = Boolean(
     selectedSuite &&
     scope.kind === CATALOG_SCOPE.suite &&
     (selectedSuite.members?.length ?? 0) <= pageSize &&
-    !search.trim() &&
-    !priority &&
-    selectedAuthorIds.length === 0 &&
-    activeColumnFilters.length === 0 &&
+    !hasActiveFilters &&
     !sort,
   );
   const reorderRequirements = [
     sort && 'select Run order',
-    (search.trim() || priority || selectedAuthorIds.length > 0 || activeColumnFilters.length > 0) &&
-      'clear search and filters',
+    hasActiveFilters && 'clear search and filters',
     (selectedSuite?.members?.length ?? 0) > pageSize && 'show all suite scenarios on one page',
   ].filter(Boolean);
   const handleSuiteRowDrop = (event: DragEvent<HTMLElement>, targetScenarioId: string) => {
@@ -852,6 +856,7 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
           <VStack align="stretch" gap={4} minW="0">
             {!isEmptySuitesState && (
               <CatalogHeader
+                projectId={projectId}
                 editor={organizationEditor}
                 inlineEditor={inlineEditor}
                 selectedSuite={selectedSuite}
@@ -900,6 +905,10 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
               </Box>
             )}
             <CatalogFilters
+              projectId={projectId}
+              tagIds={tagIds}
+              tagCounts={tagCounts}
+              onTagChange={onTagChange}
               hidden={isEmptySuitesState}
               showFilters={isScenariosTab || Boolean(selectedSuite)}
               allowRunOrder={!isScenariosTab}
@@ -952,7 +961,7 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
             )}
             {selectionError && (
               <Text role="alert" color="fg.error" fontSize="sm">
-                Could not select all matching scenarios: {selectionError}
+                {selectionError}
               </Text>
             )}
             {isResolvingSelection && (
@@ -962,6 +971,8 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
             )}
             {selectedIds.length > 0 && !pendingSuiteUndo && (
               <CatalogBulkActions
+                openTagManager={openManageTags}
+                onBulkTagsApplied={onBulkTagsApplied}
                 selectedIds={selectedIds}
                 total={pagination.total}
                 allMatchingSelected={allMatchingSelected}
@@ -1002,14 +1013,14 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
                       <CompactScenarioTable
                         onScenarioActions={onScenarioActions}
                         originSearch={scenarioOriginSearch(
-                          projectId ?? '',
+                          projectId,
                           scope.kind === 'folder' && scope.id
                             ? { kind: 'folder', id: scope.id }
                             : scope.kind === 'unfiled'
                               ? { kind: 'unfiled' }
                               : { kind: 'all' },
                         )}
-                        projectId={projectId ?? ''}
+                        projectId={projectId}
                         scenarios={scenarios}
                         isLoading={isLoading}
                         selectedIds={selectedIds}
@@ -1018,19 +1029,14 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
                         onDragPayload={handleDragPayload}
                         onDragEnd={handleDragEnd}
                         folderPathById={folderPathById}
-                        searchActive={
-                          Boolean(search.trim()) ||
-                          Boolean(priority) ||
-                          selectedAuthorIds.length > 0 ||
-                          activeColumnFilters.length > 0
-                        }
+                        searchActive={hasActiveFilters}
                         emptyFolder={scope.kind === 'folder'}
                         onCreateScenario={onCreateScenario ?? (() => {})}
                       />
                     ) : (
                       <SuiteScenarioTable
                         originSearch={scenarioOriginSearch(
-                          projectId ?? '',
+                          projectId,
                           scope.kind === 'suite' && scope.id ? { kind: 'suite', id: scope.id } : { kind: 'all' },
                         )}
                         projectId={projectId}
@@ -1048,15 +1054,8 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
                         onToggleSelected={handleToggleSelected}
                         showFolder={showFolderColumn}
                         folderPathById={folderPathById}
-                        searchActive={Boolean(search.trim()) || activeColumnFilters.length > 0}
-                        emptySuite={Boolean(
-                          selectedSuite &&
-                          selectedSuite.members?.length === 0 &&
-                          !search.trim() &&
-                          !priority &&
-                          !selectedAuthorIds.length &&
-                          !activeColumnFilters.length,
-                        )}
+                        searchActive={hasActiveFilters}
+                        emptySuite={Boolean(selectedSuite && selectedSuite.members?.length === 0 && !hasActiveFilters)}
                         onAddScenarios={handleManageSuiteScenarios}
                       />
                     )}
