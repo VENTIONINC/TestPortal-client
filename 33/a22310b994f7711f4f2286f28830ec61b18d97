@@ -1,0 +1,19 @@
+src/__tests__/components/prompts/containers/PromptBuilderView/PromptBuilderView.test.tsx
+  s_e5fab0efa45a77::t_dd8a7ffe028e67 21,25-29,34,44-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "33a22310b994f7711f4f2286f28830ec61b18d97",
+  "prompts": {},
+  "sessions": {
+    "s_e5fab0efa45a77": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c07-d559-7140-9b3e-20322aa61aa1",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}
