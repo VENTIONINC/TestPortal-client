@@ -1,0 +1,20 @@
+src/__tests__/pages/UserSettings/MCPSettings.test.tsx
+  h_fb7eb706e816d1 147-155,161-166
+src/__tests__/pages/UserSettings/configs/index.test.ts
+  h_fb7eb706e816d1 14-19,31-33,63-65
+src/components/mcp-token/MCPTokenSection.tsx
+  h_fb7eb706e816d1 22-24
+src/pages/UserSettings/MCPSettings.tsx
+  h_fb7eb706e816d1 91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "32864608a01a76e14bf35f4c06856f7a6ac9ccf7",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
