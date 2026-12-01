@@ -4,6 +4,7 @@
 import { useState } from 'react';
 
 import { removeDeletedFilters } from '@/components/test-scenarios/tags/tagUtils';
+import { createUuid } from '@/utils/createUuid';
 import {
   usePostApiV2ProjectsByProjectIdScenarioTagsDeletionPreviewMutation,
   usePostApiV2ProjectsByProjectIdScenarioTagsDeletionMutation,
@@ -40,7 +41,7 @@ export function useTagDeletion({ projectId, checked, search, setChecked, setSear
   }
   function startDeletion(targets: ManagedScenarioTag[]) {
     setUndo(undefined);
-    void request(() => loadPreview({ tags: targets, operationId: crypto.randomUUID() }));
+    void request(() => loadPreview({ tags: targets, operationId: createUuid() }));
   }
   async function confirmDeletion() {
     if (!confirmation?.impact) return;
