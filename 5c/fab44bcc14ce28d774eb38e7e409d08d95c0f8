@@ -1,0 +1,18 @@
+src/__tests__/utils/createUuid.test.ts
+  h_fb7eb706e816d1 1-19
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/hooks/useTagDeletion.ts
+  h_fb7eb706e816d1 7,44
+src/utils/createUuid.ts
+  h_fb7eb706e816d1 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5cfab44bcc14ce28d774eb38e7e409d08d95c0f8",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
