@@ -6,6 +6,7 @@ import { Box, Button, HStack, Table, Text, VStack } from '@chakra-ui/react';
 import { Link } from 'react-router';
 import { FiCheck, FiSkipForward, FiSlash, FiX } from 'react-icons/fi';
 
+import { TagChips } from '@/components/test-scenarios/tags';
 import type { ManualTestRunScenarioRead, ManualTestRunScenarioResult } from '@/redux/apis/generatedApi';
 import { green_100, grey_2100, grey_skipped, orange_300, red_100, yellow_100 } from '@/theme/colors/palette';
 
@@ -106,7 +107,7 @@ export const ManualRunScenarioTable = ({
 
   return (
     <Box overflowX="auto" borderWidth="1px" borderColor="border" borderRadius="md">
-      <Table.Root size="sm" variant="line" tableLayout="fixed" minW="810px" w="full">
+      <Table.Root size="sm" variant="line" tableLayout="fixed" minW="950px" w="full">
         <colgroup>
           <col style={{ width: '28px' }} />
           <col style={{ width: '40px' }} />
@@ -114,6 +115,7 @@ export const ManualRunScenarioTable = ({
           <col style={{ width: '80px' }} />
           <col />
           <col style={{ width: '160px' }} />
+          <col style={{ width: '140px' }} />
           <col style={{ width: '150px' }} />
         </colgroup>
         <Table.Header>
@@ -141,6 +143,7 @@ export const ManualRunScenarioTable = ({
             <Table.ColumnHeader>Key</Table.ColumnHeader>
             <Table.ColumnHeader>Title</Table.ColumnHeader>
             <Table.ColumnHeader>Folder</Table.ColumnHeader>
+            <Table.ColumnHeader>Tags</Table.ColumnHeader>
             <Table.ColumnHeader>Assignee</Table.ColumnHeader>
           </Table.Row>
         </Table.Header>
@@ -301,6 +304,9 @@ export const ManualRunScenarioTable = ({
                 </Table.Cell>
                 <Table.Cell fontSize="13px" overflowWrap="anywhere">
                   {scenario.folderPath ?? 'Unfiled'}
+                </Table.Cell>
+                <Table.Cell>
+                  <TagChips tags={scenario.tags ?? []} limit={2} />
                 </Table.Cell>
                 <Table.Cell>
                   <AssigneePicker
