@@ -1,0 +1,16 @@
+src/__tests__/components/manual-test-runs/ManualTestRunWorkspace.test.tsx
+  h_fb7eb706e816d1 324-345
+src/components/manual-test-runs/components/ManualRunScenarioTable.tsx
+  h_fb7eb706e816d1 9,110,118,146,308-310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0d0801615b1734dd72cfba9a598418051c3e2267",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
