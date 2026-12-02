@@ -321,6 +321,28 @@ describe('manual run editing dialogs', () => {
   });
 });
 
+it('shows scenario tags in the run table with overflow and an empty state', () => {
+  setUntestedScenario();
+  run.scenarios.push({
+    ...run.scenarios[0],
+    id: 'tagged',
+    sourceScenarioKey: 'S-2',
+    tags: ['Smoke', 'Checkout', 'Mobile'].map((name) => ({ id: name, name, description: '' })),
+  });
+  render(
+    <WorkspaceProvider>
+      <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={() => {}} />
+    </WorkspaceProvider>,
+  );
+  const tagsColumn = screen.getAllByRole('columnheader').indexOf(screen.getByRole('columnheader', { name: 'Tags' }));
+  const tagsCell = (key: RegExp) => within(screen.getByRole('row', { name: key })).getAllByRole('cell')[tagsColumn];
+  expect(tagsCell(/S-1/)).toHaveTextContent('—');
+  const tagged = within(tagsCell(/S-2/));
+  expect(tagged.getByText('Smoke')).toBeVisible();
+  expect(tagged.getByText('Checkout')).toBeVisible();
+  expect(tagged.getByLabelText('1 more tags')).toHaveTextContent('+1');
+});
+
 describe('manual run bulk selection', () => {
   it('selects all matching scenarios and retains selection across pages', () => {
     unlockRunRecovery('p', 'r');
