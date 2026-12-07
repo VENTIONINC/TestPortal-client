@@ -4,7 +4,7 @@
 import { useState, type ReactNode } from 'react';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   TestScenarioCatalogView,
@@ -23,8 +23,6 @@ vi.mock('@/redux/apis/generatedApi', async (importOriginal) => {
     })),
   };
 });
-
-vi.mock('@/components/ui/tooltip', () => ({ Tooltip: ({ children }: { children: ReactNode }) => children }));
 
 vi.mock('@/components/ui', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/components/ui')>();
@@ -193,6 +191,16 @@ const renderView = (props: Partial<TestScenarioCatalogViewProps> = {}) =>
   renderWithCatalogProviders(catalogView(props));
 
 describe('TestScenarioCatalogView', () => {
+  beforeAll(() => {
+    // user-event installs a getter; the tooltip focus tracker wraps this method.
+    userEvent.setup();
+    Object.defineProperty(HTMLElement.prototype, 'focus', {
+      configurable: true,
+      writable: true,
+      value: HTMLElement.prototype.focus,
+    });
+  });
+
   it.each(['scenarios', 'suites'] as const)(
     'places the %s tag controls and displays scoped filter counts',
     async (tab) => {
@@ -594,6 +602,129 @@ describe('TestScenarioCatalogView', () => {
     expect(screen.getByRole('button', { name: 'All scenarios 81' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'No folder 13' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Parent 5' })).toBeInTheDocument();
+  });
+
+  describe('folder description preview', () => {
+    const child = { id: 'child', name: 'Checkout', parentId: 'root', scenarioCount: 0, description: 'Payment cases' };
+    const root = { id: 'root', name: 'Shop', parentId: null, scenarioCount: 0, description: 'Store cases' };
+    const advance = async (ms: number) => {
+      await act(() => vi.advanceTimersByTimeAsync(ms));
+    };
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('opens after a sustained hover and cancels an early exit', async () => {
+      const onScopeChange = vi.fn();
+      renderView({ folders: [root], onScopeChange });
+      const row = screen.getByRole('button', { name: 'Shop 0' });
+      fireEvent.pointerMove(row);
+      await advance(499);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      fireEvent.pointerLeave(row);
+      await advance(500);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      fireEvent.pointerMove(row);
+      await advance(500);
+      expect(screen.getByRole('tooltip')).toHaveTextContent('Store cases');
+      fireEvent.pointerLeave(row);
+      await advance(150);
+      expect(onScopeChange).not.toHaveBeenCalled();
+    });
+
+    it('describes the nested button on keyboard focus and dismisses on Escape or blur', async () => {
+      const onScopeChange = vi.fn();
+      renderView({ folders: [{ ...root, children: [child] }], onScopeChange });
+      const row = screen.getByRole('button', { name: 'Checkout 0' });
+      const tabToRow = () => {
+        fireEvent.keyDown(document, { key: 'Tab' });
+        act(() => row.focus());
+        fireEvent.keyUp(row, { key: 'Tab' });
+      };
+      tabToRow();
+      await advance(20);
+      expect(row).toHaveAccessibleName('Checkout 0');
+      expect(row).toHaveAccessibleDescription('Payment cases');
+      fireEvent.keyDown(row, { key: 'Escape' });
+      await advance(20);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      expect(row).toHaveFocus();
+      act(() => row.blur());
+      tabToRow();
+      await advance(20);
+      expect(screen.getByRole('tooltip')).toHaveTextContent('Payment cases');
+      act(() => row.blur());
+      await advance(20);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      expect(onScopeChange).not.toHaveBeenCalled();
+    });
+
+    it('uses the current description and skips empty and synthetic rows', async () => {
+      const { rerender } = renderView({ folders: [root] });
+      const getRow = () => screen.getByRole('button', { name: 'Shop 0' });
+      fireEvent.pointerMove(getRow());
+      await advance(500);
+      expect(screen.getByRole('tooltip')).toHaveTextContent('Store cases');
+      rerender(catalogView({ folders: [{ ...root, description: 'New text' }] }));
+      expect(screen.getByRole('tooltip')).toHaveTextContent('New text');
+      for (const description of [null, undefined, '', '   ']) {
+        rerender(catalogView({ folders: [{ ...root, description }] }));
+        fireEvent.pointerMove(getRow());
+        await advance(500);
+        expect(screen.queryByRole('tooltip')).toBeNull();
+      }
+      for (const name of ['All scenarios 1', 'No folder 0']) {
+        fireEvent.pointerMove(screen.getByRole('button', { name }));
+        await advance(500);
+        expect(screen.queryByRole('tooltip')).toBeNull();
+      }
+    });
+
+    it.each(['drop', 'cancel'] as const)('suppresses previews during a drag and resumes after %s', async (end) => {
+      const onMoveScenarioIds = vi.fn(async () => ({
+        succeededIds: ['scenario-1'],
+        failedIds: [],
+        unattemptedIds: [],
+        uncertainIds: [],
+      }));
+      renderView({ folders: [{ ...root, children: [child] }], onMoveScenarioIds });
+      const row = screen.getByRole('button', { name: 'Shop 0' });
+      const target = screen.getByRole('button', { name: 'Checkout 0' });
+      const handle = screen.getByRole('button', { name: 'Drag Checkout flow to a folder' });
+      const data = new Map<string, string>();
+      const dataTransfer = {
+        setData: (type: string, value: string) => data.set(type, value),
+        getData: (type: string) => data.get(type),
+        get types() {
+          return Array.from(data.keys());
+        },
+      };
+      fireEvent.pointerMove(row);
+      const visible = end === 'drop';
+      await advance(visible ? 500 : 250);
+      expect(Boolean(screen.queryByRole('tooltip'))).toBe(visible);
+      fireEvent.dragStart(handle, { dataTransfer });
+      await advance(0);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      expect(screen.getByRole('button', { name: 'Shop 0' })).toBe(row);
+      fireEvent.pointerMove(target);
+      fireEvent.dragOver(target, { dataTransfer });
+      await advance(600);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      if (end === 'drop') fireEvent.drop(target, { dataTransfer });
+      fireEvent.dragEnd(handle, { dataTransfer });
+      await advance(20);
+      if (end === 'drop') expect(onMoveScenarioIds).toHaveBeenCalledWith(['scenario-1'], 'child');
+      else expect(onMoveScenarioIds).not.toHaveBeenCalled();
+      fireEvent.pointerMove(target);
+      await advance(500);
+      expect(screen.getByRole('tooltip')).toHaveTextContent('Payment cases');
+      fireEvent.pointerLeave(target);
+      await advance(150);
+    });
   });
 
   it('creates a subfolder inline and selects it', async () => {

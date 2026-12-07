@@ -5,6 +5,8 @@ import type { DragEvent, ReactNode } from 'react';
 import { Box, Button, HStack, IconButton, Input, Text, VStack } from '@chakra-ui/react';
 import { FiFolder, FiLayers, FiList, FiPlus } from 'react-icons/fi';
 
+import { Tooltip } from '@/components/ui/tooltip';
+
 import type {
   CatalogEditorForm,
   CatalogFolder,
@@ -105,35 +107,57 @@ export const CatalogSidebar = ({
     return (
       <Box key={folder.id}>
         <HStack gap={0}>
-          <Button
-            flex="1"
-            minW="0"
-            size="sm"
-            px={2}
-            ps={1}
-            variant={selected || dragOverFolderId === folder.id ? 'subtle' : 'ghost'}
-            colorPalette={selected || dragOverFolderId === folder.id ? 'blue' : undefined}
-            borderStartWidth="3px"
-            borderStartColor={selected || dragOverFolderId === folder.id ? 'blue.500' : 'transparent'}
-            outline={dragOverFolderId === folder.id ? '2px dashed' : undefined}
-            outlineColor="blue.500"
-            outlineOffset="-2px"
-            alignItems="center"
-            justifyContent="flex-start"
-            aria-current={selected ? 'page' : undefined}
-            onClick={() => changeScope({ kind: 'folder', id: folder.id })}
-            onDragOver={(event) => handleScenarioDragOver(event, folder.id)}
-            onDragLeave={handleFolderDragLeave}
-            onDrop={(event) => handleScenarioDrop(event, folder.id)}
+          <Tooltip
+            content={folder.description}
+            disabled={isDraggingScenario || !folder.description?.trim()}
+            openDelay={500}
+            closeDelay={100}
+            interactive
+            closeOnScroll={false}
+            lazyMount
+            unmountOnExit
+            positioning={{ placement: 'bottom-start', gutter: 4 }}
+            contentProps={{
+              ...(isDraggingScenario && { hidden: true }),
+              bg: 'gray.800',
+              color: 'white',
+              maxW: '240px',
+              maxH: 'var(--available-height)',
+              overflowY: 'auto',
+              whiteSpace: 'pre-wrap',
+              animation: 'none',
+            }}
           >
-            <FiFolder size={22} style={{ display: 'block', flexShrink: 0 }} />
-            <Text display="flex" alignItems="center" flex="1" textAlign="left" lineClamp={1}>
-              {folder.name}
-            </Text>
-            <Text color="text.muted" fontSize="xs">
-              {folderScenarioCounts.get(folder.id) ?? folder.scenarioCount}
-            </Text>
-          </Button>
+            <Button
+              flex="1"
+              minW="0"
+              size="sm"
+              px={2}
+              ps={1}
+              variant={selected || dragOverFolderId === folder.id ? 'subtle' : 'ghost'}
+              colorPalette={selected || dragOverFolderId === folder.id ? 'blue' : undefined}
+              borderStartWidth="3px"
+              borderStartColor={selected || dragOverFolderId === folder.id ? 'blue.500' : 'transparent'}
+              outline={dragOverFolderId === folder.id ? '2px dashed' : undefined}
+              outlineColor="blue.500"
+              outlineOffset="-2px"
+              alignItems="center"
+              justifyContent="flex-start"
+              aria-current={selected ? 'page' : undefined}
+              onClick={() => changeScope({ kind: 'folder', id: folder.id })}
+              onDragOver={(event) => handleScenarioDragOver(event, folder.id)}
+              onDragLeave={handleFolderDragLeave}
+              onDrop={(event) => handleScenarioDrop(event, folder.id)}
+            >
+              <FiFolder size={22} style={{ display: 'block', flexShrink: 0 }} />
+              <Text display="flex" alignItems="center" flex="1" textAlign="left" lineClamp={1}>
+                {folder.name}
+              </Text>
+              <Text color="text.muted" fontSize="xs">
+                {folderScenarioCounts.get(folder.id) ?? folder.scenarioCount}
+              </Text>
+            </Button>
+          </Tooltip>
         </HStack>
         {children.map((child) => (
           <Box key={child.id} ps={4}>

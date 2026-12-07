@@ -33,6 +33,8 @@ const navigate = vi.fn();
 const contextMenu = vi.fn();
 const createRunMutation = vi.fn();
 
+vi.mock('@/components/ui/tooltip', () => ({ Tooltip: ({ children }: { children: ReactNode }) => children }));
+
 vi.mock('@/components/ui', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/components/ui')>();
   return {
