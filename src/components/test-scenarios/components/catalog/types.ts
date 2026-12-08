@@ -48,6 +48,7 @@ export interface CatalogSuite {
 }
 
 export interface TestScenarioCatalogViewProps {
+  userId?: string | null;
   projectId: string;
   organizationTab?: 'scenarios' | 'suites';
   scenarios: TestScenarioSummary[];

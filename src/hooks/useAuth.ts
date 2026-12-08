@@ -43,6 +43,7 @@ export function useAuth() {
 
   return {
     user,
+    userId,
     accessToken,
     refreshToken,
     isAuthenticated: isAuthenticated && !!user,
