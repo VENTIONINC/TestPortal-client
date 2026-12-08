@@ -1,0 +1,51 @@
+src/__tests__/components/manual-test-runs/ManualTestRunWorkspace.test.tsx
+  s_be6eeedbd3cc1d::t_c999cfa019bfd5 396-425
+src/__tests__/components/test-scenarios/TestScenarioCatalogBoundary.test.tsx
+  s_be6eeedbd3cc1d::t_520e7d615e5fcf 38
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_be6eeedbd3cc1d::t_5b1d6e024ffae1 10,25,62,221-282,866
+src/__tests__/components/test-scenarios/TestScenarioCreateContainer.test.tsx
+  s_be6eeedbd3cc1d::t_fb092142fce88f 5-6,26-31,103-145
+src/__tests__/components/test-scenarios/TestScenarioEditContainer.test.tsx
+  s_be6eeedbd3cc1d::t_ce4a12d5ba8651 5,41-46,92-94,96-120
+src/__tests__/components/test-scenarios/TestScenarioForm.test.tsx
+  s_be6eeedbd3cc1d::t_8f9b88af1b010b 52,88,101-115,118-121,123-128,132,139,143,145,149-156,159-163,168,213
+src/__tests__/components/test-scenarios/renderWithCatalogProviders.tsx
+  s_be6eeedbd3cc1d::t_b5ace513d77fda 11,16,20,32-33
+src/components/test-scenarios/components/TestScenarioCatalogView/TestScenarioCatalogView.tsx
+  s_be6eeedbd3cc1d::t_2147b24ce0cd7b 37-38,52,196,226-260,263,674,840-843,855-861
+src/components/test-scenarios/components/TestScenarioCatalogView/hooks/useFolderExpansion.ts
+  s_50bdd9fe9f5c69::t_e7312ff9f6b034 1-70
+src/components/test-scenarios/components/TestScenarioForm/TestScenarioForm.tsx
+  s_be6eeedbd3cc1d::t_5438485c561479 136,507-522,567-569,574-578,580
+src/components/test-scenarios/components/catalog/types.ts
+  s_be6eeedbd3cc1d::t_5a084fe6a9bd8d 51
+src/components/test-scenarios/containers/TestScenarioCatalogContainer.tsx
+  s_be6eeedbd3cc1d::t_2bc6d516c6ac67 7,21,67
+src/hooks/useAuth.ts
+  s_be6eeedbd3cc1d::t_dace3d83181575 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "47b561faf4817c3bc388ce851a45bacc2825a0d1",
+  "prompts": {},
+  "sessions": {
+    "s_50bdd9fe9f5c69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25582-4add-7a91-8183-45cc67e0bca9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_be6eeedbd3cc1d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25550-ff56-7103-b379-55da6102aa91",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
