@@ -8,12 +8,21 @@ import { DefaultDialogProps } from '@/types';
 import { useUpdateProject, UpdateProjectDialogParams } from './hooks';
 
 export const UpdateProjectDialog = ({ closeDialog, ...params }: DefaultDialogProps & UpdateProjectDialogParams) => {
-  const { register, handleSubmit, onSubmit, errors, isSubmitting, isDirty } = useUpdateProject(closeDialog, params);
+  const { register, handleSubmit, onSubmit, errors, isSubmitting, canSubmit, prefixExample } = useUpdateProject(
+    closeDialog,
+    params,
+  );
 
   return (
     <Dialog title="Update Project" onClose={closeDialog} size="lg">
       <DialogBody display="flex" flexDir="column" gap={5}>
         <Input {...register('name')} label="Project Name:" error={errors.name?.message} />
+        <Input
+          {...register('scenarioKeyPrefix')}
+          label="Scenario key prefix:"
+          error={errors.scenarioKeyPrefix?.message}
+          fieldProps={{ helperText: prefixExample }}
+        />
         <Textarea
           {...register('description')}
           label="Description (optional):"
@@ -71,7 +80,7 @@ export const UpdateProjectDialog = ({ closeDialog, ...params }: DefaultDialogPro
       </DialogBody>
 
       <DialogFooter>
-        <Button onClick={handleSubmit(onSubmit)} loading={isSubmitting} disabled={!isDirty || isSubmitting}>
+        <Button onClick={handleSubmit(onSubmit)} loading={isSubmitting} disabled={!canSubmit}>
           Update Project
         </Button>
       </DialogFooter>

@@ -5,7 +5,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { toaster } from '@/components/ui';
-import { usePutApiV2ProjectsByIdMutation, useGetApiV2ProjectsQuery } from '@/redux/apis/generatedApi';
+import { generatedApi, usePutApiV2ProjectsByIdMutation, useGetApiV2ProjectsQuery } from '@/redux/apis/generatedApi';
+import { useAppDispatch } from '@/redux/hooks';
 import { updateProjectSchema, UpdateProjectFormData } from '@/schemas';
 import { useDialogActions } from '@/redux/slices/dialog';
 
@@ -16,6 +17,7 @@ export interface UpdateProjectDialogParams {
 }
 
 export const useUpdateProject = (closeDialog: () => void, params: UpdateProjectDialogParams) => {
+  const dispatch = useAppDispatch();
   const { data: projects } = useGetApiV2ProjectsQuery();
   const project = projects!.find((p) => p.id === params.projectId);
 
@@ -25,13 +27,15 @@ export const useUpdateProject = (closeDialog: () => void, params: UpdateProjectD
 
   const {
     register,
+    watch,
     handleSubmit,
-    formState: { errors, isSubmitting, isDirty },
+    formState: { errors, isSubmitting, isDirty, dirtyFields, isValid },
   } = useForm<UpdateProjectFormData>({
     resolver: zodResolver(updateProjectSchema),
     mode: 'onChange',
     defaultValues: {
       name: project.name,
+      scenarioKeyPrefix: project.scenarioKeyPrefix,
       description: project.description || '',
       categoryWeights: {
         bug: project.categoryWeights?.bug ?? 100,
@@ -44,13 +48,25 @@ export const useUpdateProject = (closeDialog: () => void, params: UpdateProjectD
   });
 
   const [updateProject] = usePutApiV2ProjectsByIdMutation();
+  const prefix = updateProjectSchema.shape.scenarioKeyPrefix.safeParse(watch('scenarioKeyPrefix'));
 
-  const onSubmit = async (data: UpdateProjectFormData) => {
+  const onSubmit = async ({ name, description, scenarioKeyPrefix, categoryWeights }: UpdateProjectFormData) => {
     try {
-      await updateProject({
+      const savedProject = await updateProject({
         id: params.projectId,
-        updateProjectRequest: data,
+        updateProjectRequest: {
+          ...(dirtyFields.name && { name }),
+          ...(dirtyFields.description && { description }),
+          ...(dirtyFields.scenarioKeyPrefix && { scenarioKeyPrefix }),
+          ...(dirtyFields.categoryWeights && { categoryWeights }),
+        },
       }).unwrap();
+      dispatch(
+        generatedApi.util.updateQueryData('getApiV2Projects', undefined, (projects) => {
+          const cached = projects.find(({ id }) => id === savedProject.id);
+          if (cached) Object.assign(cached, savedProject);
+        }),
+      );
 
       toaster.create({ title: 'Project updated successfully.', type: 'success' });
 
@@ -66,7 +82,8 @@ export const useUpdateProject = (closeDialog: () => void, params: UpdateProjectD
     onSubmit,
     errors,
     isSubmitting,
-    isDirty,
+    canSubmit: isDirty && isValid && !isSubmitting,
+    prefixExample: prefix.success ? `Example: ${prefix.data}-1` : undefined,
   };
 };
 

@@ -27,10 +27,11 @@ export const createProjectSchema = z.object({
   categoryWeights: categoryWeightsSchema.optional(),
 });
 
-export const updateProjectSchema = z.object({
-  name: z.string().min(1, 'Project name is required'),
-  description: z.string().optional(),
-  categoryWeights: categoryWeightsSchema.optional(),
+export const updateProjectSchema = createProjectSchema.extend({
+  scenarioKeyPrefix: z
+    .string()
+    .regex(/^[A-Za-z]{1,5}$/, 'Use 1–5 letters from A to Z.')
+    .transform((prefix) => prefix.toUpperCase()),
 });
 
 export const generateApiKeySchema = z.object({
