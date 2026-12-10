@@ -1,0 +1,33 @@
+src/__tests__/components/ui/components/Dialogs/create-project/create-project-dialog.test.tsx
+  s_ead04c9635f27b::t_19e826cd33f0d2 1-77
+src/__tests__/components/ui/components/Dialogs/update-project/update-project-dialog.test.tsx
+  s_ead04c9635f27b::t_d6c69b6118bcb0 80-82,87,99,101,106
+src/__tests__/schemas/index.test.ts
+  s_ead04c9635f27b::t_cdfba46180cb94 6,8-9,12
+src/components/ui/components/Dialogs/create-project/create-project-dialog.tsx
+  s_ead04c9635f27b::t_9301862d01f8d9 9,13,19,77
+src/components/ui/components/Dialogs/create-project/hooks.ts
+  s_ead04c9635f27b::t_b99db3dbd7f3a5 9,16,19-21,25,39,54,60
+src/components/ui/components/Dialogs/scenario-key-prefix-field.tsx
+  s_ead04c9635f27b::t_1bc0d67aff2dd1 1-21
+src/components/ui/components/Dialogs/update-project/hooks.ts
+  s_ead04c9635f27b::t_cc04a6c3b05680 10,29,33-34,52,79
+src/components/ui/components/Dialogs/update-project/update-project-dialog.tsx
+  s_ead04c9635f27b::t_bfc93df5e537d0 8,12,21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f0df7c15f8d8956b1675fe2530e51cba369e19e6",
+  "prompts": {},
+  "sessions": {
+    "s_ead04c9635f27b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2560b-5a5a-7d82-8a8e-63a4e0d9582d",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
