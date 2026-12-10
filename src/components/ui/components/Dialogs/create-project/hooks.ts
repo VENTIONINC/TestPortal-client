@@ -6,21 +6,23 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 import { toaster } from '@/components/ui';
 import { usePostApiV2ProjectsMutation } from '@/redux/apis/generatedApi';
-import { createProjectSchema, CreateProjectFormData } from '@/schemas';
+import { projectFormSchema, ProjectFormData } from '@/schemas';
 import { useDialogActions } from '@/redux/slices/dialog';
 
 import { CreateProjectDialog } from './create-project-dialog';
 
 export const useCreateProject = (closeDialog: () => void) => {
   const {
+    control,
     register,
     handleSubmit,
-    formState: { errors, isSubmitting, isDirty },
-  } = useForm<CreateProjectFormData>({
-    resolver: zodResolver(createProjectSchema),
+    formState: { errors, isSubmitting, isDirty, isValid },
+  } = useForm<ProjectFormData>({
+    resolver: zodResolver(projectFormSchema),
     mode: 'onChange',
     defaultValues: {
       name: '',
+      scenarioKeyPrefix: 'TMS',
       description: '',
       categoryWeights: {
         bug: 100,
@@ -34,7 +36,7 @@ export const useCreateProject = (closeDialog: () => void) => {
 
   const [createProject] = usePostApiV2ProjectsMutation();
 
-  const onSubmit = async (data: CreateProjectFormData) => {
+  const onSubmit = async (data: ProjectFormData) => {
     try {
       await createProject({
         createProjectRequest: data,
@@ -49,12 +51,13 @@ export const useCreateProject = (closeDialog: () => void) => {
   };
 
   return {
+    control,
     register,
     handleSubmit,
     onSubmit,
     errors,
     isSubmitting,
-    isDirty,
+    canSubmit: isDirty && isValid && !isSubmitting,
   };
 };
 

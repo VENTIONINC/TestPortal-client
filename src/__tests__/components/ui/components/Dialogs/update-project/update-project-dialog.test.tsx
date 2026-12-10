@@ -77,14 +77,14 @@ describe('UpdateProjectDialog', () => {
   });
 
   it.each([
-    ['a', 'A'],
-    ['qa', 'QA'],
-    ['AbCdE', 'ABCDE'],
+    ['APP', 'APP'],
+    ['qab', 'QAB'],
+    ['qAb', 'QAB'],
   ])('previews and saves %s as %s, then loads the saved prefix on reopening', async (input, canonical) => {
     const view = renderDialog();
     expect(prefixInput()).toHaveValue('TMS');
     changePrefix(input);
-    expect(screen.getByText(`Example: ${canonical}-1`)).toBeInTheDocument();
+    expect(prefixInput()).toHaveAccessibleDescription(`Use exactly 3 letters from A to Z. Example: ${canonical}-1`);
     await userEvent.click(saveButton());
     await waitFor(() => expect(closeDialog).toHaveBeenCalledOnce());
     expect(writes).toEqual([{ scenarioKeyPrefix: canonical }]);
@@ -96,14 +96,14 @@ describe('UpdateProjectDialog', () => {
 
   it('retains invalid drafts, hides the example and allows correction or cancellation', async () => {
     const view = renderDialog();
-    for (const invalid of ['', 'ABCDEF', 'Q1', 'QA-', ' QA', 'QA ', 'ß']) {
+    for (const invalid of ['QA', 'QAbc', '', 'A', 'ABCDE', 'QA1', 'QA-', ' QA', 'QA ', 'ßaa']) {
       changePrefix(invalid);
-      expect(await screen.findByText(/1[–-]5 letters from A to Z/i)).toBeInTheDocument();
+      expect(await screen.findByText(/exactly 3 letters from A to Z/i)).toBeInTheDocument();
       expect(prefixInput()).toHaveValue(invalid);
       expect(saveButton()).toBeDisabled();
       expect(screen.queryByText(/example.*-1/i)).not.toBeInTheDocument();
     }
-    changePrefix('Qa');
+    changePrefix('qAb');
     await waitFor(() => expect(saveButton()).toBeEnabled());
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(closeDialog).toHaveBeenCalledOnce();

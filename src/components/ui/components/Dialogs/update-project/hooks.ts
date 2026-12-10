@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { toaster } from '@/components/ui';
 import { generatedApi, usePutApiV2ProjectsByIdMutation, useGetApiV2ProjectsQuery } from '@/redux/apis/generatedApi';
 import { useAppDispatch } from '@/redux/hooks';
-import { updateProjectSchema, UpdateProjectFormData } from '@/schemas';
+import { projectFormSchema, ProjectFormData } from '@/schemas';
 import { useDialogActions } from '@/redux/slices/dialog';
 
 import { UpdateProjectDialog } from './update-project-dialog';
@@ -26,12 +26,12 @@ export const useUpdateProject = (closeDialog: () => void, params: UpdateProjectD
   }
 
   const {
+    control,
     register,
-    watch,
     handleSubmit,
     formState: { errors, isSubmitting, isDirty, dirtyFields, isValid },
-  } = useForm<UpdateProjectFormData>({
-    resolver: zodResolver(updateProjectSchema),
+  } = useForm<ProjectFormData>({
+    resolver: zodResolver(projectFormSchema),
     mode: 'onChange',
     defaultValues: {
       name: project.name,
@@ -48,9 +48,8 @@ export const useUpdateProject = (closeDialog: () => void, params: UpdateProjectD
   });
 
   const [updateProject] = usePutApiV2ProjectsByIdMutation();
-  const prefix = updateProjectSchema.shape.scenarioKeyPrefix.safeParse(watch('scenarioKeyPrefix'));
 
-  const onSubmit = async ({ name, description, scenarioKeyPrefix, categoryWeights }: UpdateProjectFormData) => {
+  const onSubmit = async ({ name, description, scenarioKeyPrefix, categoryWeights }: ProjectFormData) => {
     try {
       const savedProject = await updateProject({
         id: params.projectId,
@@ -77,13 +76,13 @@ export const useUpdateProject = (closeDialog: () => void, params: UpdateProjectD
   };
 
   return {
+    control,
     register,
     handleSubmit,
     onSubmit,
     errors,
     isSubmitting,
     canSubmit: isDirty && isValid && !isSubmitting,
-    prefixExample: prefix.success ? `Example: ${prefix.data}-1` : undefined,
   };
 };
 

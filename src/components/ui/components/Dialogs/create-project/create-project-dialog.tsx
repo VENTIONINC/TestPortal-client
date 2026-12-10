@@ -6,15 +6,17 @@ import { Button, Box, SimpleGrid, Text } from '@chakra-ui/react';
 import { Dialog, DialogBody, DialogFooter, Input, Textarea } from '@/components/ui';
 import { DefaultDialogProps } from '@/types';
 
+import { ScenarioKeyPrefixField } from '../scenario-key-prefix-field';
 import { useCreateProject } from './hooks';
 
 export const CreateProjectDialog = ({ closeDialog }: DefaultDialogProps) => {
-  const { register, handleSubmit, onSubmit, errors, isSubmitting, isDirty } = useCreateProject(closeDialog);
+  const { control, register, handleSubmit, onSubmit, errors, isSubmitting, canSubmit } = useCreateProject(closeDialog);
 
   return (
     <Dialog title="Create Project" onClose={closeDialog} size="lg">
       <DialogBody display="flex" flexDir="column" gap={5}>
         <Input {...register('name')} label="Project Name:" error={errors.name?.message} />
+        <ScenarioKeyPrefixField control={control} />
         <Textarea
           {...register('description')}
           label="Description (optional):"
@@ -72,7 +74,7 @@ export const CreateProjectDialog = ({ closeDialog }: DefaultDialogProps) => {
       </DialogBody>
 
       <DialogFooter>
-        <Button onClick={handleSubmit(onSubmit)} loading={isSubmitting} disabled={!isDirty || isSubmitting}>
+        <Button onClick={handleSubmit(onSubmit)} loading={isSubmitting} disabled={!canSubmit}>
           Create Project
         </Button>
       </DialogFooter>

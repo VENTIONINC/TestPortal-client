@@ -3539,6 +3539,7 @@ export type Project = {
 export type CreateProjectRequest = {
   name: string;
   description?: string;
+  scenarioKeyPrefix?: string;
   categoryWeights?: ProjectCategoryWeights;
 };
 export type ProjectExecutionTypes = string[];
