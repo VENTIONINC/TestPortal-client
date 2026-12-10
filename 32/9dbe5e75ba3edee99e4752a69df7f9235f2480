@@ -1,0 +1,37 @@
+src/components/ui/components/Dialogs/update-project/hooks.ts
+  s_ead04c9635f27b::t_b4279e08c84aa4 8-9,20,30,32,38,51,53,55,57-62,64-69,85-86
+src/__tests__/components/ui/components/Dialogs/update-project/update-project-dialog.test.tsx
+  s_7e42fe19daf237::t_83d66659f2a201 1-138
+src/__tests__/schemas/index.test.ts
+  s_ead04c9635f27b::t_f0bab5180970a2 1-16
+src/schemas/index.ts
+  s_ead04c9635f27b::t_a569d14101f846 30-34
+src/components/ui/components/Dialogs/update-project/update-project-dialog.tsx
+  s_ead04c9635f27b::t_2c963eda2cb45a 11-14,20-25,83
+src/redux/apis/generatedApi.ts
+  s_ead04c9635f27b::t_ba74300c8bd087 3530,3549
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "329dbe5e75ba3edee99e4752a69df7f9235f2480",
+  "prompts": {},
+  "sessions": {
+    "s_7e42fe19daf237": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2562b-ad40-73a1-bb4c-5cd42db14918",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_ead04c9635f27b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2560b-5a5a-7d82-8a8e-63a4e0d9582d",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
