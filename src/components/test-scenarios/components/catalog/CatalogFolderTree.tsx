@@ -1,7 +1,16 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
-import { useLayoutEffect, useRef, useState, type DragEvent, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type DragEvent,
+  type FocusEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 import { Box, HStack, IconButton, Text } from '@chakra-ui/react';
 import { FiChevronDown, FiChevronRight, FiFolder } from 'react-icons/fi';
 
@@ -69,6 +78,14 @@ export const CatalogFolderTree = ({
     }
   }, [focusAncestor]);
 
+  const handleTreeBlur = (event: FocusEvent<HTMLDivElement>) => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setFocusedId(null);
+  };
+
+  const handleFolderFocus = (event: FocusEvent<HTMLDivElement>, id: string) => {
+    if (event.currentTarget === event.target) setFocusedId(id);
+  };
+
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>, row: CatalogFolderRow, index: number) => {
     if (event.currentTarget !== event.target) return;
     let destination: string | null | undefined;
@@ -100,14 +117,17 @@ export const CatalogFolderTree = ({
     if (destination) elements.current.get(destination)?.focus();
   };
 
+  const handleFolderDragLeave = (event: DragEvent<HTMLDivElement>, id: string) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onDragLeave(id);
+  };
+
+  const handleToggleClick = (event: MouseEvent<HTMLButtonElement>, id: string) => {
+    event.stopPropagation();
+    onToggleFolder(id);
+  };
+
   return (
-    <Box
-      role="tree"
-      aria-label="Folders"
-      onBlur={(event) => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setFocusedId(null);
-      }}
-    >
+    <Box role="tree" aria-label="Folders" onBlur={handleTreeBlur}>
       {visible.map((row, index) => {
         const { id, name, depth, description } = row;
         const selected = id === selectedId;
@@ -167,15 +187,11 @@ export const CatalogFolderTree = ({
                 outlineColor="blue.500"
                 outlineOffset="-2px"
                 _focusVisible={{ outline: '2px solid', outlineColor: 'blue.500' }}
-                onFocus={(event) => {
-                  if (event.currentTarget === event.target) setFocusedId(id);
-                }}
+                onFocus={(event) => handleFolderFocus(event, id)}
                 onClick={() => onSelectFolder(id)}
                 onKeyDown={(event) => handleKeyDown(event, row, index)}
                 onDragOver={(event) => handleScenarioDragOver(event, id)}
-                onDragLeave={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onDragLeave(id);
-                }}
+                onDragLeave={(event) => handleFolderDragLeave(event, id)}
                 onDrop={(event) => handleScenarioDrop(event, id)}
               >
                 {expanded !== undefined ? (
@@ -188,10 +204,7 @@ export const CatalogFolderTree = ({
                     tabIndex={-1}
                     aria-label={`${expanded ? 'Collapse' : 'Expand'} ${name}`}
                     onMouseDown={(event) => event.preventDefault()}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      onToggleFolder(id);
-                    }}
+                    onClick={(event) => handleToggleClick(event, id)}
                   >
                     {expanded ? <FiChevronDown /> : <FiChevronRight />}
                   </IconButton>
