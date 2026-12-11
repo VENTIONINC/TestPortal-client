@@ -1,0 +1,19 @@
+src/components/test-scenarios/components/catalog/CatalogFolderTree.tsx
+  s_b1e291eab3a0b9::t_e9a41626efb6a4 4-13,81-88,120-128,130,190,194,207
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eb176d0090a99c6e9e1c1a133000da6df4c137ee",
+  "prompts": {},
+  "sessions": {
+    "s_b1e291eab3a0b9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26548-7daa-73b2-a2b6-4521763fd8e3",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
