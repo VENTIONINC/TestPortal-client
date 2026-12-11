@@ -3525,9 +3525,9 @@ export type Project = {
   name: string;
   description: string | null;
   isActive: boolean;
-  /** Creator/owner attribution. This field is not a visibility or authorization boundary in the shared workspace. */
   ownerId: string;
   categoryWeights: ProjectCategoryWeights;
+  scenarioKeyPrefix: string;
   createdAt: string;
   updatedAt: string;
   _count?: {
@@ -3539,6 +3539,7 @@ export type Project = {
 export type CreateProjectRequest = {
   name: string;
   description?: string;
+  scenarioKeyPrefix?: string;
   categoryWeights?: ProjectCategoryWeights;
 };
 export type ProjectExecutionTypes = string[];
@@ -3546,6 +3547,7 @@ export type UpdateProjectRequest = {
   name?: string;
   description?: string;
   isActive?: boolean;
+  scenarioKeyPrefix?: string;
   categoryWeights?: ProjectCategoryWeights;
 };
 export type DashboardIssueMetrics = {

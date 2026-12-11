@@ -21,16 +21,16 @@ const categoryWeightsSchema = z.object({
   other: z.number().min(0, 'Weight must be at least 0').max(100, 'Weight cannot exceed 100'),
 });
 
-export const createProjectSchema = z.object({
-  name: z.string().min(1, 'Project name is required'),
-  description: z.string().optional(),
-  categoryWeights: categoryWeightsSchema.optional(),
-});
+export const scenarioKeyPrefixHint = 'Use exactly 3 letters from A to Z.';
 
-export const updateProjectSchema = z.object({
+export const projectFormSchema = z.object({
   name: z.string().min(1, 'Project name is required'),
   description: z.string().optional(),
   categoryWeights: categoryWeightsSchema.optional(),
+  scenarioKeyPrefix: z
+    .string()
+    .regex(/^[A-Za-z]{3}$/, scenarioKeyPrefixHint)
+    .transform((prefix) => prefix.toUpperCase()),
 });
 
 export const generateApiKeySchema = z.object({
@@ -54,8 +54,6 @@ export const analysisExportSchema = z
     },
   );
 
-export type FormatMessageFormData = z.infer<typeof formatMessageSchema>;
-export type CreateProjectFormData = z.infer<typeof createProjectSchema>;
-export type UpdateProjectFormData = z.infer<typeof updateProjectSchema>;
+export type ProjectFormData = z.infer<typeof projectFormSchema>;
 export type GenerateApiKeyFormData = z.infer<typeof generateApiKeySchema>;
 export type AnalysisExportFormData = z.infer<typeof analysisExportSchema>;

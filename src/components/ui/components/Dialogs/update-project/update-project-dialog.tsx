@@ -5,15 +5,20 @@ import { Button, Box, SimpleGrid, Text } from '@chakra-ui/react';
 import { Dialog, DialogBody, DialogFooter, Input, Textarea } from '@/components/ui';
 import { DefaultDialogProps } from '@/types';
 
+import { ScenarioKeyPrefixField } from '../scenario-key-prefix-field';
 import { useUpdateProject, UpdateProjectDialogParams } from './hooks';
 
 export const UpdateProjectDialog = ({ closeDialog, ...params }: DefaultDialogProps & UpdateProjectDialogParams) => {
-  const { register, handleSubmit, onSubmit, errors, isSubmitting, isDirty } = useUpdateProject(closeDialog, params);
+  const { control, register, handleSubmit, onSubmit, errors, isSubmitting, canSubmit } = useUpdateProject(
+    closeDialog,
+    params,
+  );
 
   return (
     <Dialog title="Update Project" onClose={closeDialog} size="lg">
       <DialogBody display="flex" flexDir="column" gap={5}>
         <Input {...register('name')} label="Project Name:" error={errors.name?.message} />
+        <ScenarioKeyPrefixField control={control} />
         <Textarea
           {...register('description')}
           label="Description (optional):"
@@ -71,7 +76,7 @@ export const UpdateProjectDialog = ({ closeDialog, ...params }: DefaultDialogPro
       </DialogBody>
 
       <DialogFooter>
-        <Button onClick={handleSubmit(onSubmit)} loading={isSubmitting} disabled={!isDirty || isSubmitting}>
+        <Button onClick={handleSubmit(onSubmit)} loading={isSubmitting} disabled={!canSubmit}>
           Update Project
         </Button>
       </DialogFooter>
