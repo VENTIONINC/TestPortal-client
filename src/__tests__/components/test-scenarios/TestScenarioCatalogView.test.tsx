@@ -727,7 +727,13 @@ describe('TestScenarioCatalogView', () => {
   it('includes the year in dates from a previous year', () => {
     const previousYear = new Date().getFullYear() - 1;
     renderView({ scenarios: [{ ...scenarios[0], updatedAt: new Date(previousYear, 11, 31, 12).toISOString() }] });
-    expect(screen.getByText(`Dec 31, ${previousYear}`)).toBeInTheDocument();
+    expect(screen.getByText(`31 Dec ${previousYear}, 12:00`)).toBeInTheDocument();
+  });
+
+  it.each([{ kind: 'folder', id: 'folder-1' }, { kind: 'unfiled' }] as const)('shows local time in $kind', (scope) => {
+    const updatedAt = new Date(2026, 11, 7, 14, 35, 8).toISOString();
+    renderView({ scope, scenarios: [{ ...scenarios[0], updatedAt }] });
+    expect(screen.getByText('7 Dec 2026, 14:35')).toHaveAttribute('datetime', updatedAt);
   });
 
   it('renders the loading state', () => {
@@ -774,7 +780,10 @@ describe('TestScenarioCatalogView', () => {
     expect(screen.getByRole('row', { name: /Checkout flow/ })).toHaveTextContent('High');
     expect(screen.getByText('Ada L.')).toBeInTheDocument();
     expect(screen.queryByText('ada@example.com')).not.toBeInTheDocument();
-    expect(screen.getByText('Sep 2').closest('[data-tooltip-content]')).toHaveAttribute(
+    const updated = screen.getByText(`2 Sep ${new Date().getFullYear()}, 12:00`);
+    expect(updated).toHaveAttribute('datetime', scenarios[0].updatedAt);
+    expect(updated.parentElement).toHaveAttribute('tabindex', '0');
+    expect(updated.closest('[data-tooltip-content]')).toHaveAttribute(
       'data-tooltip-content',
       `September 2, ${new Date().getFullYear()} · Ada Lovelace`,
     );
@@ -818,10 +827,9 @@ describe('TestScenarioCatalogView', () => {
     ]);
     expect(screen.getByRole('row', { name: /Checkout flow/ })).toHaveTextContent('High');
     expect(screen.getByText('Ada L.')).toBeInTheDocument();
-    expect(screen.getByText('Sep 2').closest('[data-tooltip-content]')).toHaveAttribute(
-      'data-tooltip-content',
-      `September 2, ${new Date().getFullYear()} · Ada Lovelace`,
-    );
+    expect(
+      screen.getByText(`2 Sep ${new Date().getFullYear()}, 12:00`).closest('[data-tooltip-content]'),
+    ).toHaveAttribute('data-tooltip-content', `September 2, ${new Date().getFullYear()} · Ada Lovelace`);
     expect(screen.getByText('M1')).toBeInTheDocument();
     expect(screen.queryByRole('columnheader', { name: /Details|Created by|Created/ })).not.toBeInTheDocument();
   });

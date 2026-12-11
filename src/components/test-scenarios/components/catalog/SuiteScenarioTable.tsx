@@ -87,7 +87,7 @@ export const SuiteScenarioTable = ({
 
   return (
     <Box overflowX="auto">
-      <Table.Root size="sm" variant="outline" w="100%" minW="980px" tableLayout="fixed">
+      <Table.Root size="sm" variant="outline" w="100%" minW="1020px" tableLayout="fixed">
         <Table.Header>
           <Table.Row bg="bg.subtle">
             {enableSuiteDrag && (

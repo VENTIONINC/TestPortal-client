@@ -6,9 +6,10 @@ import { FiEdit, FiFolder, FiLink, FiX } from 'react-icons/fi';
 
 import { ContextMenuButton, Link } from '@/components/ui';
 import type { TestScenario } from '@/redux/apis/generatedApi';
+import type { TestScenarioContextMenuHandler } from '@/components/test-scenarios';
 
-import type { TestScenarioContextMenuHandler } from '../hooks/useTestScenarioContextMenu';
 import type { ScenarioOperationReport } from '../utils';
+import { ScenarioUpdateTime } from './ScenarioUpdateTime';
 import { SavedScenarioCardTags } from './ScenarioCardTags';
 import { SuitePicker } from './SuitePicker';
 
@@ -82,7 +83,7 @@ export const TestScenarioDetailsView = ({
     ? { low: 'Low', medium: 'Medium', high: 'High' }[scenario.priority]
     : 'No priority';
   const createdBy = authorLabel(scenario.createdBy?.name);
-  const updatedBy = authorLabel(scenario.updatedBy?.name);
+  const updatedBy = scenario.updatedBy?.name?.trim();
   const dateLabel = (value?: string | null) => (value ? new Date(value).toLocaleDateString('en-US') : 'Unknown');
 
   return (
@@ -422,7 +423,8 @@ export const TestScenarioDetailsView = ({
               History
             </Text>
             <Text fontSize="sm" color="text.secondary">
-              Updated {dateLabel(scenario.updatedAt)} by {updatedBy}
+              Updated <ScenarioUpdateTime value={scenario.updatedAt} />
+              {updatedBy && <span> by {authorLabel(updatedBy)}</span>}
             </Text>
             <Text fontSize="sm" color="text.secondary">
               Created {dateLabel(scenario.createdAt)} by {createdBy}
