@@ -7,6 +7,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { refreshTokenSuccess, setTokens } from '@/redux/slices/auth';
 import { TestScenarioCatalogContainer } from '@/components/test-scenarios/containers/TestScenarioCatalogContainer';
 import { useTestScenarioCatalog } from '@/components/test-scenarios/hooks/useTestScenarioCatalog';
 import {
@@ -21,6 +22,7 @@ import {
 } from '@/redux/apis/generatedApi';
 import { useTestScenarioContextMenu } from '@/components/test-scenarios/hooks/useTestScenarioContextMenu';
 import {
+  useGetApiV2TestScenarioFoldersQuery,
   useGetApiV2TestSuitesQuery,
   usePatchApiV2TestScenariosBulkFolderMutation,
   usePostApiV2TestScenarioFoldersMutation,
@@ -57,6 +59,7 @@ vi.mock('@/redux/apis/generatedApi', async (importOriginal) => {
 
   return {
     ...actual,
+    useGetApiV2UsersByUserIdQuery: () => ({}),
     useGetApiV2TestScenariosByScenarioIdQuery: vi.fn(),
     useGetApiV2ProjectsByProjectIdScenarioTagsQuery: () => ({}),
     useGetApiV2TestScenariosQuery: vi.fn(),
@@ -213,6 +216,68 @@ describe('TestScenarioCatalogContainer', () => {
         error: undefined,
       } as never;
     });
+  });
+
+  it('keeps preferences isolated across loading, token refresh, account changes and project switches', () => {
+    const folderQuery = vi.mocked(useGetApiV2TestScenarioFoldersQuery);
+    const original = folderQuery.getMockImplementation()!;
+    const key = 'testportal:scenario-folders:collapsed:v1:ada:p1';
+    const saved = '["folder-a","removed-parent"]';
+    const tokens = (sub: string, version: number) => ({
+      accessToken: `header.${btoa(JSON.stringify({ sub, iat: version }))}.signature`,
+      refreshToken: `refresh-${version}`,
+    });
+    localStorage.setItem(key, saved);
+    try {
+      folderQuery.mockReturnValue({ currentData: [], isLoading: true } as never);
+      const catalog = (projectId: string) => (
+        <TestScenarioCatalogContainer projectId={projectId} organizationTab="scenarios" />
+      );
+      const { rerender, store } = renderWithCatalogProviders(catalog('p1'));
+      act(() => {
+        store.dispatch(setTokens(tokens('ada', 1)));
+      });
+      expect(localStorage.getItem(key)).toBe(saved);
+      folderQuery.mockReturnValue({
+        currentData: [
+          {
+            id: 'folder-a',
+            name: 'Root',
+            parentId: null,
+            scenarioCount: 0,
+            children: [{ id: 'child', name: 'Nested office', parentId: 'folder-a', scenarioCount: 0, children: [] }],
+          },
+        ],
+        isLoading: false,
+      } as never);
+      rerender(catalog('p1'));
+      expect(screen.getByText('Root')).toBeVisible();
+      expect(screen.queryByText('Nested office')).not.toBeInTheDocument();
+      act(() => {
+        store.dispatch(refreshTokenSuccess(tokens('ada', 2)));
+      });
+      expect(screen.queryByText('Nested office')).not.toBeInTheDocument();
+      rerender(catalog('p2'));
+      expect(screen.getByText('Nested office')).toBeVisible();
+      rerender(catalog('p1'));
+      expect(screen.queryByText('Nested office')).not.toBeInTheDocument();
+      act(() => {
+        store.dispatch(setTokens(tokens('grace', 3)));
+      });
+      expect(screen.getByText('Nested office')).toBeVisible();
+      act(() => {
+        store.dispatch(setTokens(tokens('ada', 4)));
+      });
+      expect(screen.queryByText('Nested office')).not.toBeInTheDocument();
+      act(() => {
+        store.dispatch(setTokens({ accessToken: 'invalid', refreshToken: 'refresh' }));
+      });
+      expect(screen.getByText('Nested office')).toBeVisible();
+      expect(localStorage.getItem(key)).toBe(saved);
+    } finally {
+      folderQuery.mockImplementation(original);
+      localStorage.removeItem(key);
+    }
   });
 
   it('restores the requested suite for the active project', () => {
@@ -798,7 +863,7 @@ describe('TestScenarioCatalogContainer', () => {
     const user = userEvent.setup();
     renderWithCatalogProviders(<TestScenarioCatalogContainer projectId="project-1" organizationTab="scenarios" />);
 
-    await user.click(screen.getByRole('button', { name: /Authentication 3/ }));
+    await user.click(screen.getByRole('treeitem', { name: /Authentication 3/ }));
     expect(mockedScenarioQuery.mock.calls.at(-1)?.[0]).toMatchObject({
       projectId: 'project-1',
       page: 1,

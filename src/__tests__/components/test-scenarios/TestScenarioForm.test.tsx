@@ -49,7 +49,7 @@ describe('TestScenarioForm', () => {
     const sidebar = screen.getByTestId('scenario-card-sidebar');
     expect(main).toContainElement(screen.getByRole('textbox', { name: 'Title' }));
     expect(main).toContainElement(screen.getByRole('textbox', { name: 'Step 1 action' }));
-    expect(sidebar).toContainElement(screen.getByRole('button', { name: 'Scenario folder' }));
+    expect(sidebar).toContainElement(screen.getByRole('button', { name: /^Scenario folder/ }));
     expect(sidebar).toContainElement(screen.getByRole('button', { name: 'Priority' }));
     expect(sidebar).toContainElement(screen.getByRole('textbox', { name: 'Requirement or ticket' }));
   });
@@ -85,7 +85,7 @@ describe('TestScenarioForm', () => {
       ],
       onSubmit,
     });
-    await user.click(screen.getByRole('button', { name: 'Scenario folder' }));
+    await user.click(screen.getByRole('button', { name: /^Scenario folder/ }));
     const folderSearch = screen.getByRole('textbox', { name: 'Search folders' });
     await waitFor(() => expect(folderSearch).toHaveFocus());
     await user.type(folderSearch, 'check');
@@ -98,45 +98,74 @@ describe('TestScenarioForm', () => {
     expect(onSubmit.mock.calls[0][0].priority).toBe('high');
     expect(onSubmit.mock.calls[0][2]).toBe('b');
   });
-  it('finds a nested folder by full path and selects it with Enter', async () => {
-    setup({ folders: [{ id: 'a', name: 'Payments', depth: 2, path: 'Account / Checkout / Payments' }] });
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Scenario folder' }));
+  it('distinguishes equally named destinations by full path and saves the matching UUID with Enter', async () => {
+    const onSubmit = vi.fn();
+    setup({
+      initialValues: { title: 'Scenario' },
+      folders: [
+        { id: 'guest-payments', name: 'Payments', path: 'Guest / Checkout / Payments' },
+        { id: 'account-payments', name: 'Payments', path: 'Account / Checkout / Payments' },
+      ],
+      onSubmit,
+    });
+    const trigger = screen.getByRole('button', { name: /^Scenario folder/ });
+    await userEvent.setup().click(trigger);
+    expect(screen.getByRole('button', { name: 'Guest / Checkout / Payments' })).toHaveTextContent(
+      'Guest / Checkout / Payments',
+    );
     const search = screen.getByRole('textbox', { name: 'Search folders' });
     fireEvent.change(search, { target: { value: 'Account / Checkout' } });
-    expect(screen.getByRole('button', { name: 'Payments' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Guest / Checkout / Payments' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Account / Checkout / Payments' })).toHaveTextContent(
+      'Account / Checkout / Payments',
+    );
     fireEvent.keyDown(search, { key: 'Enter' });
-    expect(screen.getByRole('button', { name: 'Scenario folder' })).toHaveTextContent('Payments');
-    await waitFor(() => expect(screen.queryByRole('textbox', { name: 'Search folders' })).not.toBeInTheDocument());
+    expect(trigger).toHaveTextContent('Account / Checkout / Payments');
+    expect(trigger).toHaveAccessibleName(/Account \/ Checkout \/ Payments/);
+    await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'false'));
+    fireEvent.click(screen.getByRole('button', { name: 'Save scenario' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+    expect(onSubmit.mock.calls[0][2]).toBe('account-payments');
   });
   it('shows no results when no folder matches', async () => {
     setup({ folders: [{ id: 'a', name: 'Account' }] });
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Scenario folder' }));
+    await userEvent.setup().click(screen.getByRole('button', { name: /^Scenario folder/ }));
     fireEvent.change(screen.getByRole('textbox', { name: 'Search folders' }), { target: { value: 'missing' } });
     expect(screen.getByText('No folders found.')).toBeInTheDocument();
   });
   it('closes the folder picker on Escape without changing the selection', async () => {
     const user = userEvent.setup();
     setup({ initialFolderId: 'a', folders: [{ id: 'a', name: 'Account' }] });
-    await user.click(screen.getByRole('button', { name: 'Scenario folder' }));
+    await user.click(screen.getByRole('button', { name: /^Scenario folder/ }));
     await waitFor(() => expect(screen.getByRole('textbox', { name: 'Search folders' })).toHaveFocus());
     await user.keyboard('{Escape}');
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Scenario folder' })).toHaveAttribute('aria-expanded', 'false'),
+      expect(screen.getByRole('button', { name: /^Scenario folder/ })).toHaveAttribute('aria-expanded', 'false'),
     );
-    expect(screen.getByRole('button', { name: 'Scenario folder' })).toHaveTextContent('Account');
+    expect(screen.getByRole('button', { name: /^Scenario folder/ })).toHaveTextContent('Account');
   });
   it('marks the selected folder and allows selecting No folder', async () => {
     const user = userEvent.setup();
-    setup({ initialFolderId: 'a', folders: [{ id: 'a', name: 'Account' }] });
-    await user.click(screen.getByRole('button', { name: 'Scenario folder' }));
+    const onSubmit = vi.fn();
+    setup({
+      initialValues: { title: 'Scenario' },
+      initialFolderId: 'a',
+      folders: [{ id: 'a', name: 'Account' }],
+      onSubmit,
+    });
+    await user.click(screen.getByRole('button', { name: /^Scenario folder/ }));
     expect(screen.getByRole('button', { name: 'Account' })).toHaveAttribute('aria-pressed', 'true');
     await user.click(screen.getByRole('button', { name: 'No folder' }));
-    expect(screen.getByRole('button', { name: 'Scenario folder' })).toHaveTextContent('No folder');
+    expect(screen.getByRole('button', { name: /^Scenario folder/ })).toHaveTextContent('No folder');
+    expect(screen.getByRole('button', { name: /^Scenario folder/ })).toHaveAccessibleName(/No folder/);
+    await user.click(screen.getByRole('button', { name: 'Save scenario' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+    expect(onSubmit.mock.calls[0][2]).toBeNull();
   });
   it('closes the folder picker when its trigger is clicked again', async () => {
     const user = userEvent.setup();
     setup();
-    const trigger = screen.getByRole('button', { name: 'Scenario folder' });
+    const trigger = screen.getByRole('button', { name: /^Scenario folder/ });
     await user.click(trigger);
     await waitFor(() => expect(screen.getByRole('textbox', { name: 'Search folders' })).toHaveFocus());
     await user.click(trigger);
@@ -181,7 +210,7 @@ describe('TestScenarioForm', () => {
     );
     expect(screen.getByRole('textbox', { name: 'Title' })).toHaveValue('');
     expect(within(screen.getByRole('list', { name: 'Scenario steps' })).getAllByRole('listitem')).toHaveLength(3);
-    expect(screen.getByRole('button', { name: 'Scenario folder' })).toHaveTextContent('Account');
+    expect(screen.getByRole('button', { name: /^Scenario folder/ })).toHaveTextContent('Account');
     expect(screen.getByRole('button', { name: 'Priority' })).toHaveTextContent('High');
     expect(screen.getByRole('button', { name: 'Remove suite Release' })).toBeInTheDocument();
     expect(screen.getByText('Scenario created.')).toBeInTheDocument();

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, expect, it, vi } from 'vitest';
-import { MemoryRouter } from 'react-router';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router';
 
 import { TestScenarioCreateContainer } from '@/components/test-scenarios/containers/TestScenarioCreateContainer';
 import { ChakraProvider } from '@/components/ui';
@@ -23,7 +23,12 @@ vi.mock('@/redux/apis/generatedApi', async (original) => ({
 }));
 vi.mock('@/redux/apis/extendedApi', async (original) => ({
   ...(await original<typeof import('@/redux/apis/extendedApi')>()),
-  useGetApiV2TestScenarioFoldersQuery: () => ({ currentData: [] }),
+  useGetApiV2TestScenarioFoldersQuery: () => ({
+    currentData: [
+      { id: 'origin', name: 'Origin' },
+      { id: 'closed', name: 'Closed branch', children: [{ id: 'nested', name: 'Destination' }] },
+    ],
+  }),
   useGetApiV2TestSuitesQuery: () => ({ currentData: [] }),
 }));
 vi.mock('@/redux/slices/dialog', async (original) => ({
@@ -95,3 +100,46 @@ it('creates the project tag independently and reconciles draft chips with rename
   fireEvent.click(button('Cancel'));
   expect(create).not.toHaveBeenCalled();
 });
+
+const expansionKey = 'testportal:scenario-folders:collapsed:v1:user:project';
+afterEach(() => localStorage.removeItem(expansionKey));
+
+it.each([
+  ['Save scenario', '/test-scenarios/created?originProject=project&originKind=folder&originId=origin'],
+  ['Cancel', '/test-management?projectId=project&folderId=origin'],
+])(
+  'preserves the catalog origin and closed branch when choosing a nested folder then clicking %s',
+  async (action, expectedPath) => {
+    localStorage.setItem(expansionKey, JSON.stringify(['closed']));
+    create.mockReturnValue({ unwrap: async () => ({ id: 'created', suites: [] }) });
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const router = createMemoryRouter(
+      [
+        {
+          path: '/test-scenarios/new',
+          element: <TestScenarioCreateContainer projectId="project" initialFolderId="origin" />,
+        },
+        { path: '*', element: null },
+      ],
+      { initialEntries: ['/test-scenarios/new?originProject=project&originKind=folder&originId=origin'] },
+    );
+    render(
+      <ChakraProvider>
+        <RouterProvider router={router} />
+      </ChakraProvider>,
+    );
+    fireEvent.change(title(), { target: { value: 'New scenario' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Scenario folder/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Closed branch / Destination' }));
+    fireEvent.click(button(action));
+    await waitFor(() => expect(router.state.location.pathname + router.state.location.search).toBe(expectedPath));
+    if (action === 'Save scenario') {
+      expect(create).toHaveBeenCalledWith({
+        createTestScenarioRequest: expect.objectContaining({ folderId: 'nested' }),
+      });
+    } else {
+      expect(create).not.toHaveBeenCalled();
+    }
+    expect(localStorage.getItem(expansionKey)).toBe(JSON.stringify(['closed']));
+  },
+);

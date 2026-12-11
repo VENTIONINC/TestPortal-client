@@ -393,6 +393,36 @@ describe('manual run selection behavior', () => {
     );
   };
 
+  it('offers nested folder paths and filters the selected parent by exact path', async () => {
+    setUntestedScenario();
+    const scenario = run.scenarios[0];
+    run.scenarios = [
+      { ...scenario, title: 'Parent scenario', folderPath: 'Checkout' },
+      {
+        ...scenario,
+        id: 'child',
+        title: 'Nested scenario',
+        sourceScenarioKey: 'S-2',
+        folderPath: 'Checkout / Payments',
+      },
+    ];
+    render(
+      <WorkspaceProvider>
+        <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={() => {}} />
+      </WorkspaceProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Folder' }));
+    const search = await screen.findByRole('textbox', { name: 'Search Folder options' });
+    fireEvent.change(search, { target: { value: 'payments' } });
+    expect(screen.getByRole('checkbox', { name: 'Checkout / Payments' })).toBeVisible();
+    expect(screen.queryByRole('checkbox', { name: 'Checkout' })).not.toBeInTheDocument();
+    fireEvent.change(search, { target: { value: '' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Checkout' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(screen.getByRole('checkbox', { name: 'Select Parent scenario' })).toBeVisible();
+    expect(screen.queryByRole('checkbox', { name: 'Select Nested scenario' })).not.toBeInTheDocument();
+  });
+
   it('counts and selects tag matches across pages without altering whole-run progress', async () => {
     const view = setup();
     run.scenarios = run.scenarios.map((scenario, index) => ({

@@ -2,7 +2,7 @@ import userEvent from '@testing-library/user-event';
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TestScenarioEditContainer } from '@/components/test-scenarios/containers/TestScenarioEditContainer';
 import { ChakraProvider } from '@/components/ui';
@@ -38,7 +38,12 @@ vi.mock('@/components/test-scenarios/hooks/useTestScenarioDetail', () => ({
 vi.mock('@/redux/apis/extendedApi', async (original) => ({
   ...(await original<typeof import('@/redux/apis/extendedApi')>()),
   usePatchApiV2TestScenariosByScenarioIdMutation: () => [updateScenario, { isLoading: false }],
-  useGetApiV2TestScenarioFoldersQuery: () => ({ currentData: [{ id: 'folder-1', name: 'Authentication' }] }),
+  useGetApiV2TestScenarioFoldersQuery: () => ({
+    currentData: [
+      { id: 'folder-1', name: 'Authentication' },
+      { id: 'closed', name: 'Closed branch', children: [{ id: 'nested', name: 'Destination' }] },
+    ],
+  }),
   useGetApiV2TestSuitesQuery: () => ({ currentData: [{ id: 'suite-1', name: 'Regression', members: [] }] }),
 }));
 const scenario = (): TestScenario => ({
@@ -84,7 +89,35 @@ beforeEach(() => {
   navigate.mockReset();
   refetch.mockReset();
 });
+const expansionKey = 'testportal:scenario-folders:collapsed:v1:user-1:project-1';
+afterEach(() => localStorage.removeItem(expansionKey));
+
 describe('TestScenarioEditContainer', () => {
+  it.each(['Save changes', 'Cancel'])('preserves the catalog origin and closed branch after %s', async (action) => {
+    localStorage.setItem(expansionKey, JSON.stringify(['closed']));
+    state.scenario = { ...scenario(), folderId: 'folder-1' };
+    state.search = '?originProject=project-1&originKind=folder&originId=folder-1';
+    updateScenario.mockReturnValue({ unwrap: async () => ({ ...scenario(), folderId: 'nested', revision: 4 }) });
+    setup();
+    fireEvent.click(screen.getByRole('button', { name: /^Scenario folder/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Closed branch / Destination' }));
+    fireEvent.click(screen.getByRole('button', { name: action }));
+    await waitFor(() =>
+      expect(navigate).toHaveBeenCalledWith(
+        '/test-scenarios/scenario-1?originProject=project-1&originKind=folder&originId=folder-1',
+      ),
+    );
+    if (action === 'Save changes') {
+      expect(updateScenario).toHaveBeenCalledWith(
+        expect.objectContaining({
+          updateTestScenarioRequest: expect.objectContaining({ folderId: 'nested' }),
+        }),
+      );
+    } else {
+      expect(updateScenario).not.toHaveBeenCalled();
+    }
+    expect(localStorage.getItem(expansionKey)).toBe(JSON.stringify(['closed']));
+  });
   it('uses the saved scenario folder rather than its originating folder', async () => {
     state.scenario = { ...scenario(), folderId: 'folder-1' };
     state.search = '?originProject=project-1&originKind=folder&originId=parent';

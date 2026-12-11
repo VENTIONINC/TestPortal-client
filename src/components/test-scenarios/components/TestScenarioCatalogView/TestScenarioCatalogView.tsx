@@ -34,6 +34,8 @@ import {
   getActionErrorMessage,
   SCENARIO_DRAG_MIME,
 } from '../catalog/utils';
+import { useFolderExpansion } from './hooks/useFolderExpansion';
+import { useCatalogFolderDraft } from './hooks/useCatalogFolderDraft';
 import { useCatalogDialogs } from './hooks/useCatalogDialogs';
 
 export type { CatalogFolder, CatalogSuite, TestScenarioCatalogViewProps } from '../catalog/types';
@@ -47,6 +49,7 @@ const getMembershipChangeMessage = (addedCount: number, removedCount: number, su
 
 export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
   projectId,
+  userId,
   organizationTab,
   scenarios,
   pagination,
@@ -190,9 +193,7 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
   const [createDescription, setCreateDescription] = useState('');
   const [createError, setCreateError] = useState<string | null>(null);
   const [isCreating, setIsCreating] = useState(false);
-  const [inlineFolderParentId, setInlineFolderParentId] = useState<string | null | undefined>(undefined);
-  const [inlineFolderName, setInlineFolderName] = useState('');
-  const [inlineFolderError, setInlineFolderError] = useState<string | null>(null);
+  const { collapsedIds, setCollapsedIds } = useFolderExpansion(userId, projectId);
   const folderRows = flattenFolders(folders);
   const showFolderColumn =
     scope.kind === CATALOG_SCOPE.all || scope.kind === CATALOG_SCOPE.suite || scope.kind === CATALOG_SCOPE.folder;
@@ -222,34 +223,44 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
       setPendingSuiteUndo(null);
     onScopeChange(nextScope);
   };
-  const startInlineFolder = (parentId: string | null) => {
-    const parent = parentId ? folderRows.find((folder) => folder.id === parentId) : undefined;
-    if (parent && parent.depth >= 2) return;
-    setPendingFolderUndo(null);
-    setInlineFolderParentId(parentId);
-    setInlineFolderName('');
-    setInlineFolderError(null);
+  const folderDraft = useCatalogFolderDraft({
+    scopeKey: JSON.stringify([userId, projectId, organizationTab, scope.kind, scope.id]),
+    rows: folderRows,
+    create: onCreateFolder,
+    onCreated: (id, openPath) => {
+      if (openPath.length)
+        setCollapsedIds((previous) => {
+          const next = new Set(previous);
+          openPath.forEach((ancestor) => next.delete(ancestor));
+          return next;
+        });
+      changeScope({ kind: 'folder', id });
+    },
+  });
+  const visibleCollapsedIds = new Set(collapsedIds);
+  folderDraft.draft?.revealedIds.forEach((id) => visibleCollapsedIds.delete(id));
+  const toggleFolder = (id: string) => {
+    const willCollapse = !visibleCollapsedIds.has(id);
+    if (willCollapse && folderDraft.draft?.revealedIds.includes(id)) folderDraft.releaseReveal(id);
+    setCollapsedIds((previous) => {
+      const next = new Set(previous);
+      if (willCollapse) next.add(id);
+      else next.delete(id);
+      return next;
+    });
   };
-  const submitInlineFolder = async () => {
-    const name = inlineFolderName.trim();
-    if (!name) {
-      setInlineFolderParentId(undefined);
-      setInlineFolderName('');
-      return;
-    }
-    setIsCreating(true);
-    setInlineFolderError(null);
-    try {
-      const created = await onCreateFolder(name, inlineFolderParentId ?? null);
-      if (created && typeof created === 'object' && 'id' in created && typeof created.id === 'string')
-        changeScope({ kind: 'folder', id: created.id });
-      setInlineFolderParentId(undefined);
-      setInlineFolderName('');
-    } catch (error) {
-      setInlineFolderError(getActionErrorMessage(error));
-    } finally {
-      setIsCreating(false);
-    }
+  const setAllCollapsed = (collapsed: boolean) => {
+    if (collapsed && folderDraft.draft) folderDraft.releaseReveal();
+    const parents = new Set<string>();
+    if (collapsed)
+      folderRows.forEach(({ parentId }) => {
+        if (parentId) parents.add(parentId);
+      });
+    setCollapsedIds(() => parents);
+  };
+  const startInlineFolder = (parentId: string | null) => {
+    setPendingFolderUndo(null);
+    folderDraft.start(parentId);
   };
   const selectedSuite = scope.kind === CATALOG_SCOPE.suite ? suites.find((suite) => suite.id === scope.id) : undefined;
   const isSelectedSuiteEmpty = selectedSuite !== undefined && (selectedSuite.members?.length ?? 0) === 0;
@@ -660,7 +671,7 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
     name: createName,
     description: createDescription,
     error: createError,
-    isSubmitting: isCreating,
+    isSubmitting: isCreating || !!folderDraft.draft?.submitting,
     onNameChange: setCreateName,
     onDescriptionChange: setCreateDescription,
     onSubmit: submitCreate,
@@ -826,7 +837,10 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
             editor={organizationEditor}
             organizationTab={organizationTab}
             scope={scope}
-            folders={folders}
+            folderRows={folderRows}
+            collapsedIds={visibleCollapsedIds}
+            onToggleFolder={toggleFolder}
+            onSetAllCollapsed={setAllCollapsed}
             suites={suites}
             organizationLoading={organizationLoading}
             organizationError={organizationError}
@@ -838,12 +852,13 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
             dragOverFolderId={dragOverFolderId}
             changeScope={changeScope}
             startInlineFolder={startInlineFolder}
-            inlineFolderParentId={inlineFolderParentId}
-            inlineFolderName={inlineFolderName}
-            inlineFolderError={inlineFolderError}
-            setInlineFolderName={setInlineFolderName}
-            onCancelFolderDraft={() => setInlineFolderParentId(undefined)}
-            submitInlineFolder={submitInlineFolder}
+            folderInputRef={folderDraft.inputRef}
+            inlineFolderParentId={folderDraft.draft?.parentId}
+            inlineFolderName={folderDraft.draft?.name ?? ''}
+            inlineFolderError={folderDraft.draft?.error ?? null}
+            setInlineFolderName={folderDraft.setName}
+            onCancelFolderDraft={folderDraft.cancel}
+            submitInlineFolder={folderDraft.submit}
             showSuiteDraft={inlineEditor === 'suite'}
             onCreateSuite={startCreateSuite}
             handleScenarioDragOver={handleScenarioDragOver}

@@ -1,20 +1,13 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
-import type { DragEvent, ReactNode } from 'react';
-import { Box, Button, HStack, IconButton, Input, Text, VStack } from '@chakra-ui/react';
-import { FiFolder, FiLayers, FiList, FiPlus } from 'react-icons/fi';
+import type { DragEvent, Ref } from 'react';
+import { Box, Button, HStack, IconButton, Input, Menu, Text, VStack } from '@chakra-ui/react';
+import { FiLayers, FiList, FiMoreHorizontal, FiPlus } from 'react-icons/fi';
 
-import { Tooltip } from '@/components/ui/tooltip';
-
-import type {
-  CatalogEditorForm,
-  CatalogFolder,
-  CatalogFolderRow,
-  CatalogSuite,
-  TestScenarioCatalogViewProps,
-} from './types';
-import { CATALOG_SCOPE, getFolderChildren, UNFILED_DESTINATION } from './utils';
+import { CatalogFolderTree, type CatalogFolderTreeProps } from './CatalogFolderTree';
+import type { CatalogEditorForm, CatalogFolderRow, CatalogSuite, TestScenarioCatalogViewProps } from './types';
+import { CATALOG_SCOPE, UNFILED_DESTINATION } from './utils';
 
 const UnfiledFolderIcon = () => (
   <svg
@@ -36,22 +29,22 @@ const UnfiledFolderIcon = () => (
   </svg>
 );
 
-interface CatalogSidebarProps {
+interface CatalogSidebarProps extends Omit<
+  CatalogFolderTreeProps,
+  'parentIds' | 'selectedId' | 'renderDraft' | 'onSelectFolder'
+> {
+  onSetAllCollapsed: (collapsed: boolean) => void;
   organizationTab?: TestScenarioCatalogViewProps['organizationTab'];
   scope: TestScenarioCatalogViewProps['scope'];
-  folders: CatalogFolder[];
   suites: CatalogSuite[];
   organizationLoading: boolean;
   organizationError?: unknown;
   projectScenarioCount: number;
   unfiledScenarioCount: number;
   selectedFolder?: CatalogFolderRow;
-  folderScenarioCounts: Map<string, number>;
-  isDraggingScenario: boolean;
-  dragOverFolderId: string | null;
   changeScope: TestScenarioCatalogViewProps['onScopeChange'];
   startInlineFolder: (parentId: string | null) => void;
-  inlineFolderParentId: string | null | undefined;
+  folderInputRef: Ref<HTMLInputElement>;
   inlineFolderName: string;
   inlineFolderError: string | null;
   setInlineFolderName: (name: string) => void;
@@ -59,9 +52,6 @@ interface CatalogSidebarProps {
   submitInlineFolder: () => Promise<void>;
   showSuiteDraft: boolean;
   onCreateSuite: () => void;
-  handleScenarioDragOver: (event: DragEvent<HTMLElement>, destinationId: string) => void;
-  handleScenarioDrop: (event: DragEvent<HTMLElement>, destinationId: string | null) => void;
-  onDragLeave: (destinationId: string) => void;
   onSuiteDragOver: (event: DragEvent<HTMLElement>, suiteId: string) => void;
   handleSuiteDrop: (event: DragEvent<HTMLElement>, suiteId: string) => void;
   editor: CatalogEditorForm;
@@ -70,7 +60,10 @@ interface CatalogSidebarProps {
 export const CatalogSidebar = ({
   organizationTab,
   scope,
-  folders,
+  folderRows,
+  collapsedIds,
+  onToggleFolder,
+  onSetAllCollapsed,
   suites,
   organizationLoading,
   organizationError,
@@ -82,6 +75,7 @@ export const CatalogSidebar = ({
   dragOverFolderId,
   changeScope,
   startInlineFolder,
+  folderInputRef,
   inlineFolderParentId,
   inlineFolderName,
   inlineFolderError,
@@ -97,99 +91,10 @@ export const CatalogSidebar = ({
   handleSuiteDrop,
   editor,
 }: CatalogSidebarProps) => {
-  const renderFolder = (folder: CatalogFolder): ReactNode => {
-    const children = getFolderChildren(folder);
-    const selected = scope.kind === CATALOG_SCOPE.folder && scope.id === folder.id;
-    const handleFolderDragLeave = (event: React.DragEvent<HTMLButtonElement>) => {
-      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onDragLeave(folder.id);
-    };
-
-    return (
-      <Box key={folder.id}>
-        <HStack gap={0}>
-          <Tooltip
-            content={folder.description}
-            disabled={isDraggingScenario || !folder.description?.trim()}
-            openDelay={500}
-            closeDelay={100}
-            interactive
-            closeOnScroll={false}
-            lazyMount
-            unmountOnExit
-            positioning={{ placement: 'bottom-start', gutter: 4 }}
-            contentProps={{
-              ...(isDraggingScenario && { hidden: true }),
-              bg: 'gray.800',
-              color: 'white',
-              maxW: '240px',
-              maxH: 'var(--available-height)',
-              overflowY: 'auto',
-              whiteSpace: 'pre-wrap',
-              animation: 'none',
-            }}
-          >
-            <Button
-              flex="1"
-              minW="0"
-              size="sm"
-              px={2}
-              ps={1}
-              variant={selected || dragOverFolderId === folder.id ? 'subtle' : 'ghost'}
-              colorPalette={selected || dragOverFolderId === folder.id ? 'blue' : undefined}
-              borderStartWidth="3px"
-              borderStartColor={selected || dragOverFolderId === folder.id ? 'blue.500' : 'transparent'}
-              outline={dragOverFolderId === folder.id ? '2px dashed' : undefined}
-              outlineColor="blue.500"
-              outlineOffset="-2px"
-              alignItems="center"
-              justifyContent="flex-start"
-              aria-current={selected ? 'page' : undefined}
-              onClick={() => changeScope({ kind: 'folder', id: folder.id })}
-              onDragOver={(event) => handleScenarioDragOver(event, folder.id)}
-              onDragLeave={handleFolderDragLeave}
-              onDrop={(event) => handleScenarioDrop(event, folder.id)}
-            >
-              <FiFolder size={22} style={{ display: 'block', flexShrink: 0 }} />
-              <Text display="flex" alignItems="center" flex="1" textAlign="left" lineClamp={1}>
-                {folder.name}
-              </Text>
-              <Text color="text.muted" fontSize="xs">
-                {folderScenarioCounts.get(folder.id) ?? folder.scenarioCount}
-              </Text>
-            </Button>
-          </Tooltip>
-        </HStack>
-        {children.map((child) => (
-          <Box key={child.id} ps={4}>
-            {renderFolder(child)}
-          </Box>
-        ))}
-        {inlineFolderParentId === folder.id && (
-          <Box ps={4} py={1}>
-            <Input
-              autoFocus
-              size="sm"
-              aria-label="New folder name"
-              placeholder="Subfolder name"
-              border="1px solid"
-              borderColor="blue.500"
-              _focusVisible={{ borderColor: 'blue.500', outline: 'none', boxShadow: 'none' }}
-              value={inlineFolderName}
-              disabled={editor.isSubmitting}
-              onChange={(event) => setInlineFolderName(event.currentTarget.value)}
-              onKeyDown={handleFolderDraftKeyDown}
-            />
-            {inlineFolderError && (
-              <Text role="alert" color="fg.error" fontSize="xs">
-                {inlineFolderError}
-              </Text>
-            )}
-          </Box>
-        )}
-      </Box>
-    );
-  };
-
+  const parentIds = new Set(folderRows.flatMap((folder) => (folder.parentId ? [folder.parentId] : [])));
+  const parents = [...parentIds];
+  const canCollapse = parents.some((id) => !collapsedIds.has(id));
+  const canExpand = parents.some((id) => collapsedIds.has(id));
   const handleFolderDraftKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Escape') onCancelFolderDraft();
     if (event.key === 'Enter') {
@@ -197,6 +102,29 @@ export const CatalogSidebar = ({
       void submitInlineFolder();
     }
   };
+
+  const renderDraft = () => (
+    <Box py={1}>
+      <Input
+        ref={folderInputRef}
+        size="sm"
+        aria-label="New folder name"
+        placeholder={inlineFolderParentId === null ? 'Folder name, Enter to create' : 'Subfolder name'}
+        border="1px solid"
+        borderColor="blue.500"
+        _focusVisible={{ borderColor: 'blue.500', outline: 'none', boxShadow: 'none' }}
+        value={inlineFolderName}
+        disabled={editor.isSubmitting}
+        onChange={(event) => setInlineFolderName(event.currentTarget.value)}
+        onKeyDown={handleFolderDraftKeyDown}
+      />
+      {inlineFolderError && (
+        <Text role="alert" color="fg.error" fontSize="xs">
+          {inlineFolderError}
+        </Text>
+      )}
+    </Box>
+  );
 
   const handleUnfiledDragLeave = (event: React.DragEvent<HTMLButtonElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onDragLeave(UNFILED_DESTINATION);
@@ -257,17 +185,39 @@ export const CatalogSidebar = ({
             >
               Folders
             </Text>
-            <IconButton
-              size="xs"
-              variant="ghost"
-              color="text.secondary"
-              aria-label={selectedFolder ? 'Create subfolder' : 'Create folder'}
-              title={selectedFolder ? 'Create inside selected folder' : 'Create folder'}
-              disabled={Boolean(selectedFolder && selectedFolder.depth >= 2)}
-              onClick={() => startInlineFolder(selectedFolder?.id ?? null)}
-            >
-              <FiPlus />
-            </IconButton>
+            <HStack gap={0}>
+              <Menu.Root
+                positioning={{ placement: 'bottom-end' }}
+                onSelect={({ value }) => onSetAllCollapsed(value === 'collapse')}
+              >
+                <Menu.Trigger asChild>
+                  <IconButton size="xs" variant="ghost" color="text.secondary" aria-label="Folders menu">
+                    <FiMoreHorizontal />
+                  </IconButton>
+                </Menu.Trigger>
+                <Menu.Positioner>
+                  <Menu.Content>
+                    <Menu.Item value="collapse" disabled={!canCollapse}>
+                      Collapse all
+                    </Menu.Item>
+                    <Menu.Item value="expand" disabled={!canExpand}>
+                      Expand all
+                    </Menu.Item>
+                  </Menu.Content>
+                </Menu.Positioner>
+              </Menu.Root>
+              <IconButton
+                size="xs"
+                variant="ghost"
+                color="text.secondary"
+                aria-label={selectedFolder ? 'Create subfolder' : 'Create folder'}
+                title={selectedFolder ? 'Create inside selected folder' : 'Create folder'}
+                disabled={Boolean(selectedFolder && selectedFolder.depth >= 2)}
+                onClick={() => startInlineFolder(selectedFolder?.id ?? null)}
+              >
+                <FiPlus />
+              </IconButton>
+            </HStack>
           </HStack>
           {organizationLoading ? (
             <Text px={2} color="text.muted" fontSize="sm">
@@ -277,35 +227,31 @@ export const CatalogSidebar = ({
             <Text px={2} color="fg.error" fontSize="sm" role="alert">
               Folders could not be loaded.
             </Text>
-          ) : folders.length === 0 && inlineFolderParentId !== null ? (
+          ) : folderRows.length === 0 && inlineFolderParentId !== null ? (
             <Text px={2} color="text.muted" fontSize="sm">
               No folders yet
             </Text>
           ) : (
             <VStack align="stretch" gap={0}>
-              {inlineFolderParentId === null && (
-                <Box py={1}>
-                  <Input
-                    autoFocus
-                    size="sm"
-                    aria-label="New folder name"
-                    placeholder="Folder name, Enter to create"
-                    border="1px solid"
-                    borderColor="blue.500"
-                    _focusVisible={{ borderColor: 'blue.500', outline: 'none', boxShadow: 'none' }}
-                    value={inlineFolderName}
-                    disabled={editor.isSubmitting}
-                    onChange={(event) => setInlineFolderName(event.currentTarget.value)}
-                    onKeyDown={handleFolderDraftKeyDown}
-                  />
-                  {inlineFolderError && (
-                    <Text role="alert" color="fg.error" fontSize="xs">
-                      {inlineFolderError}
-                    </Text>
-                  )}
-                </Box>
+              {inlineFolderParentId === null && renderDraft()}
+              {folderRows.length > 0 && (
+                <CatalogFolderTree
+                  folderRows={folderRows}
+                  collapsedIds={collapsedIds}
+                  parentIds={parentIds}
+                  selectedId={selectedFolder?.id}
+                  onToggleFolder={onToggleFolder}
+                  onSelectFolder={(id) => changeScope({ kind: 'folder', id })}
+                  folderScenarioCounts={folderScenarioCounts}
+                  isDraggingScenario={isDraggingScenario}
+                  dragOverFolderId={dragOverFolderId}
+                  handleScenarioDragOver={handleScenarioDragOver}
+                  handleScenarioDrop={handleScenarioDrop}
+                  onDragLeave={onDragLeave}
+                  inlineFolderParentId={inlineFolderParentId}
+                  renderDraft={renderDraft}
+                />
               )}
-              {folders.map(renderFolder)}
             </VStack>
           )}
         </Box>
