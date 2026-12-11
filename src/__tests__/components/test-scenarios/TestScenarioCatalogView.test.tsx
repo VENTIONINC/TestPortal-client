@@ -4,7 +4,7 @@
 import { useState, type ReactNode } from 'react';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   TestScenarioCatalogView,
@@ -23,8 +23,6 @@ vi.mock('@/redux/apis/generatedApi', async (importOriginal) => {
     })),
   };
 });
-
-vi.mock('@/components/ui/tooltip', () => ({ Tooltip: ({ children }: { children: ReactNode }) => children }));
 
 vi.mock('@/components/ui', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/components/ui')>();
@@ -193,6 +191,16 @@ const renderView = (props: Partial<TestScenarioCatalogViewProps> = {}) =>
   renderWithCatalogProviders(catalogView(props));
 
 describe('TestScenarioCatalogView', () => {
+  beforeAll(() => {
+    // user-event installs a getter; the tooltip focus tracker wraps this method.
+    userEvent.setup();
+    Object.defineProperty(HTMLElement.prototype, 'focus', {
+      configurable: true,
+      writable: true,
+      value: HTMLElement.prototype.focus,
+    });
+  });
+
   it.each(['scenarios', 'suites'] as const)(
     'places the %s tag controls and displays scoped filter counts',
     async (tab) => {
@@ -420,7 +428,7 @@ describe('TestScenarioCatalogView', () => {
     try {
       fireEvent.dragStart(screen.getByRole('button', { name: 'Drag Checkout flow to a folder' }), { dataTransfer });
       await act(async () => {
-        fireEvent.drop(screen.getByRole('button', { name: 'Authentication 0' }), { dataTransfer });
+        fireEvent.drop(screen.getByRole('treeitem', { name: 'Authentication 0' }), { dataTransfer });
       });
       expect(screen.getByRole('button', { name: 'Undo' })).toBeInTheDocument();
       act(() => {
@@ -461,7 +469,7 @@ describe('TestScenarioCatalogView', () => {
       getData: () => JSON.stringify({ projectId: 'project-1', scenarioIds: ['scenario-1'] }),
     };
     fireEvent.dragStart(screen.getByRole('button', { name: 'Drag Checkout flow to a folder' }), { dataTransfer });
-    fireEvent.drop(screen.getByRole('button', { name: 'Authentication 0' }), { dataTransfer });
+    fireEvent.drop(screen.getByRole('treeitem', { name: 'Authentication 0' }), { dataTransfer });
     await waitFor(() => expect(onMoveScenarioIds).toHaveBeenCalledWith(['scenario-1'], 'folder-1'));
     expect(await screen.findByText('1 scenario moved to Authentication')).toBeInTheDocument();
     await user.click(await screen.findByRole('button', { name: 'Undo' }));
@@ -492,7 +500,7 @@ describe('TestScenarioCatalogView', () => {
       getData: () => JSON.stringify({ projectId: 'project-1', scenarioIds: ['scenario-1'] }),
     };
     fireEvent.dragStart(screen.getByRole('button', { name: 'Drag Checkout flow to a folder' }), { dataTransfer });
-    fireEvent.drop(screen.getByRole('button', { name: 'Authentication 0' }), { dataTransfer });
+    fireEvent.drop(screen.getByRole('treeitem', { name: 'Authentication 0' }), { dataTransfer });
     await user.click(await screen.findByRole('button', { name: 'Undo' }));
     expect(restoreScenarioFolders).toHaveBeenCalledWith(restoreData);
   });
@@ -528,7 +536,7 @@ describe('TestScenarioCatalogView', () => {
       getData: () => JSON.stringify({ projectId: 'project-1', scenarioIds: ['scenario-1'] }),
     };
     fireEvent.dragStart(screen.getByRole('button', { name: 'Drag Checkout flow to a folder' }), { dataTransfer });
-    fireEvent.drop(screen.getByRole('button', { name: 'Authentication 0' }), { dataTransfer });
+    fireEvent.drop(screen.getByRole('treeitem', { name: 'Authentication 0' }), { dataTransfer });
     view.rerender(<TestScenarioCatalogView {...props} projectId="project-2" />);
     await act(async () =>
       finishMove({
@@ -570,7 +578,7 @@ describe('TestScenarioCatalogView', () => {
       getData: () => JSON.stringify({ projectId: 'project-1', scenarioIds: ['scenario-1'] }),
     };
     fireEvent.dragStart(screen.getByRole('button', { name: 'Drag Checkout flow to a folder' }), { dataTransfer });
-    fireEvent.drop(screen.getByRole('button', { name: 'Authentication 0' }), { dataTransfer });
+    fireEvent.drop(screen.getByRole('treeitem', { name: 'Authentication 0' }), { dataTransfer });
     expect(await screen.findByRole('button', { name: 'Undo' })).toBeInTheDocument();
     view.rerender(<TestScenarioCatalogView {...props} projectId="project-2" />);
     expect(screen.queryByRole('button', { name: 'Undo' })).not.toBeInTheDocument();
@@ -593,7 +601,268 @@ describe('TestScenarioCatalogView', () => {
     });
     expect(screen.getByRole('button', { name: 'All scenarios 81' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'No folder 13' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Parent 5' })).toBeInTheDocument();
+    expect(screen.getByRole('treeitem', { name: 'Parent 5' })).toBeInTheDocument();
+  });
+
+  describe('folder tree', () => {
+    const leaf = { id: 'card', name: 'Cards', parentId: 'payments', scenarioCount: 3 };
+    const middle = { id: 'payments', name: 'Payments', parentId: 'shop', scenarioCount: 2, children: [leaf] };
+    const root = { id: 'shop', name: 'Shop', parentId: null, scenarioCount: 1, children: [middle] };
+    const other = { id: 'other', name: 'Other', parentId: null, scenarioCount: 0 };
+    const folders = [root, other];
+    const row = (name: string) => screen.getByRole('treeitem', { name });
+    const button = (name: string) => screen.getByRole('button', { name });
+    const selected = { kind: 'folder' as const, id: 'card' };
+    const selectedHeading = () => screen.getByRole('heading', { name: 'Shop / Payments / Cards' });
+
+    it('keeps the active scope, inclusive counts and nested expansion choices when hiding a selection', async () => {
+      const user = userEvent.setup();
+      const onScopeChange = vi.fn();
+      const { rerender } = renderView({ folders, onScopeChange });
+      expect(screen.getByRole('tree', { name: 'Folders' })).toContainElement(row('Cards 3'));
+      expect(row('Cards 3')).toHaveAttribute('aria-level', '3');
+      expect(row('Cards 3')).not.toHaveAttribute('aria-expanded');
+      expect(screen.queryByRole('button', { name: /(?:Expand|Collapse) Cards/ })).toBeNull();
+      await user.click(row('Cards 3'));
+      expect(onScopeChange).toHaveBeenCalledWith(selected);
+      rerender(catalogView({ folders, scope: selected, onScopeChange }));
+      expect(row('Cards 3')).toHaveAttribute('aria-selected', 'true');
+      await user.click(button('Collapse Payments'));
+      expect(row('Payments 5')).toHaveAccessibleDescription('Contains selected folder');
+      await user.click(button('Collapse Shop'));
+      expect(row('Shop 6')).toHaveAccessibleDescription('Contains selected folder');
+      expect(row('Shop 6')).toHaveAttribute('aria-selected', 'false');
+      expect(screen.getAllByRole('treeitem')).toHaveLength(2);
+      expect(selectedHeading()).toBeVisible();
+      await user.click(button('Expand Shop'));
+      expect(row('Shop 6')).not.toHaveAccessibleDescription('Contains selected folder');
+      expect(row('Payments 5')).toHaveAttribute('aria-expanded', 'false');
+      expect(row('Payments 5')).toHaveAccessibleDescription('Contains selected folder');
+      await user.click(button('Expand Payments'));
+      expect(row('Cards 3')).toHaveAttribute('aria-selected', 'true');
+      expect(selectedHeading()).toBeVisible();
+      expect(onScopeChange).toHaveBeenCalledTimes(1);
+      await user.click(button('Collapse Shop'));
+      await user.click(row('Shop 6'));
+      expect(onScopeChange).toHaveBeenLastCalledWith({ kind: 'folder', id: 'shop' });
+      expect(row('Shop 6')).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('saves both bulk actions, including hidden parents, and preserves selection after remount', async () => {
+      const user = userEvent.setup();
+      const props = { folders, scope: selected, projectId: 'bulk-project', userId: 'bulk-user' };
+      const mount = () => renderView(props);
+      const openMenu = async () => {
+        await user.click(button('Folders menu'));
+        await waitFor(() => expect(screen.getByRole('menu')).toHaveFocus());
+      };
+      const action = (name: string) => screen.getByRole('menuitem', { name });
+      let view = mount();
+      await openMenu();
+      expect(action('Expand all')).toHaveAttribute('aria-disabled', 'true');
+      expect(action('Collapse all')).not.toHaveAttribute('aria-disabled', 'true');
+      await user.keyboard('{Escape}');
+      await user.click(button('Collapse Shop'));
+      await openMenu();
+      expect(action('Expand all')).not.toHaveAttribute('aria-disabled', 'true');
+      expect(action('Collapse all')).not.toHaveAttribute('aria-disabled', 'true');
+      await user.click(action('Collapse all'));
+      view.unmount();
+      view = mount();
+      expect(screen.getAllByRole('treeitem')).toHaveLength(2);
+      expect(row('Shop 6')).toHaveAccessibleDescription('Contains selected folder');
+      expect(row('Shop 6')).toHaveAttribute('tabindex', '0');
+      expect(selectedHeading()).toBeVisible();
+      await openMenu();
+      expect(action('Collapse all')).toHaveAttribute('aria-disabled', 'true');
+      await user.keyboard('{Escape}');
+      await user.click(button('Expand Shop'));
+      expect(row('Payments 5')).toHaveAttribute('aria-expanded', 'false');
+      await openMenu();
+      expect(action('Expand all')).not.toHaveAttribute('aria-disabled', 'true');
+      await user.keyboard('{End}{Enter}');
+      expect(screen.getAllByRole('treeitem')).toHaveLength(4);
+      view.unmount();
+      mount();
+      expect(screen.getAllByRole('treeitem')).toHaveLength(4);
+      expect(row('Cards 3')).toHaveAttribute('aria-selected', 'true');
+      expect(row('Cards 3')).toHaveAttribute('tabindex', '0');
+      expect(selectedHeading()).toBeVisible();
+    });
+
+    it.each([{ nodes: [] }, { nodes: [other] }])(
+      'disables both bulk actions when there are no parents (%#)',
+      async ({ nodes }) => {
+        renderView({ folders: nodes });
+        await userEvent.setup().click(button('Folders menu'));
+        for (const name of ['Expand all', 'Collapse all']) {
+          expect(screen.getByRole('menuitem', { name })).toHaveAttribute('aria-disabled', 'true');
+        }
+      },
+    );
+
+    it('moves focus over visible rows, recovers it after collapse and selects exactly once on Enter', async () => {
+      const user = userEvent.setup();
+      const onScopeChange = vi.fn();
+      renderView({ folders, scope: selected, onScopeChange });
+      const tabStops = () => screen.getAllByRole('treeitem').filter((item) => item.tabIndex === 0);
+      expect(tabStops()).toEqual([row('Cards 3')]);
+      act(() => button('Folders menu').focus());
+      await user.tab();
+      expect(row('Cards 3')).toHaveFocus();
+      await user.keyboard('{ArrowRight}');
+      expect(row('Cards 3')).toHaveFocus();
+      await user.keyboard('{ArrowLeft}');
+      expect(row('Payments 5')).toHaveFocus();
+      await user.keyboard('{ArrowLeft}');
+      expect(row('Payments 5')).toHaveFocus();
+      expect(row('Payments 5')).toHaveAttribute('aria-expanded', 'false');
+      await user.keyboard('{ArrowDown}{ArrowDown}');
+      expect(row('Other 0')).toHaveFocus();
+      await user.keyboard('{ArrowLeft}{ArrowRight}');
+      expect(row('Other 0')).toHaveFocus();
+      await user.keyboard('{ArrowUp}{ArrowLeft}');
+      expect(row('Shop 6')).toHaveFocus();
+      await user.keyboard('{ArrowUp}{ArrowLeft}{ArrowLeft}');
+      expect(row('Shop 6')).toHaveFocus();
+      expect(row('Shop 6')).toHaveAttribute('aria-expanded', 'false');
+      await user.keyboard('{ArrowRight}');
+      expect(row('Shop 6')).toHaveFocus();
+      expect(row('Shop 6')).toHaveAttribute('aria-expanded', 'true');
+      await user.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');
+      expect(row('Cards 3')).toHaveFocus();
+      await user.click(button('Collapse Shop'));
+      expect(row('Shop 6')).toHaveFocus();
+      expect(tabStops()).toEqual([row('Shop 6')]);
+      expect(selectedHeading()).toBeVisible();
+      expect(onScopeChange).not.toHaveBeenCalled();
+      await user.keyboard('{Enter}');
+      expect(onScopeChange).toHaveBeenCalledExactlyOnceWith({ kind: 'folder', id: 'shop' });
+      expect(row('Shop 6')).toHaveAttribute('aria-expanded', 'false');
+    });
+  });
+
+  describe('folder description preview', () => {
+    const child = { id: 'child', name: 'Checkout', parentId: 'root', scenarioCount: 0, description: 'Payment cases' };
+    const root = { id: 'root', name: 'Shop', parentId: null, scenarioCount: 0, description: 'Store cases' };
+    const advance = async (ms: number) => {
+      await act(() => vi.advanceTimersByTimeAsync(ms));
+    };
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('opens after a sustained hover and cancels an early exit', async () => {
+      const onScopeChange = vi.fn();
+      renderView({ folders: [root], onScopeChange });
+      const row = screen.getByRole('treeitem', { name: 'Shop 0' });
+      fireEvent.pointerMove(row);
+      await advance(499);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      fireEvent.pointerLeave(row);
+      await advance(500);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      fireEvent.pointerMove(row);
+      await advance(500);
+      expect(screen.getByRole('tooltip')).toHaveTextContent('Store cases');
+      fireEvent.pointerLeave(row);
+      await advance(150);
+      expect(onScopeChange).not.toHaveBeenCalled();
+    });
+
+    it('describes the nested tree item on keyboard focus and dismisses on Escape or blur', async () => {
+      const onScopeChange = vi.fn();
+      renderView({ folders: [{ ...root, children: [child] }], onScopeChange });
+      const row = screen.getByRole('treeitem', { name: 'Checkout 0' });
+      const tabToRow = () => {
+        fireEvent.keyDown(document, { key: 'Tab' });
+        act(() => row.focus());
+        fireEvent.keyUp(row, { key: 'Tab' });
+      };
+      tabToRow();
+      await advance(20);
+      expect(row).toHaveAccessibleName('Checkout 0');
+      expect(row).toHaveAccessibleDescription('Payment cases');
+      fireEvent.keyDown(row, { key: 'Escape' });
+      await advance(20);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      expect(row).toHaveFocus();
+      act(() => row.blur());
+      tabToRow();
+      await advance(20);
+      expect(screen.getByRole('tooltip')).toHaveTextContent('Payment cases');
+      act(() => row.blur());
+      await advance(20);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      expect(onScopeChange).not.toHaveBeenCalled();
+    });
+
+    it('uses the current description and skips empty and synthetic rows', async () => {
+      const { rerender } = renderView({ folders: [root] });
+      const getRow = () => screen.getByRole('treeitem', { name: 'Shop 0' });
+      fireEvent.pointerMove(getRow());
+      await advance(500);
+      expect(screen.getByRole('tooltip')).toHaveTextContent('Store cases');
+      rerender(catalogView({ folders: [{ ...root, description: 'New text' }] }));
+      expect(screen.getByRole('tooltip')).toHaveTextContent('New text');
+      for (const description of [null, undefined, '', '   ']) {
+        rerender(catalogView({ folders: [{ ...root, description }] }));
+        fireEvent.pointerMove(getRow());
+        await advance(500);
+        expect(screen.queryByRole('tooltip')).toBeNull();
+      }
+      for (const name of ['All scenarios 1', 'No folder 0']) {
+        fireEvent.pointerMove(screen.getByRole('button', { name }));
+        await advance(500);
+        expect(screen.queryByRole('tooltip')).toBeNull();
+      }
+    });
+
+    it.each(['drop', 'cancel'] as const)('suppresses previews during a drag and resumes after %s', async (end) => {
+      const onMoveScenarioIds = vi.fn(async () => ({
+        succeededIds: ['scenario-1'],
+        failedIds: [],
+        unattemptedIds: [],
+        uncertainIds: [],
+      }));
+      renderView({ folders: [{ ...root, children: [child] }], onMoveScenarioIds });
+      const row = screen.getByRole('treeitem', { name: 'Shop 0' });
+      const target = screen.getByRole('treeitem', { name: 'Checkout 0' });
+      const handle = screen.getByRole('button', { name: 'Drag Checkout flow to a folder' });
+      const data = new Map<string, string>();
+      const dataTransfer = {
+        setData: (type: string, value: string) => data.set(type, value),
+        getData: (type: string) => data.get(type),
+        get types() {
+          return Array.from(data.keys());
+        },
+      };
+      fireEvent.pointerMove(row);
+      const visible = end === 'drop';
+      await advance(visible ? 500 : 250);
+      expect(Boolean(screen.queryByRole('tooltip'))).toBe(visible);
+      fireEvent.dragStart(handle, { dataTransfer });
+      await advance(0);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      expect(screen.getByRole('treeitem', { name: 'Shop 0' })).toBe(row);
+      fireEvent.pointerMove(target);
+      fireEvent.dragOver(target, { dataTransfer });
+      await advance(600);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      if (end === 'drop') fireEvent.drop(target, { dataTransfer });
+      fireEvent.dragEnd(handle, { dataTransfer });
+      await advance(20);
+      if (end === 'drop') expect(onMoveScenarioIds).toHaveBeenCalledWith(['scenario-1'], 'child');
+      else expect(onMoveScenarioIds).not.toHaveBeenCalled();
+      fireEvent.pointerMove(target);
+      await advance(500);
+      expect(screen.getByRole('tooltip')).toHaveTextContent('Payment cases');
+      fireEvent.pointerLeave(target);
+      await advance(150);
+    });
   });
 
   it('creates a subfolder inline and selects it', async () => {
@@ -858,8 +1127,8 @@ describe('TestScenarioCatalogView', () => {
       onMoveScenarioIds,
     });
     fireEvent.dragStart(screen.getByRole('button', { name: 'Drag Checkout flow to a folder' }), { dataTransfer });
-    fireEvent.dragOver(screen.getByRole('button', { name: 'Authentication 0' }), { dataTransfer });
-    fireEvent.drop(screen.getByRole('button', { name: 'Authentication 0' }), { dataTransfer });
+    fireEvent.dragOver(screen.getByRole('treeitem', { name: 'Authentication 0' }), { dataTransfer });
+    fireEvent.drop(screen.getByRole('treeitem', { name: 'Authentication 0' }), { dataTransfer });
     expect(onMoveScenarioIds).toHaveBeenCalledWith(['scenario-1', 'scenario-2', 'off-page'], 'folder-1');
     fireEvent.dragStart(screen.getByRole('button', { name: 'Drag Profile flow to a folder' }), { dataTransfer });
     fireEvent.dragOver(screen.getByRole('button', { name: 'No folder 0' }), { dataTransfer });
@@ -1780,4 +2049,193 @@ describe('TestScenarioCatalogView', () => {
     expect(onPageChange).toHaveBeenCalledWith(2);
     expect(summary).toBeInTheDocument();
   });
+});
+
+describe('folder expansion during creation and drops', () => {
+  const folders = [
+    {
+      id: 'root',
+      name: 'Checkout',
+      parentId: null,
+      scenarioCount: 0,
+      children: [
+        {
+          id: 'payments',
+          name: 'Payments',
+          parentId: 'root',
+          scenarioCount: 0,
+          children: [{ id: 'card', name: 'Card', parentId: 'payments', scenarioCount: 1 }],
+        },
+      ],
+    },
+    {
+      id: 'other',
+      name: 'Other',
+      parentId: null,
+      scenarioCount: 0,
+      children: [{ id: 'unrelated', name: 'Unrelated', parentId: 'other', scenarioCount: 0 }],
+    },
+  ];
+  const props = { userId: 'creation-user', folders, scope: { kind: 'folder' as const, id: 'payments' } };
+  const button = (name: string) => screen.getByRole('button', { name });
+  beforeEach(() => localStorage.clear());
+
+  it('ignores a folder save after switching projects', async () => {
+    let finish!: (value: { id: string }) => void;
+    const onCreateFolder = vi.fn(
+      () =>
+        new Promise<{ id: string }>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const onScopeChange = vi.fn();
+    const view = renderView({ ...props, onCreateFolder, onScopeChange });
+    fireEvent.click(button('Create subfolder'));
+    const input = screen.getByLabelText('New folder name');
+    fireEvent.change(input, { target: { value: 'New child' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    view.rerender(catalogView({ ...props, projectId: 'next-project', onCreateFolder, onScopeChange }));
+    await act(async () => finish({ id: 'from-old-project' }));
+    expect(onScopeChange).not.toHaveBeenCalled();
+    expect(screen.queryByLabelText('New folder name')).toBeNull();
+  });
+
+  it.each(['Escape', 'Enter'])('restores just the draft path on %s cancellation', (key) => {
+    renderView(props);
+    fireEvent.click(button('Collapse Checkout'));
+    fireEvent.click(button('Create subfolder'));
+    const input = screen.getByLabelText('New folder name');
+    expect(input).toHaveFocus();
+    fireEvent.click(button('Collapse Other'));
+    fireEvent.keyDown(input, { key });
+    expect(button('Expand Checkout')).toBeInTheDocument();
+    expect(button('Expand Other')).toBeInTheDocument();
+    expect(screen.queryByLabelText('New folder name')).toBeNull();
+  });
+
+  it('keeps the draft text when its temporarily open ancestor is explicitly collapsed', async () => {
+    const user = userEvent.setup();
+    renderView(props);
+    await user.click(button('Collapse Checkout'));
+    await user.click(button('Folder actions'));
+    await user.click(screen.getByRole('menuitem', { name: 'New subfolder' }));
+    const input = await screen.findByLabelText('New folder name');
+    await waitFor(() => expect(input).toHaveFocus());
+    await user.type(input, 'Still editing');
+    await user.click(button('Create subfolder'));
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue('Still editing');
+    await user.click(button('Collapse Checkout'));
+    expect(screen.queryByLabelText('New folder name')).toBeNull();
+    await user.click(button('Expand Checkout'));
+    expect(screen.getByLabelText('New folder name')).toHaveValue('Still editing');
+  });
+
+  it('keeps keyboard focus on the row when reopening a branch with an unfinished draft', async () => {
+    await act(async () => {
+      renderView(props);
+    });
+    const user = userEvent.setup();
+    await user.click(button('Create subfolder'));
+    await user.keyboard('Unfinished');
+    const parent = screen.getByRole('treeitem', { name: 'Payments 1' });
+    act(() => parent.focus());
+    await user.keyboard('{ArrowLeft}');
+    expect(screen.queryByLabelText('New folder name')).toBeNull();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByLabelText('New folder name')).toHaveValue('Unfinished');
+    expect(parent).toHaveFocus();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('treeitem', { name: 'Card 1' })).toHaveFocus();
+  });
+
+  it('keeps the temporary path on failure and persists it after a successful retry', async () => {
+    const onCreateFolder = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('Duplicate name'))
+      .mockResolvedValueOnce({ id: 'saved' });
+    const onScopeChange = vi.fn();
+    const view = renderView({ ...props, onCreateFolder, onScopeChange });
+    fireEvent.click(button('Collapse Payments'));
+    fireEvent.click(button('Collapse Checkout'));
+    fireEvent.click(button('Create subfolder'));
+    const input = screen.getByLabelText('New folder name');
+    fireEvent.change(input, { target: { value: 'New child' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(await screen.findByText('Duplicate name')).toBeInTheDocument();
+    expect(button('Collapse Payments')).toBeInTheDocument();
+    fireEvent.keyDown(input, { key: 'Enter' });
+    await waitFor(() => expect(onScopeChange).toHaveBeenCalledWith({ kind: 'folder', id: 'saved' }));
+    view.unmount();
+    renderView(props);
+    expect(button('Collapse Checkout')).toBeInTheDocument();
+    expect(button('Collapse Payments')).toBeInTheDocument();
+  });
+
+  it.each([['scenario-1'], ['scenario-1', 'scenario-2']])(
+    'moves the dragged selection onto a collapsed ancestor including %s',
+    async (...ids) => {
+      const restoreData = ids.map((scenarioId) => ({
+        scenarioId,
+        folderId: 'card',
+        expectedFolderId: 'root',
+        expectedRevision: 2,
+      }));
+      const onMoveScenarioIds = vi.fn(async () => ({
+        succeededIds: ids,
+        failedIds: [],
+        unattemptedIds: [],
+        uncertainIds: [],
+        folderRestoreData: restoreData,
+      }));
+      const onScopeChange = vi.fn();
+      const restoreScenarioFolders = vi.fn(async () => {});
+      const movedScenarios = ids.map((id) => ({ ...scenarios[0], id, folderId: 'card' }));
+      const before = {
+        ...props,
+        scenarios: movedScenarios,
+        selectedIds: ids,
+        onMoveScenarioIds,
+        onScopeChange,
+        restoreScenarioFolders,
+      };
+      const countedFolders = (moved: boolean) => [
+        {
+          ...folders[0],
+          scenarioCount: moved ? ids.length : 0,
+          children: [
+            {
+              ...folders[0].children[0],
+              children: [{ id: 'card', name: 'Card', parentId: 'payments', scenarioCount: moved ? 0 : ids.length }],
+            },
+          ],
+        },
+      ];
+      const view = renderView({ ...before, folders: countedFolders(false) });
+      fireEvent.click(button('Collapse Checkout'));
+      const target = screen.getByRole('treeitem', { name: 'Checkout ' + ids.length });
+      const dataTransfer = {
+        setData: vi.fn(),
+        types: ['application/x-testportal-scenarios'],
+        getData: () => JSON.stringify({ projectId: 'project-1', scenarioIds: ids }),
+      };
+      fireEvent.dragStart(screen.getAllByRole('button', { name: 'Drag Checkout flow to a folder' })[0], {
+        dataTransfer,
+      });
+      fireEvent.dragOver(target, { dataTransfer });
+      expect(dataTransfer).toHaveProperty('dropEffect', 'move');
+      expect(target).toHaveAttribute('aria-expanded', 'false');
+      fireEvent.drop(target, { dataTransfer });
+      expect(onMoveScenarioIds).toHaveBeenCalledWith(ids, 'root');
+      expect(await screen.findByText(new RegExp('moved to Checkout'))).toBeInTheDocument();
+      view.rerender(catalogView({ ...before, folders: countedFolders(true) }));
+      expect(screen.getByRole('treeitem', { name: 'Checkout ' + ids.length })).toHaveAttribute(
+        'aria-expanded',
+        'false',
+      );
+      expect(onScopeChange).not.toHaveBeenCalled();
+      fireEvent.click(button('Undo'));
+      await waitFor(() => expect(restoreScenarioFolders).toHaveBeenCalledWith(restoreData));
+    },
+  );
 });

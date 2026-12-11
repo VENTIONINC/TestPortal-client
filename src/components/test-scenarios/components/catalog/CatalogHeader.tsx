@@ -224,7 +224,9 @@ export const CatalogHeader = ({
                     value="create-folder"
                     minH="32px"
                     gap="3"
-                    onClick={() => startInlineFolder(selectedFolder.id)}
+                    onClick={() => {
+                      requestAnimationFrame(() => startInlineFolder(selectedFolder.id));
+                    }}
                   >
                     <FiFolderPlus aria-hidden="true" />
                     New subfolder

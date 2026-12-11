@@ -133,6 +133,7 @@ export const TestScenarioForm = (props: TestScenarioFormProps) => {
       folderSearchRef,
     },
   } = useTestScenarioForm(props);
+  const selectedFolderPath = folder?.path ?? folder?.name ?? 'No folder';
   const handleClearCreatedConfirmation = () => {
     if (createdConfirmation) setCreatedConfirmation(false);
   };
@@ -503,8 +504,22 @@ export const TestScenarioForm = (props: TestScenarioFormProps) => {
                 onOpenChange={({ open }) => changeFolderOpen(open)}
               >
                 <Popover.Trigger asChild>
-                  <Button type="button" variant="outline" size="sm" aria-label="Scenario folder" disabled={pending}>
-                    <FiFolder /> {folder?.name ?? 'No folder'} <FiChevronDown />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    maxW="full"
+                    h="auto"
+                    minH="9"
+                    py={1}
+                    aria-label={`Scenario folder: ${selectedFolderPath}`}
+                    disabled={pending}
+                  >
+                    <FiFolder aria-hidden="true" />
+                    <Text as="span" whiteSpace="normal" overflowWrap="anywhere" textAlign="start">
+                      {selectedFolderPath}
+                    </Text>
+                    <FiChevronDown aria-hidden="true" />
                   </Button>
                 </Popover.Trigger>
                 <Portal>
@@ -549,16 +564,20 @@ export const TestScenarioForm = (props: TestScenarioFormProps) => {
                             size="sm"
                             w="full"
                             justifyContent="space-between"
-                            aria-label={item.name}
+                            h="auto"
+                            minH="9"
+                            py={1}
                             aria-pressed={(folderId ?? '') === item.id}
                             bg={(folderId ?? '') === item.id ? 'blue.subtle' : 'transparent'}
                             onClick={() => selectFolder(item.id)}
                           >
-                            <HStack pl={(item.depth ?? 0) * 3}>
-                              <FiFolder />
-                              <Text>{item.name}</Text>
+                            <HStack minW={0}>
+                              <FiFolder aria-hidden="true" />
+                              <Text as="span" whiteSpace="normal" overflowWrap="anywhere" textAlign="start">
+                                {item.path ?? item.name}
+                              </Text>
                             </HStack>
-                            {(folderId ?? '') === item.id && <FiCheck />}
+                            {(folderId ?? '') === item.id && <FiCheck aria-hidden="true" />}
                           </Button>
                         ))}
                       </Popover.Body>

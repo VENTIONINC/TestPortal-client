@@ -8,15 +8,16 @@ import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router';
 
 import { ChakraProvider, DialogPortal } from '@/components/ui';
+import auth from '@/redux/slices/auth';
 import dialog from '@/redux/slices/dialog';
 
 export const renderWithCatalogProviders = (ui: ReactNode, initialEntries?: string[]) => {
   const store = configureStore({
-    reducer: { dialog },
+    reducer: { auth, dialog },
     middleware: (getDefaultMiddleware) => getDefaultMiddleware({ serializableCheck: false }),
   });
 
-  return render(ui, {
+  const rendered = render(ui, {
     wrapper: ({ children }) => (
       <Provider store={store}>
         <ChakraProvider>
@@ -28,4 +29,6 @@ export const renderWithCatalogProviders = (ui: ReactNode, initialEntries?: strin
       </Provider>
     ),
   });
+
+  return { ...rendered, store };
 };

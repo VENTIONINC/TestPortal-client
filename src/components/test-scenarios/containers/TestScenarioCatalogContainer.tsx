@@ -4,6 +4,7 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router';
 
+import { useAuth } from '@/hooks/useAuth';
 import { PATHS } from '@/types/paths';
 import { TestScenarioCatalogView } from '@/components/test-scenarios';
 import { useTestScenarioCatalog } from '@/components/test-scenarios';
@@ -17,6 +18,7 @@ export interface TestScenarioCatalogContainerProps {
 }
 
 export const TestScenarioCatalogContainer = ({ projectId, organizationTab }: TestScenarioCatalogContainerProps) => {
+  const { userId } = useAuth();
   const catalog = useTestScenarioCatalog(projectId, organizationTab);
   const navigate = useNavigate();
   const scope = catalog.scope;
@@ -62,6 +64,7 @@ export const TestScenarioCatalogContainer = ({ projectId, organizationTab }: Tes
   return (
     <TestScenarioCatalogView
       {...catalog}
+      userId={userId}
       projectId={projectId}
       onScenarioActions={onScenarioActions}
       organizationTab={organizationTab}
