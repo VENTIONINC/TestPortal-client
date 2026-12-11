@@ -891,6 +891,20 @@ describe('TestScenarioCatalogContainer', () => {
     );
   });
 
+  it('keeps Updated static and switches timestamp direction from the keyboard', async () => {
+    const user = userEvent.setup();
+    renderWithCatalogProviders(<TestScenarioCatalogContainer projectId="project-1" organizationTab="scenarios" />);
+    expect(screen.getByRole('columnheader', { name: 'Updated' }).querySelector('button')).toBeNull();
+    expect(mockedScenarioQuery.mock.calls.at(-1)?.[0]).toMatchObject({ sortField: 'updatedAt', sortDirection: 'desc' });
+    screen.getByRole('button', { name: 'Sort descending' }).focus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('button', { name: 'Sort ascending' })).toHaveFocus();
+    expect(mockedScenarioQuery.mock.calls.at(-1)?.[0]).toMatchObject({ sortField: 'updatedAt', sortDirection: 'asc' });
+    screen.getByRole('button', { name: 'Sort: Updated' }).focus();
+    await user.keyboard('{Enter}');
+    expect(await screen.findByRole('button', { name: 'Updated' })).toHaveAttribute('aria-current', 'true');
+  });
+
   it('keeps a selected sort while applying separate priority and author filters', async () => {
     const user = userEvent.setup();
     vi.mocked(useGetApiV2TestScenariosAuthorsQuery).mockReturnValue({

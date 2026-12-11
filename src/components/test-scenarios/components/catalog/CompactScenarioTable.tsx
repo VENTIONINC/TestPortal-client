@@ -70,7 +70,7 @@ export const CompactScenarioTable = ({
 
   return (
     <Box overflowX="auto" w="100%">
-      <Table.Root size="sm" variant="outline" minW="980px" w="100%" tableLayout="fixed">
+      <Table.Root size="sm" variant="outline" minW="1020px" w="100%" tableLayout="fixed">
         <Table.Header>
           <Table.Row bg="bg.subtle">
             <Table.ColumnHeader w="30px" px={1} py={2}>

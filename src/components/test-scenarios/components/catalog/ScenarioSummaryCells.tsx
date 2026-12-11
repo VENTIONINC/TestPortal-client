@@ -9,7 +9,8 @@ import { Tooltip } from '@/components/ui';
 import { TagChips } from '../../tags/TagChips';
 import { getTestScenarioDetailPath } from '../../constants';
 import type { TestScenarioSummary } from '../../types';
-import { authorInitials, compactDate, priorityColors, shortAuthorName } from './utils';
+import { ScenarioUpdateTime } from '../ScenarioUpdateTime';
+import { authorInitials, priorityColors, shortAuthorName } from './utils';
 
 export const ScenarioSummaryHeaders = ({ showFolder = true }: { showFolder?: boolean }) => (
   <>
@@ -19,7 +20,7 @@ export const ScenarioSummaryHeaders = ({ showFolder = true }: { showFolder?: boo
     {showFolder && <Table.ColumnHeader w="116px">Folder</Table.ColumnHeader>}
     <Table.ColumnHeader w="140px">Tags</Table.ColumnHeader>
     <Table.ColumnHeader w="130px">Author</Table.ColumnHeader>
-    <Table.ColumnHeader w="80px">Updated</Table.ColumnHeader>
+    <Table.ColumnHeader w="120px">Updated</Table.ColumnHeader>
   </>
 );
 
@@ -139,8 +140,8 @@ export const ScenarioSummaryCells = ({
       </Table.Cell>
       <Table.Cell whiteSpace="nowrap" color="text.secondary">
         <Tooltip content={`${date.toLocaleDateString('en-US', { dateStyle: 'long' })} · ${author}`}>
-          <Text as="time" tabIndex={0} fontSize="xs">
-            {compactDate(date)}
+          <Text as="span" tabIndex={0} fontSize="xs">
+            <ScenarioUpdateTime value={scenario.updatedAt} />
           </Text>
         </Tooltip>
       </Table.Cell>

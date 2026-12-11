@@ -105,6 +105,22 @@ describe('TestScenarioDetailsView', () => {
     expect(screen.queryByText('Clone')).not.toBeInTheDocument();
   });
 
+  it('shows the local update time with the updater and keeps the creation date', () => {
+    const updatedAt = new Date(2026, 11, 7, 14, 35, 52).toISOString();
+    renderView({ updatedAt, updatedBy: { id: 'user-2', name: 'Ada Lovelace', email: 'ada@example.test' } });
+    const time = screen.getByText('7 Dec 2026, 14:35');
+    expect(time).toHaveAttribute('datetime', updatedAt);
+    expect(time.parentElement).toHaveTextContent('Updated 7 Dec 2026, 14:35 by Ada L.');
+    expect(
+      screen.getByText(`Created ${new Date(scenario.createdAt).toLocaleDateString('en-US')} by Creator`),
+    ).toBeVisible();
+  });
+
+  it('shows the update time without attribution when the updater is unknown', () => {
+    renderView({ updatedAt: new Date(2026, 11, 7, 14, 35).toISOString() });
+    expect(screen.getByText('7 Dec 2026, 14:35').parentElement).toHaveTextContent(/^Updated 7 Dec 2026, 14:35$/);
+  });
+
   it('shows empty setup, empty steps, suite state and metadata fallbacks', () => {
     renderView({
       preconditions: null,
@@ -120,7 +136,7 @@ describe('TestScenarioDetailsView', () => {
     expect(screen.getByText('No steps saved.')).toBeInTheDocument();
     expect(screen.getByText('No suites yet.')).toBeInTheDocument();
     expect(screen.getByText((_, element) => element?.textContent === 'Created Unknown by Unknown')).toBeInTheDocument();
-    expect(screen.getByText((_, element) => element?.textContent === 'Updated Unknown by Unknown')).toBeInTheDocument();
+    expect(screen.getByText('Updated Unknown')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /example.test/ })).not.toBeInTheDocument();
   });
 
