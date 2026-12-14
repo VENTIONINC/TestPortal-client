@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
+import { getTestScenarioDetailPath } from '@/components/test-scenarios/constants';
 import {
   ManualRunDetailsDialog,
   normalizeEnvironment,
@@ -18,7 +19,12 @@ import { useSelectedProjectId } from '@/redux/slices/projects';
 import { PATHS } from '@/types/paths';
 import { TestScenariosPage } from '@/pages/TestScenarios/TestScenariosPage';
 
-type EntryState = { scenarioIds?: string[]; suiteId?: string };
+export type ManualRunEntryState = {
+  scenarioIds?: string[];
+  suiteId?: string;
+  detailOrigin?: { projectId: string; scenarioId: string; search: string };
+};
+
 const date = () => new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
 export function NewManualTestRunPage() {
@@ -43,7 +49,7 @@ export function NewManualTestRunPage() {
   useEffect(() => {
     if (draftInvalid.current) navigate(PATHS.MANUAL_TEST_RUNS, { replace: true });
   }, [projectId, navigate]);
-  const entry = (location.state as EntryState | null) ?? {};
+  const entry = (location.state as ManualRunEntryState | null) ?? {};
   const [name, setName] = useState(`Manual run — ${date()}`);
   const [selectedIds, setSelectedIds] = useState<string[]>(entry.scenarioIds ?? []);
   const [environment, setEnvironment] = useState<ManualTestRunEnvironmentProperty[]>([]);
@@ -107,6 +113,14 @@ export function NewManualTestRunPage() {
   }, [projectId, loadRuns]);
   const close = () => {
     scope.current.generation += 1;
+    const origin = entry.detailOrigin;
+    if (origin && origin.projectId === projectId && !draftInvalid.current) {
+      navigate(getTestScenarioDetailPath(origin.scenarioId) + origin.search, {
+        replace: true,
+        state: { focusRunSelected: { projectId, scenarioId: origin.scenarioId } },
+      });
+      return;
+    }
     navigate(entry.suiteId || entry.scenarioIds ? PATHS.TEST_MANAGEMENT : PATHS.MANUAL_TEST_RUNS, {
       state: entry.suiteId ? { testManagementTab: 'suites' } : undefined,
     });

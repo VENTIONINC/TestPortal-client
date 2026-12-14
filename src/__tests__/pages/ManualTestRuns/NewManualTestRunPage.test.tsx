@@ -6,9 +6,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const createRun = vi.fn();
 const navigate = vi.fn();
 const loadRuns = vi.fn();
+const detailOrigin = {
+  projectId: 'project-1',
+  scenarioId: 'scenario-1',
+  search: '?originProject=project-1&originKind=all',
+};
+let entry: unknown;
 let projectId = 'project-1';
 vi.mock('react-router', () => ({
-  useLocation: () => ({ state: { scenarioIds: ['scenario-1'] } }),
+  useLocation: () => ({ state: entry }),
   useNavigate: () => navigate,
 }));
 vi.mock('@/redux/slices/projects', () => ({ useSelectedProjectId: () => projectId }));
@@ -22,17 +28,26 @@ vi.mock('@/pages/TestScenarios/TestScenariosPage', () => ({ TestScenariosPage: (
 vi.mock('@/components/manual-test-runs/components/ManualRunDetailsDialog', () => ({
   normalizeEnvironment: (items: unknown) => items,
   ManualRunDetailsDialog: ({
+    onClose,
+    selectedIds,
+    onSelectionChange,
     onSubmit,
     error,
     sourceRunTitle,
     environment,
   }: {
+    onClose: () => void;
+    selectedIds: string[];
+    onSelectionChange: (ids: string[]) => void;
     onSubmit: () => void;
     error: string;
     sourceRunTitle?: string;
     environment: { name: string; value: string }[];
   }) => (
     <>
+      <div>Selected {selectedIds.join(',')}</div>
+      <button onClick={() => onSelectionChange(['scenario-2'])}>Change selection</button>
+      <button onClick={onClose}>Cancel</button>
       <button onClick={onSubmit}>Start</button>
       <div role="alert">{error}</div>
       <div>{sourceRunTitle}</div>
@@ -44,11 +59,52 @@ import { NewManualTestRunPage } from '@/pages/ManualTestRuns/NewManualTestRunPag
 
 describe('manual run creation', () => {
   beforeEach(() => {
+    entry = { scenarioIds: ['scenario-1'], detailOrigin };
     createRun.mockReset();
     navigate.mockReset();
     loadRuns.mockReset().mockReturnValue({ unwrap: () => Promise.resolve({ runs: [], totalPages: 1 }) });
     projectId = 'project-1';
   });
+  it('allows the tester to change the initial single selection before starting', async () => {
+    createRun.mockReturnValue({ unwrap: () => Promise.resolve({ id: 'run-2' }) });
+    render(<NewManualTestRunPage />);
+    expect(screen.getByText('Selected scenario-1')).toBeInTheDocument();
+    expect(createRun).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('Change selection'));
+    fireEvent.click(screen.getByText('Start'));
+    await act(async () => {});
+    expect(createRun.mock.calls[0][0].manualTestRunCreateRequest.scenarioIds).toEqual(['scenario-2']);
+  });
+
+  it.each([
+    [{ scenarioIds: ['scenario-1'] }, '/test-management', undefined],
+    [{ suiteId: 'suite-1' }, '/test-management', { testManagementTab: 'suites' }],
+    [null, '/manual-test-runs', undefined],
+  ] as const)('keeps the existing close destination for %j', (state, destination, expectedState) => {
+    entry = state;
+    render(<NewManualTestRunPage />);
+    fireEvent.click(screen.getByText('Cancel'));
+    expect(navigate).toHaveBeenCalledWith(destination, { state: expectedState });
+  });
+
+  it('cancels to the original scenario even after editing the selection', () => {
+    render(<NewManualTestRunPage />);
+    fireEvent.click(screen.getByText('Change selection'));
+    fireEvent.click(screen.getByText('Cancel'));
+    expect(createRun).not.toHaveBeenCalled();
+    expect(navigate).toHaveBeenCalledWith('/test-scenarios/scenario-1' + detailOrigin.search, {
+      replace: true,
+      state: { focusRunSelected: { projectId, scenarioId: 'scenario-1' } },
+    });
+  });
+
+  it('ignores a return target belonging to another project', () => {
+    entry = { scenarioIds: ['scenario-1'], detailOrigin: { ...detailOrigin, projectId: 'other' } };
+    render(<NewManualTestRunPage />);
+    fireEvent.click(screen.getByText('Cancel'));
+    expect(navigate).toHaveBeenCalledWith('/test-management', { state: undefined });
+  });
+
   it('prefills from the most recently created run even when it is on a later history page', async () => {
     loadRuns.mockImplementation(({ page }: { page: number }) => ({
       unwrap: () =>
@@ -131,6 +187,7 @@ describe('manual run creation', () => {
     render(<NewManualTestRunPage />);
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     await act(async () => {});
+    expect(createRun.mock.calls[0][0].manualTestRunCreateRequest.scenarioIds).toEqual(['scenario-1']);
     expect(navigate).toHaveBeenCalledTimes(1);
     expect(navigate.mock.calls[0][0]).toContain('run-1');
   });

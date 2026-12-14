@@ -165,6 +165,78 @@ describe('TestScenarioDetailContainer', () => {
     vi.spyOn(toaster, 'create').mockClear();
   });
 
+  it('opens setup by keyboard for the displayed scenario only', async () => {
+    const user = userEvent.setup();
+    renderContainer();
+    const run = screen.getByRole('button', { name: 'Run selected' });
+    expect(run).not.toHaveFocus();
+    run.focus();
+    await user.keyboard('{Enter}');
+    expect(navigate).toHaveBeenCalledWith('/manual-test-runs/new', {
+      state: {
+        scenarioIds: ['scenario-1'],
+        detailOrigin: { projectId: 'project-1', scenarioId: 'scenario-1', search: '' },
+      },
+    });
+  });
+
+  it.each([403, 404])('hides the action when details return %s', (status) => {
+    mockedGetScenario.mockReturnValue({ error: { status } } as never);
+    renderContainer();
+    expect(screen.queryByRole('button', { name: 'Run selected' })).not.toBeInTheDocument();
+  });
+
+  it('does not launch a stale scenario while the next one loads', () => {
+    const view = renderContainer();
+    expect(screen.getByRole('button', { name: 'Run selected' })).toBeEnabled();
+    mockedGetScenario.mockReturnValue({ data: persistedScenario, isFetching: true } as never);
+    view.rerender(
+      <ChakraProvider>
+        <MemoryRouter>
+          <TestScenarioDetailContainer projectId="project-1" scenarioId="scenario-2" />
+        </MemoryRouter>
+      </ChakraProvider>,
+    );
+    expect(screen.queryByRole('button', { name: 'Run selected' })).not.toBeInTheDocument();
+  });
+
+  it.each(['folder', 'suite'])('keeps %s context separate from the run selection', async (kind) => {
+    const search = '?originProject=project-1&originKind=' + kind + '&originId=source';
+    renderContainer('project-1', 'scenario-1', '/' + search);
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Run selected' }));
+    expect(navigate).toHaveBeenCalledWith('/manual-test-runs/new', {
+      state: {
+        scenarioIds: ['scenario-1'],
+        detailOrigin: { projectId: 'project-1', scenarioId: 'scenario-1', search },
+      },
+    });
+  });
+
+  it('restores focus after the original details finish loading and consumes the request', () => {
+    const entry = {
+      pathname: '/test-scenarios/scenario-1',
+      search: '?originProject=project-1&originKind=all',
+      state: { focusRunSelected: { projectId: 'project-1', scenarioId: 'scenario-1' } },
+    };
+    const page = () => (
+      <ChakraProvider>
+        <MemoryRouter initialEntries={[entry]}>
+          <TestScenarioDetailContainer projectId="project-1" scenarioId="scenario-1" />
+        </MemoryRouter>
+      </ChakraProvider>
+    );
+    mockedGetScenario.mockReturnValue({ isLoading: true } as never);
+    const view = render(page());
+    expect(navigate).not.toHaveBeenCalled();
+    mockedGetScenario.mockReturnValue({ currentData: persistedScenario } as never);
+    view.rerender(page());
+    expect(screen.getByRole('button', { name: 'Run selected' })).toHaveFocus();
+    expect(navigate).toHaveBeenCalledWith(
+      { pathname: entry.pathname, search: entry.search },
+      { replace: true, state: null },
+    );
+  });
+
   it('preserves suite origin when opening the editor', async () => {
     renderContainer('project-1', 'scenario-1', '/?originProject=project-1&originKind=suite&originId=suite-1');
     await userEvent.setup().click(screen.getByRole('button', { name: 'Edit' }));
@@ -274,7 +346,7 @@ describe('TestScenarioDetailContainer', () => {
     );
   });
 
-  it('opens the existing editor and keeps run actions off the detail page', async () => {
+  it('opens the existing editor without exposing a direct start or run history', async () => {
     const user = userEvent.setup();
     renderContainer();
     expect(screen.queryByRole('button', { name: 'Start manual run' })).not.toBeInTheDocument();

@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
+import type { ManualRunEntryState } from '@/pages/ManualTestRuns/NewManualTestRunPage';
 import { toaster } from '@/components/ui';
 import {
   useDeleteApiV2TestSuitesBySuiteIdMembersMutation,
@@ -49,6 +50,14 @@ export const TestScenarioDetailContainer = ({ projectId, scenarioId }: TestScena
     },
   );
   const detail = useTestScenarioDetail(projectId, scenarioId);
+  const runButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const target = location.state?.focusRunSelected;
+    if (target?.projectId !== projectId || target.scenarioId !== scenarioId || !runButtonRef.current) return;
+    runButtonRef.current.focus();
+    navigate({ pathname: location.pathname, search: location.search }, { replace: true, state: null });
+  }, [detail.scenario, location, navigate, projectId, scenarioId]);
+
   const foldersQuery = useGetApiV2TestScenarioFoldersQuery({ projectId });
   const suitesQuery = useGetApiV2TestSuitesQuery({ projectId });
   const [removeSuiteMembers] = useDeleteApiV2TestSuitesBySuiteIdMembersMutation();
@@ -151,6 +160,15 @@ export const TestScenarioDetailContainer = ({ projectId, scenarioId }: TestScena
           }
           originKind={origin.kind === 'suite' && originSuite ? 'suites' : 'scenarios'}
           backPath={backPath}
+          runButtonRef={runButtonRef}
+          onRunSelected={() =>
+            navigate(PATHS.MANUAL_TEST_RUN_NEW, {
+              state: {
+                scenarioIds: [scenario.id],
+                detailOrigin: { projectId, scenarioId: scenario.id, search: originSearch },
+              } satisfies ManualRunEntryState,
+            })
+          }
           onEdit={() => navigate(`${getTestScenarioEditPath(scenario.id)}${originSearch}`)}
           onContextMenu={onContextMenu}
           onAddSuiteComplete={(report) => void handleAddSuiteComplete(report)}
