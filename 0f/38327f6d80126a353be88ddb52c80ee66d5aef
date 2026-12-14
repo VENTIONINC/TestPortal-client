@@ -1,0 +1,29 @@
+src/__tests__/components/test-scenarios/TestScenarioDetailContainer.test.tsx
+  s_9de56a48466ca1::t_55fbaa95e800a5 168-239,349
+src/__tests__/components/test-scenarios/TestScenarioDetailsView.test.tsx
+  s_9de56a48466ca1::t_c91d9827988c3a 58,84-86
+src/__tests__/pages/ManualTestRuns/NewManualTestRunPage.test.tsx
+  s_9de56a48466ca1::t_f96ded32a36d78 9-14,17,31-33,39-41,48-50,62,68-107,190
+src/components/test-scenarios/components/TestScenarioDetailsView.tsx
+  s_9de56a48466ca1::t_b46b4c69a5ecca 4,6,23-24,73-74,148-152
+src/components/test-scenarios/containers/TestScenarioDetailContainer.tsx
+  s_9de56a48466ca1::t_5b6d1a41a35553 7,53-60,163-171
+src/pages/ManualTestRuns/NewManualTestRunPage.tsx
+  s_9de56a48466ca1::t_913267af8b1a18 7,22-27,52,116-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0f38327f6d80126a353be88ddb52c80ee66d5aef",
+  "prompts": {},
+  "sessions": {
+    "s_9de56a48466ca1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27621-f8bb-7d22-85a7-c37cd12d2e6b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
