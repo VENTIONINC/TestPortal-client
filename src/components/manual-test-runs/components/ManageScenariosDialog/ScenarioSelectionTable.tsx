@@ -109,8 +109,12 @@ export const ScenarioSelectionTable = ({
                 <Table.Cell color="fg.muted" whiteSpace={whiteSpace}>
                   {row.scenarioKey}
                 </Table.Cell>
-                <Table.Cell fontWeight="medium" truncate>
-                  {row.title}
+                <Table.Cell fontWeight="medium">
+                  <Tooltip content={row.title} openDelay={300}>
+                    <Text truncate tabIndex={0}>
+                      {row.title}
+                    </Text>
+                  </Tooltip>
                 </Table.Cell>
                 <Table.Cell color="fg.muted">
                   {row.folderName ? (
