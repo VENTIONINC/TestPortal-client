@@ -1,0 +1,21 @@
+src/__tests__/components/manual-test-runs/ManageScenariosDialog.test.tsx
+  s_fb41e2d48ec6ed::t_8032c65548cdc4 5,27-37
+src/components/manual-test-runs/components/ManageScenariosDialog/ScenarioSelectionTable.tsx
+  s_fb41e2d48ec6ed::t_22328a7e904d38 112-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d922360d48743db566e52a9fcbeff1a00a89ba16",
+  "prompts": {},
+  "sessions": {
+    "s_fb41e2d48ec6ed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27987-15b8-7e90-a2a4-f6ba65d78614",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
