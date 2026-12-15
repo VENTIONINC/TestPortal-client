@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import { requestRunButtonFocus } from '@/components/test-scenarios/manualRunFocus';
+import { setRunButtonFocusTarget } from '@/components/test-scenarios/manualRunFocus';
 import {
   ManualRunDetailsDialog,
   normalizeEnvironment,
@@ -47,12 +47,14 @@ export function NewManualTestRunPage() {
       mounted.current = false;
     };
   }, []);
-  useEffect(() => {
-    if (draftInvalid.current) navigate(PATHS.MANUAL_TEST_RUNS, { replace: true });
-  }, [projectId, navigate]);
   const entry = (location.state as ManualRunEntryState | null) ?? {};
   const isForeignDraft = entry.detailOrigin !== undefined && entry.detailOrigin.projectId !== projectId;
   const origin = isForeignDraft ? undefined : entry.detailOrigin;
+  useEffect(() => {
+    // Browser Back bypasses close(), so prepare the return target while setup is open.
+    setRunButtonFocusTarget(draftInvalid.current ? undefined : origin);
+    if (draftInvalid.current) navigate(PATHS.MANUAL_TEST_RUNS, { replace: true });
+  }, [origin, projectId, navigate]);
   const [name, setName] = useState(`Manual run — ${date()}`);
   const [selectedIds, setSelectedIds] = useState<string[]>(isForeignDraft ? [] : (entry.scenarioIds ?? []));
   const [environment, setEnvironment] = useState<ManualTestRunEnvironmentProperty[]>([]);
@@ -117,7 +119,6 @@ export function NewManualTestRunPage() {
   const close = () => {
     scope.current.generation += 1;
     if (origin && !draftInvalid.current) {
-      requestRunButtonFocus(origin);
       navigate(-1);
       return;
     }
@@ -141,6 +142,7 @@ export function NewManualTestRunPage() {
         },
       }).unwrap();
       if (!isCurrentScope()) return;
+      setRunButtonFocusTarget(undefined);
       navigate(PATHS.MANUAL_TEST_RUN_DETAILS.replace(':runId', encodeURIComponent(run.id)), {
         state: { from: 'manual-test-run-history' },
       });

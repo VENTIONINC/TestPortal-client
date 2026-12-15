@@ -6,7 +6,7 @@ import type { ScenarioDetailOrigin } from '@/pages/TestScenarios/TestScenarioDet
 // Back navigation cannot carry new state. Keep a single focus request for the original history entry.
 let pending: ScenarioDetailOrigin | undefined;
 
-export function requestRunButtonFocus(origin: ScenarioDetailOrigin) {
+export function setRunButtonFocusTarget(origin: ScenarioDetailOrigin | undefined) {
   pending = origin;
 }
 

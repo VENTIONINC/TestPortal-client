@@ -13,6 +13,12 @@ const detailOrigin = {
   search: '?originProject=project-1&originKind=all',
 };
 let entry: unknown;
+const expectNoPendingFocus = () => {
+  const { locationKey, projectId, scenarioId } = detailOrigin;
+  const button = screen.getByRole<HTMLButtonElement>('button', { name: 'Run selected' });
+  restoreRunButtonFocus(locationKey, projectId, scenarioId, button);
+  expect(button).not.toHaveFocus();
+};
 let projectId = 'project-1';
 vi.mock('react-router', () => ({
   useLocation: () => ({ state: entry }),
@@ -66,6 +72,8 @@ vi.mock('@/components/manual-test-runs/components/ManualRunDetailsDialog', () =>
     </>
   ),
 }));
+
+import { restoreRunButtonFocus } from '@/components/test-scenarios/manualRunFocus';
 import { NewManualTestRunPage } from '@/pages/ManualTestRuns/NewManualTestRunPage';
 
 describe('manual run creation', () => {
@@ -212,6 +220,8 @@ describe('manual run creation', () => {
     expect(screen.queryByRole('button', { name: 'Start' })).not.toBeInTheDocument();
     expect(navigate).toHaveBeenCalledWith('/manual-test-runs', { replace: true });
     expect(createRun).not.toHaveBeenCalled();
+    view.rerender(<button>Run selected</button>);
+    expectNoPendingFocus();
   });
   it('does not navigate when the form has been closed before creation completes', async () => {
     let resolve!: (value: { id: string }) => void;
@@ -229,12 +239,14 @@ describe('manual run creation', () => {
   });
   it('opens the run after a successful response in the original scope', async () => {
     createRun.mockReturnValue({ unwrap: () => Promise.resolve({ id: 'run-1' }) });
-    render(<NewManualTestRunPage />);
+    const view = render(<NewManualTestRunPage />);
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     await act(async () => {});
     expect(createRun.mock.calls[0][0].manualTestRunCreateRequest.scenarioIds).toEqual(['scenario-1']);
     expect(navigate).toHaveBeenCalledTimes(1);
     expect(navigate.mock.calls[0][0]).toContain('run-1');
+    view.rerender(<button>Run selected</button>);
+    expectNoPendingFocus();
   });
   it('does not submit twice while the first creation is pending', () => {
     createRun.mockReturnValue({ unwrap: () => new Promise(() => {}) });

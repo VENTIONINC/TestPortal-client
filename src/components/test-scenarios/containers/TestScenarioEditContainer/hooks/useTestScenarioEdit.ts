@@ -8,10 +8,10 @@ import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { usePatchApiV2TestScenariosByScenarioIdMutation } from '@/redux/apis/extendedApi';
 import type { TestScenario } from '@/redux/apis/generatedApi';
 import { extractApiError } from '@/utils/apiErrors';
+import type { TestScenarioFormProps } from '@/components/test-scenarios';
+import { useTestScenarioDetail } from '@/components/test-scenarios';
 
-import type { TestScenarioFormProps } from '../../../components/TestScenarioForm';
 import { getTestScenarioEditableValues, getTestScenarioPatchPayload } from '../../../utils';
-import { useTestScenarioDetail } from '../../../hooks/useTestScenarioDetail';
 
 export const useTestScenarioEdit = (projectId: string, scenarioId: string, onSaved: () => void) => {
   const detail = useTestScenarioDetail(projectId, scenarioId);

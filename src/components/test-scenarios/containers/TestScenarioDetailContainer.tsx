@@ -13,12 +13,12 @@ import {
 } from '@/redux/apis/extendedApi';
 import { PATHS } from '@/types/paths';
 import { extractApiError } from '@/utils/apiErrors';
+import { useTestScenarioContextMenu } from '@/components/test-scenarios';
+import { useTestScenarioDetail } from '@/components/test-scenarios';
 
 import { TestScenarioDetailStateView, TestScenarioDetailsView } from '../components';
 import { restoreRunButtonFocus } from '../manualRunFocus';
 import { getTestScenarioEditPath } from '../constants';
-import { useTestScenarioContextMenu } from '../hooks/useTestScenarioContextMenu';
-import { useTestScenarioDetail } from '../hooks/useTestScenarioDetail';
 import { flattenScenarioFolders, getScenarioFolderReturnPath } from '../utils';
 import type { ScenarioOperationReport } from '../utils';
 import { getScenarioOrigin, scenarioOriginSearch } from '../scenarioOrigin';

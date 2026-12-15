@@ -230,7 +230,7 @@ describe('TestScenarioDetailContainer', () => {
     expect(screen.getByRole('button', { name: 'Run selected' })).toBeEnabled();
   });
 
-  it('returns focus on repeated cancels and reaches the catalog with one Back', async () => {
+  it('restores focus after Cancel and browser Back without duplicating history', async () => {
     const actual = await vi.importActual<typeof import('react-router')>('react-router');
     vi.mocked(useNavigate).mockImplementation(actual.useNavigate);
     const user = userEvent.setup();
@@ -250,10 +250,13 @@ describe('TestScenarioDetailContainer', () => {
         <RouterProvider router={router} />
       </ChakraProvider>,
     );
-    for (let i = 0; i < 2; i++) {
-      await user.click(screen.getByRole('button', { name: 'Run selected' }));
+    for (const action of ['cancel', 'back']) {
+      screen.getByRole('button', { name: 'Run selected' }).focus();
+      await user.keyboard('{Enter}');
+      const cancel = await screen.findByRole('button', { name: 'Cancel' });
       mockedGetScenario.mockReturnValue({ isLoading: true } as never);
-      await user.click(await screen.findByRole('button', { name: 'Cancel' }));
+      if (action === 'cancel') await user.click(cancel);
+      else await act(() => router.navigate(-1));
       await screen.findByText('Loading Test Scenario...');
       mockedGetScenario.mockReturnValue({ currentData: persistedScenario } as never);
       await act(() => router.revalidate());
