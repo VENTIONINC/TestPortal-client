@@ -7,6 +7,7 @@ import { FiPlus, FiX } from 'react-icons/fi';
 
 import { Wrap } from '@/components/ui';
 import type { DeleteApiV2TestScenarioFoldersByFolderIdApiResponse } from '@/redux/apis/generatedApi';
+import { getFolderSubtreeCounts } from '@/utils/folderSubtreeCounts';
 
 import { scenarioOriginSearch } from '../../scenarioOrigin';
 import type { ScenarioOperationReport } from '../../utils';
@@ -198,19 +199,10 @@ export const TestScenarioCatalogView = memo(function TestScenarioCatalogView({
   const showFolderColumn =
     scope.kind === CATALOG_SCOPE.all || scope.kind === CATALOG_SCOPE.suite || scope.kind === CATALOG_SCOPE.folder;
   const folderPathById = new Map<string, string>();
-  const folderScenarioCounts = new Map<string, number>();
+  const folderScenarioCounts = getFolderSubtreeCounts(folderRows);
   folderRows.forEach((folder) => {
     const parentPath = folder.parentId ? folderPathById.get(folder.parentId) : undefined;
     folderPathById.set(folder.id, parentPath ? `${parentPath} / ${folder.name}` : folder.name);
-    folderScenarioCounts.set(folder.id, folder.scenarioCount);
-  });
-  [...folderRows].reverse().forEach((folder) => {
-    if (folder.parentId) {
-      folderScenarioCounts.set(
-        folder.parentId,
-        (folderScenarioCounts.get(folder.parentId) ?? 0) + (folderScenarioCounts.get(folder.id) ?? 0),
-      );
-    }
   });
   const selectedFolder =
     scope.kind === CATALOG_SCOPE.folder ? folderRows.find((folder) => folder.id === scope.id) : undefined;
