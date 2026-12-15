@@ -1,0 +1,19 @@
+src/components/test-scenarios/components/TestScenarioDetailsView.tsx
+  s_9de56a48466ca1::t_b26492f73899e9 153-156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ae32a72c25e6bede1aba4da5af65a438da5edaf2",
+  "prompts": {},
+  "sessions": {
+    "s_9de56a48466ca1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27621-f8bb-7d22-85a7-c37cd12d2e6b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
