@@ -62,7 +62,7 @@ export const ScenarioSelectionTable = ({
       <Table.Root size="sm" minW="620px" tableLayout="fixed">
         <colgroup>
           <col style={{ width: '2rem' }} />
-          <col style={{ width: `max(4.4rem, ${1 + longestKey * 0.325}rem)` }} />
+          <col style={{ width: `max(4.5rem, ${1 + longestKey * 0.325}rem)` }} />
           <col />
           <col style={{ width: '8.5rem' }} />
           {showResults && <col style={{ width: '5.5rem' }} />}
@@ -110,7 +110,7 @@ export const ScenarioSelectionTable = ({
                   {row.scenarioKey}
                 </Table.Cell>
                 <Table.Cell fontWeight="medium">
-                  <Tooltip content={row.title} openDelay={300}>
+                  <Tooltip content={row.title} openDelay={300} positioning={{ placement: 'top-start' }}>
                     <Text truncate tabIndex={0}>
                       {row.title}
                     </Text>
