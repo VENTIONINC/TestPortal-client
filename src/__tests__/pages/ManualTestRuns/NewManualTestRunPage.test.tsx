@@ -7,6 +7,7 @@ const createRun = vi.fn();
 const navigate = vi.fn();
 const loadRuns = vi.fn();
 const detailOrigin = {
+  locationKey: 'details',
   projectId: 'project-1',
   scenarioId: 'scenario-1',
   search: '?originProject=project-1&originKind=all',
@@ -115,9 +116,29 @@ describe('manual run creation', () => {
     fireEvent.click(screen.getByText('Change selection'));
     fireEvent.click(screen.getByText('Cancel'));
     expect(createRun).not.toHaveBeenCalled();
-    expect(navigate).toHaveBeenCalledWith('/test-scenarios/scenario-1' + detailOrigin.search, {
-      replace: true,
-      state: { focusRunSelected: { projectId, scenarioId: 'scenario-1' } },
+    expect(navigate).toHaveBeenCalledWith(-1);
+  });
+
+  it('discards the previous selection when reopening a details draft in another project', async () => {
+    const page = render(<NewManualTestRunPage />);
+    fireEvent.click(screen.getByText('Cancel'));
+    page.unmount();
+
+    projectId = 'project-2';
+    render(<NewManualTestRunPage />);
+    expect(screen.getByText('Selected')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Start'));
+    expect(createRun).not.toHaveBeenCalled();
+
+    createRun.mockReturnValue({ unwrap: async () => ({ id: 'run-2' }) });
+    fireEvent.click(screen.getByText('Change selection'));
+    await act(async () => {
+      fireEvent.click(screen.getByText('Start'));
+    });
+    expect(createRun).toHaveBeenCalledTimes(1);
+    expect(createRun.mock.calls[0][0]).toMatchObject({
+      projectId: 'project-2',
+      manualTestRunCreateRequest: { scenarioIds: ['scenario-2'] },
     });
   });
 

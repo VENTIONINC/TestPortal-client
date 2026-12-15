@@ -15,6 +15,7 @@ import { PATHS } from '@/types/paths';
 import { extractApiError } from '@/utils/apiErrors';
 
 import { TestScenarioDetailStateView, TestScenarioDetailsView } from '../components';
+import { restoreRunButtonFocus } from '../manualRunFocus';
 import { getTestScenarioEditPath } from '../constants';
 import { useTestScenarioContextMenu } from '../hooks/useTestScenarioContextMenu';
 import { useTestScenarioDetail } from '../hooks/useTestScenarioDetail';
@@ -57,11 +58,8 @@ export const TestScenarioDetailContainer = ({
   const detail = useTestScenarioDetail(projectId, scenarioId);
   const runButtonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const target = location.state?.focusRunSelected;
-    if (target?.projectId !== projectId || target.scenarioId !== scenarioId || !runButtonRef.current) return;
-    runButtonRef.current.focus();
-    navigate({ pathname: location.pathname, search: location.search }, { replace: true, state: null });
-  }, [detail.scenario, location, navigate, projectId, scenarioId]);
+    if (runButtonRef.current) restoreRunButtonFocus(location.key, projectId, scenarioId, runButtonRef.current);
+  }, [detail.scenario, location.key, projectId, scenarioId]);
 
   const foldersQuery = useGetApiV2TestScenarioFoldersQuery({ projectId });
   const suitesQuery = useGetApiV2TestSuitesQuery({ projectId });
@@ -142,6 +140,19 @@ export const TestScenarioDetailContainer = ({
     }
   };
 
+  const handleRunSelected = () => {
+    navigate(PATHS.MANUAL_TEST_RUN_NEW, {
+      state: {
+        scenarioIds: [scenarioId],
+        detailOrigin: { locationKey: location.key, projectId, scenarioId, search: originSearch },
+      } satisfies ManualRunEntryState,
+    });
+  };
+
+  const handleEdit = () => {
+    navigate(`${getTestScenarioEditPath(scenarioId)}${originSearch}`);
+  };
+
   return (
     <TestScenarioDetailStateView
       scenario={detail.scenario}
@@ -166,15 +177,8 @@ export const TestScenarioDetailContainer = ({
           originKind={origin.kind === 'suite' && originSuite ? 'suites' : 'scenarios'}
           backPath={backPath}
           runButtonRef={runButtonRef}
-          onRunSelected={() =>
-            navigate(PATHS.MANUAL_TEST_RUN_NEW, {
-              state: {
-                scenarioIds: [scenario.id],
-                detailOrigin: { projectId, scenarioId: scenario.id, search: originSearch },
-              } satisfies ManualRunEntryState,
-            })
-          }
-          onEdit={() => navigate(`${getTestScenarioEditPath(scenario.id)}${originSearch}`)}
+          onRunSelected={handleRunSelected}
+          onEdit={handleEdit}
           onContextMenu={onContextMenu}
           onAddSuiteComplete={(report) => void handleAddSuiteComplete(report)}
           suiteError={suiteError}

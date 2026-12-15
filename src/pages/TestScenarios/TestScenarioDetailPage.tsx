@@ -6,7 +6,7 @@ import { MainTemplate } from '@/components/ui/components/Templates/MainTemplate'
 
 import { ScenarioPageTabs } from './TestManagementTabs';
 
-export type ScenarioDetailOrigin = { projectId: string; scenarioId: string; search: string };
+export type ScenarioDetailOrigin = { locationKey: string; projectId: string; scenarioId: string; search: string };
 
 export function TestScenarioDetailPage({ origin }: { origin?: ScenarioDetailOrigin }) {
   return (

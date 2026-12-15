@@ -142,7 +142,7 @@ export const useTestScenarioEdit = (projectId: string, scenarioId: string, onSav
     onTagsAssigned: () => {
       changedTags.current = true;
     },
-    isLoading: detail.isLoading,
+    isLoading: !scenario && detail.isLoading,
     isUnavailable: detail.isUnavailable,
     isError: detail.isError,
     retry: detail.refetch,

@@ -1,7 +1,7 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
@@ -162,6 +162,26 @@ describe('Test Scenario route boundaries', () => {
     expect(screen.getByRole('textbox', { name: 'Requirement or ticket' })).toHaveValue(
       'https://example.test/project-a',
     );
+  });
+
+  it('preserves unsaved edits through a forbidden response and a background retry', () => {
+    const view = renderWithRouter(<TestScenarioEditBoundary />);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Title' }), { target: { value: 'Local draft' } });
+    const cached = scenarioFor('project-a');
+    const refresh = (isFetching: boolean, error?: { status: number }) => {
+      mockedDetailQuery.mockReturnValue({ data: cached, currentData: cached, error, isFetching, refetch } as never);
+      view.rerender(
+        <ChakraProvider>
+          <MemoryRouter>
+            <TestScenarioEditBoundary />
+          </MemoryRouter>
+        </ChakraProvider>,
+      );
+    };
+    refresh(false, { status: 403 });
+    refresh(true, { status: 403 });
+    refresh(false);
+    expect(screen.getByRole('textbox', { name: 'Title' })).toHaveValue('Local draft');
   });
 
   it('clears the edit form immediately and requests the new project scope after a project switch', () => {

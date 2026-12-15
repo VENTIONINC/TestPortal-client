@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import { getTestScenarioDetailPath } from '@/components/test-scenarios/constants';
+import { requestRunButtonFocus } from '@/components/test-scenarios/manualRunFocus';
 import {
   ManualRunDetailsDialog,
   normalizeEnvironment,
@@ -51,9 +51,10 @@ export function NewManualTestRunPage() {
     if (draftInvalid.current) navigate(PATHS.MANUAL_TEST_RUNS, { replace: true });
   }, [projectId, navigate]);
   const entry = (location.state as ManualRunEntryState | null) ?? {};
-  const origin = entry.detailOrigin?.projectId === projectId ? entry.detailOrigin : undefined;
+  const isForeignDraft = entry.detailOrigin !== undefined && entry.detailOrigin.projectId !== projectId;
+  const origin = isForeignDraft ? undefined : entry.detailOrigin;
   const [name, setName] = useState(`Manual run — ${date()}`);
-  const [selectedIds, setSelectedIds] = useState<string[]>(entry.scenarioIds ?? []);
+  const [selectedIds, setSelectedIds] = useState<string[]>(isForeignDraft ? [] : (entry.scenarioIds ?? []));
   const [environment, setEnvironment] = useState<ManualTestRunEnvironmentProperty[]>([]);
   const [error, setError] = useState('');
   const [createRun, createState] = usePostApiV2ManualTestRunsMutation();
@@ -116,10 +117,8 @@ export function NewManualTestRunPage() {
   const close = () => {
     scope.current.generation += 1;
     if (origin && !draftInvalid.current) {
-      navigate(getTestScenarioDetailPath(origin.scenarioId) + origin.search, {
-        replace: true,
-        state: { focusRunSelected: { projectId, scenarioId: origin.scenarioId } },
-      });
+      requestRunButtonFocus(origin);
+      navigate(-1);
       return;
     }
     navigate(entry.suiteId || entry.scenarioIds ? PATHS.TEST_MANAGEMENT : PATHS.MANUAL_TEST_RUNS, {

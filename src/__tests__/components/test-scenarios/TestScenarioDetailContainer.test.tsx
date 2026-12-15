@@ -1,12 +1,13 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router';
+import { createMemoryRouter, MemoryRouter, RouterProvider, useNavigate } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TestScenarioDetailContainer } from '@/components/test-scenarios/containers/TestScenarioDetailContainer';
+import { NewManualTestRunPage } from '@/pages/ManualTestRuns/NewManualTestRunPage';
 import { ChakraProvider, toaster } from '@/components/ui';
 import { useTestScenarioContextMenu } from '@/components/test-scenarios/hooks/useTestScenarioContextMenu';
 import { useGetApiV2TestScenariosByScenarioIdQuery } from '@/redux/apis/generatedApi';
@@ -16,6 +17,7 @@ import {
   useGetApiV2TestSuitesQuery,
 } from '@/redux/apis/extendedApi';
 
+const loadRuns = () => ({ unwrap: async () => ({ runs: [], totalPages: 1 }) });
 const navigate = vi.fn();
 const refetchScenario = vi.fn();
 const refetchSuites = vi.fn();
@@ -80,9 +82,18 @@ vi.mock('@/components/test-scenarios/components/ScenarioCardTags', () => ({
     <div>Tags {tags.map((tag) => tag.name).join(', ')}</div>
   ),
 }));
+vi.mock('@/redux/slices/projects', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/redux/slices/projects')>()),
+  useSelectedProjectId: () => 'project-1',
+}));
+vi.mock('@/pages/TestScenarios/TestScenariosPage', () => ({ TestScenariosPage: () => null }));
+vi.mock('@/pages/TestScenarios/TestScenarioDetailPage', () => ({ TestScenarioDetailPage: () => null }));
+vi.mock('@/components/manual-test-runs/components/ManualRunDetailsDialog', () => ({
+  ManualRunDetailsDialog: ({ onClose }: { onClose: () => void }) => <button onClick={onClose}>Cancel</button>,
+}));
 vi.mock('react-router', async (importOriginal) => {
   const actual = await importOriginal<typeof import('react-router')>();
-  return { ...actual, useNavigate: () => navigate };
+  return { ...actual, useNavigate: vi.fn(() => navigate) };
 });
 vi.mock('@/components/test-scenarios/hooks/useTestScenarioContextMenu', () => ({
   useTestScenarioContextMenu: vi.fn(),
@@ -95,6 +106,8 @@ vi.mock('@/redux/apis/extendedApi', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/redux/apis/extendedApi')>();
   return {
     ...actual,
+    useLazyGetApiV2ManualTestRunsQuery: () => [loadRuns],
+    usePostApiV2ManualTestRunsMutation: () => [vi.fn(), { isLoading: false }],
     useGetApiV2TestScenarioFoldersQuery: vi.fn(),
     useGetApiV2TestSuitesQuery: vi.fn(),
     useDeleteApiV2TestSuitesBySuiteIdMembersMutation: vi.fn(),
@@ -134,6 +147,7 @@ const renderContainer = (projectId = 'project-1', scenarioId = 'scenario-1', ent
 
 describe('TestScenarioDetailContainer', () => {
   beforeEach(() => {
+    vi.mocked(useNavigate).mockReturnValue(navigate);
     navigate.mockReset();
     refetchScenario.mockReset();
     refetchSuites.mockReset();
@@ -175,7 +189,7 @@ describe('TestScenarioDetailContainer', () => {
     expect(navigate).toHaveBeenCalledWith('/manual-test-runs/new', {
       state: {
         scenarioIds: ['scenario-1'],
-        detailOrigin: { projectId: 'project-1', scenarioId: 'scenario-1', search: '' },
+        detailOrigin: { locationKey: 'default', projectId: 'project-1', scenarioId: 'scenario-1', search: '' },
       },
     });
   });
@@ -184,6 +198,69 @@ describe('TestScenarioDetailContainer', () => {
     mockedGetScenario.mockReturnValue({ error: { status } } as never);
     renderContainer();
     expect(screen.queryByRole('button', { name: 'Run selected' })).not.toBeInTheDocument();
+  });
+
+  it('keeps Run selected hidden after 403 until a retry succeeds', () => {
+    const view = renderContainer();
+    expect(screen.getByRole('button', { name: 'Run selected' })).toBeEnabled();
+    const refresh = (error?: { status: number | string }, isFetching = false) => {
+      mockedGetScenario.mockReturnValue({
+        currentData: persistedScenario,
+        data: persistedScenario,
+        error,
+        isFetching,
+      } as never);
+      view.rerender(
+        <ChakraProvider>
+          <MemoryRouter>
+            <TestScenarioDetailContainer projectId="project-1" scenarioId="scenario-1" />
+          </MemoryRouter>
+        </ChakraProvider>,
+      );
+    };
+    refresh({ status: 403 });
+    expect(screen.queryByRole('button', { name: 'Run selected' })).not.toBeInTheDocument();
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    refresh({ status: 'FETCH_ERROR' });
+    expect(screen.queryByRole('button', { name: 'Run selected' })).not.toBeInTheDocument();
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    refresh(undefined, true);
+    expect(screen.queryByRole('button', { name: 'Run selected' })).not.toBeInTheDocument();
+    refresh();
+    expect(screen.getByRole('button', { name: 'Run selected' })).toBeEnabled();
+  });
+
+  it('returns focus on repeated cancels and reaches the catalog with one Back', async () => {
+    const actual = await vi.importActual<typeof import('react-router')>('react-router');
+    vi.mocked(useNavigate).mockImplementation(actual.useNavigate);
+    const user = userEvent.setup();
+    const router = createMemoryRouter(
+      [
+        { path: '/test-management', element: <div>Catalog</div> },
+        {
+          path: '/test-scenarios/:id',
+          element: <TestScenarioDetailContainer projectId="project-1" scenarioId="scenario-1" />,
+        },
+        { path: '/manual-test-runs/new', element: <NewManualTestRunPage /> },
+      ],
+      { initialEntries: ['/test-management', '/test-scenarios/scenario-1'] },
+    );
+    render(
+      <ChakraProvider>
+        <RouterProvider router={router} />
+      </ChakraProvider>,
+    );
+    for (let i = 0; i < 2; i++) {
+      await user.click(screen.getByRole('button', { name: 'Run selected' }));
+      mockedGetScenario.mockReturnValue({ isLoading: true } as never);
+      await user.click(await screen.findByRole('button', { name: 'Cancel' }));
+      await screen.findByText('Loading Test Scenario...');
+      mockedGetScenario.mockReturnValue({ currentData: persistedScenario } as never);
+      await act(() => router.revalidate());
+      expect(await screen.findByRole('button', { name: 'Run selected' })).toHaveFocus();
+    }
+    await act(() => router.navigate(-1));
+    expect(router.state.location.pathname).toBe('/test-management');
   });
 
   it('does not launch a stale scenario while the next one loads', () => {
@@ -207,34 +284,9 @@ describe('TestScenarioDetailContainer', () => {
     expect(navigate).toHaveBeenCalledWith('/manual-test-runs/new', {
       state: {
         scenarioIds: ['scenario-1'],
-        detailOrigin: { projectId: 'project-1', scenarioId: 'scenario-1', search },
+        detailOrigin: { locationKey: 'default', projectId: 'project-1', scenarioId: 'scenario-1', search },
       },
     });
-  });
-
-  it('restores focus after the original details finish loading and consumes the request', () => {
-    const entry = {
-      pathname: '/test-scenarios/scenario-1',
-      search: '?originProject=project-1&originKind=all',
-      state: { focusRunSelected: { projectId: 'project-1', scenarioId: 'scenario-1' } },
-    };
-    const page = () => (
-      <ChakraProvider>
-        <MemoryRouter initialEntries={[entry]}>
-          <TestScenarioDetailContainer projectId="project-1" scenarioId="scenario-1" />
-        </MemoryRouter>
-      </ChakraProvider>
-    );
-    mockedGetScenario.mockReturnValue({ isLoading: true } as never);
-    const view = render(page());
-    expect(navigate).not.toHaveBeenCalled();
-    mockedGetScenario.mockReturnValue({ currentData: persistedScenario } as never);
-    view.rerender(page());
-    expect(screen.getByRole('button', { name: 'Run selected' })).toHaveFocus();
-    expect(navigate).toHaveBeenCalledWith(
-      { pathname: entry.pathname, search: entry.search },
-      { replace: true, state: null },
-    );
   });
 
   it('preserves suite origin when opening the editor', async () => {
