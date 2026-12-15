@@ -17,12 +17,13 @@ import {
 import type { ManualTestRunEnvironmentProperty, ManualTestRunSummary } from '@/redux/apis/generatedApi';
 import { useSelectedProjectId } from '@/redux/slices/projects';
 import { PATHS } from '@/types/paths';
+import { TestScenarioDetailPage, type ScenarioDetailOrigin } from '@/pages/TestScenarios/TestScenarioDetailPage';
 import { TestScenariosPage } from '@/pages/TestScenarios/TestScenariosPage';
 
 export type ManualRunEntryState = {
   scenarioIds?: string[];
   suiteId?: string;
-  detailOrigin?: { projectId: string; scenarioId: string; search: string };
+  detailOrigin?: ScenarioDetailOrigin;
 };
 
 const date = () => new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
@@ -50,6 +51,7 @@ export function NewManualTestRunPage() {
     if (draftInvalid.current) navigate(PATHS.MANUAL_TEST_RUNS, { replace: true });
   }, [projectId, navigate]);
   const entry = (location.state as ManualRunEntryState | null) ?? {};
+  const origin = entry.detailOrigin?.projectId === projectId ? entry.detailOrigin : undefined;
   const [name, setName] = useState(`Manual run — ${date()}`);
   const [selectedIds, setSelectedIds] = useState<string[]>(entry.scenarioIds ?? []);
   const [environment, setEnvironment] = useState<ManualTestRunEnvironmentProperty[]>([]);
@@ -113,8 +115,7 @@ export function NewManualTestRunPage() {
   }, [projectId, loadRuns]);
   const close = () => {
     scope.current.generation += 1;
-    const origin = entry.detailOrigin;
-    if (origin && origin.projectId === projectId && !draftInvalid.current) {
+    if (origin && !draftInvalid.current) {
       navigate(getTestScenarioDetailPath(origin.scenarioId) + origin.search, {
         replace: true,
         state: { focusRunSelected: { projectId, scenarioId: origin.scenarioId } },
@@ -180,7 +181,11 @@ export function NewManualTestRunPage() {
 
   return (
     <>
-      <TestScenariosPage initialTab={entry.suiteId ? 'suites' : entry.scenarioIds ? 'scenarios' : 'manual-runs'} />
+      {origin ? (
+        <TestScenarioDetailPage origin={origin} />
+      ) : (
+        <TestScenariosPage initialTab={entry.suiteId ? 'suites' : entry.scenarioIds ? 'scenarios' : 'manual-runs'} />
+      )}
       <ManualRunDetailsDialog
         projectId={projectId}
         pickerScopeKey={location.key}

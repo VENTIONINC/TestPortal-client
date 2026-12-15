@@ -25,12 +25,17 @@ import { getScenarioOrigin, scenarioOriginSearch } from '../scenarioOrigin';
 export interface TestScenarioDetailContainerProps {
   projectId: string;
   scenarioId: string;
+  originSearch?: string;
 }
 
-export const TestScenarioDetailContainer = ({ projectId, scenarioId }: TestScenarioDetailContainerProps) => {
+export const TestScenarioDetailContainer = ({
+  projectId,
+  scenarioId,
+  originSearch: sourceSearch,
+}: TestScenarioDetailContainerProps) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const search = new URLSearchParams(location.search);
+  const search = new URLSearchParams(sourceSearch ?? location.search);
   const originSearch = search.has('originProject')
     ? scenarioOriginSearch(projectId, getScenarioOrigin(search, projectId))
     : '';

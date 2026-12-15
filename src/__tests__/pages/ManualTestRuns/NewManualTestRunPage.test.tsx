@@ -24,7 +24,17 @@ vi.mock('@/redux/apis/extendedApi', () => ({
   useGetApiV2TestSuitesQuery: () => ({ currentData: [] }),
   usePostApiV2ManualTestRunsMutation: () => [createRun, { isLoading: false }],
 }));
-vi.mock('@/pages/TestScenarios/TestScenariosPage', () => ({ TestScenariosPage: () => null }));
+vi.mock('@/pages/TestScenarios/TestScenarioDetailPage', () => ({
+  TestScenarioDetailPage: ({ origin }: { origin: typeof detailOrigin }) => (
+    <div>
+      Details {origin.scenarioId}
+      {origin.search}
+    </div>
+  ),
+}));
+vi.mock('@/pages/TestScenarios/TestScenariosPage', () => ({
+  TestScenariosPage: ({ initialTab }: { initialTab: string }) => <div>Tab {initialTab}</div>,
+}));
 vi.mock('@/components/manual-test-runs/components/ManualRunDetailsDialog', () => ({
   normalizeEnvironment: (items: unknown) => items,
   ManualRunDetailsDialog: ({
@@ -65,6 +75,16 @@ describe('manual run creation', () => {
     loadRuns.mockReset().mockReturnValue({ unwrap: () => Promise.resolve({ runs: [], totalPages: 1 }) });
     projectId = 'project-1';
   });
+  it('keeps the original suite scenario behind the dialog when the draft selection changes', () => {
+    const search = '?originProject=project-1&originKind=suite&originId=suite-1';
+    entry = { scenarioIds: ['scenario-1'], detailOrigin: { ...detailOrigin, search } };
+    render(<NewManualTestRunPage />);
+    fireEvent.click(screen.getByText('Change selection'));
+    expect(screen.getByText('Selected scenario-2')).toBeInTheDocument();
+    expect(screen.getByText('Details scenario-1' + search)).toBeInTheDocument();
+    expect(screen.queryByText('Tab scenarios')).not.toBeInTheDocument();
+  });
+
   it('allows the tester to change the initial single selection before starting', async () => {
     createRun.mockReturnValue({ unwrap: () => Promise.resolve({ id: 'run-2' }) });
     render(<NewManualTestRunPage />);
@@ -83,6 +103,9 @@ describe('manual run creation', () => {
   ] as const)('keeps the existing close destination for %j', (state, destination, expectedState) => {
     entry = state;
     render(<NewManualTestRunPage />);
+    expect(
+      screen.getByText('Tab ' + (state && 'suiteId' in state ? 'suites' : state ? 'scenarios' : 'manual-runs')),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByText('Cancel'));
     expect(navigate).toHaveBeenCalledWith(destination, { state: expectedState });
   });
@@ -101,6 +124,7 @@ describe('manual run creation', () => {
   it('ignores a return target belonging to another project', () => {
     entry = { scenarioIds: ['scenario-1'], detailOrigin: { ...detailOrigin, projectId: 'other' } };
     render(<NewManualTestRunPage />);
+    expect(screen.queryByText(/^Details /)).not.toBeInTheDocument();
     fireEvent.click(screen.getByText('Cancel'));
     expect(navigate).toHaveBeenCalledWith('/test-management', { state: undefined });
   });
