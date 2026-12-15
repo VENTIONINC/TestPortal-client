@@ -146,13 +146,13 @@ export const TestScenarioDetailsView = ({
           <Text color="text.primary">{scenarioKey || 'Scenario'}</Text>
         </HStack>
         <HStack gap={2} alignSelf="center" wrap="wrap">
-          <Button ref={runButtonRef} variant="outline" onClick={onRunSelected}>
-            <FiPlay aria-hidden="true" />
-            Run selected
-          </Button>
           <Button colorPalette="blue" onClick={onEdit}>
             <FiEdit />
             Edit
+          </Button>
+          <Button ref={runButtonRef} variant="outline" bg="bg.card" onClick={onRunSelected}>
+            <FiPlay aria-hidden="true" />
+            Run selected
           </Button>
           <ContextMenuButton
             variant="outline"
