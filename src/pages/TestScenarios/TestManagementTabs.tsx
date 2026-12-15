@@ -70,11 +70,11 @@ export function TestManagementTabList({ onNavigate }: { onNavigate?: (tab: TestM
   );
 }
 
-export function ScenarioPageTabs() {
+export function ScenarioPageTabs({ originSearch }: { originSearch?: string }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { selectedProjectId } = useSelectedProject();
-  const origin = getScenarioOrigin(new URLSearchParams(location.search), selectedProjectId ?? '');
+  const origin = getScenarioOrigin(new URLSearchParams(originSearch ?? location.search), selectedProjectId ?? '');
   const suites = useGetApiV2TestSuitesQuery(
     { projectId: selectedProjectId ?? '' },
     { skip: !selectedProjectId || origin.kind !== 'suite' },

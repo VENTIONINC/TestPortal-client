@@ -55,6 +55,7 @@ const renderView = (overrides: Partial<TestScenario> = {}) =>
           backLabel="Checkout"
           backPath="/test-management?projectId=project-1&folderId=folder-1"
           projectId="project-1"
+          onRunSelected={vi.fn()}
           onEdit={vi.fn()}
           onContextMenu={vi.fn()}
           onAddSuiteComplete={vi.fn()}
@@ -80,7 +81,9 @@ describe('TestScenarioDetailsView', () => {
     expect(screen.getByText('TMS-1')).toBeInTheDocument();
     expect(screen.getAllByText('Checkout')).toHaveLength(3);
     expect(screen.getByRole('heading', { name: 'Checkout' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
+    const actions = screen.getByRole('button', { name: 'Edit' }).parentElement;
+    expect(actions).toContainElement(screen.getByRole('button', { name: 'Run selected' }));
+    expect(actions).toContainElement(screen.getByRole('button', { name: 'Actions for Checkout' }));
     expect(
       screen.getByText('Preconditions').compareDocumentPosition(screen.getByText('Steps')) &
         Node.DOCUMENT_POSITION_FOLLOWING,

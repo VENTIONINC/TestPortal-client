@@ -1,8 +1,9 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
+import type { Ref } from 'react';
 import { Box, Button, Grid, Heading, HStack, IconButton, Table, Text, VStack } from '@chakra-ui/react';
-import { FiEdit, FiFolder, FiLink, FiX } from 'react-icons/fi';
+import { FiEdit, FiFolder, FiLink, FiPlay, FiX } from 'react-icons/fi';
 
 import { ContextMenuButton, Link } from '@/components/ui';
 import type { TestScenario } from '@/redux/apis/generatedApi';
@@ -19,6 +20,8 @@ export interface TestScenarioDetailsViewProps {
   backLabel?: string;
   backPath: string;
   projectId: string;
+  runButtonRef?: Ref<HTMLButtonElement>;
+  onRunSelected: () => void;
   onEdit: () => void;
   onContextMenu: TestScenarioContextMenuHandler;
   onAddSuiteComplete: (report: ScenarioOperationReport) => void;
@@ -67,6 +70,8 @@ export const TestScenarioDetailsView = ({
   backLabel,
   backPath,
   projectId,
+  runButtonRef,
+  onRunSelected,
   onEdit,
   onContextMenu,
   onAddSuiteComplete,
@@ -140,10 +145,14 @@ export const TestScenarioDetailsView = ({
           <Text>›</Text>
           <Text color="text.primary">{scenarioKey || 'Scenario'}</Text>
         </HStack>
-        <HStack gap={2} alignSelf="center">
+        <HStack gap={2} alignSelf="center" wrap="wrap">
           <Button colorPalette="blue" onClick={onEdit}>
             <FiEdit />
             Edit
+          </Button>
+          <Button ref={runButtonRef} variant="outline" bg="bg.card" onClick={onRunSelected}>
+            <FiPlay aria-hidden="true" />
+            Run selected
           </Button>
           <ContextMenuButton
             variant="outline"

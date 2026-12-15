@@ -62,12 +62,11 @@ export const useTestScenarioDetail = (projectId: string, scenarioId: string): Us
   const query = useGetApiV2TestScenariosByScenarioIdQuery({ scenarioId, projectId });
   const scopeKey = `${projectId}:${scenarioId}`;
   const [persistedEntry, setPersistedEntry] = useState<{ scopeKey: string; scenario?: TestScenario }>({ scopeKey });
-  const isNotFound = getErrorStatus(query.error) === 404;
-  const scopedData = isScopedScenario(query.currentData, scenarioId, projectId)
-    ? query.currentData
-    : isScopedScenario(query.data, scenarioId, projectId)
-      ? query.data
-      : undefined;
+  const status = getErrorStatus(query.error);
+  const isNotFound = status === 404;
+  const discardCachedScenario = isNotFound || status === 403;
+  const response = query.isFetching || query.isLoading || query.error ? undefined : (query.currentData ?? query.data);
+  const scopedData = isScopedScenario(response, scenarioId, projectId) ? response : undefined;
 
   const setPersistedScenario = useCallback<Dispatch<SetStateAction<TestScenario | undefined>>>(
     (update) => {
@@ -86,15 +85,16 @@ export const useTestScenarioDetail = (projectId: string, scenarioId: string): Us
   }, [scopeKey]);
 
   useEffect(() => {
-    if (!scopedData) {
-      if (isNotFound) setPersistedScenario(undefined);
+    if (discardCachedScenario) {
+      setPersistedScenario(undefined);
       return;
     }
 
+    if (!scopedData) return;
     setPersistedScenario((previous) => (isSameScenario(previous, scopedData) ? previous : scopedData));
-  }, [isNotFound, scopedData, setPersistedScenario]);
+  }, [discardCachedScenario, scopedData, setPersistedScenario]);
 
-  const scenario = isNotFound
+  const scenario = discardCachedScenario
     ? undefined
     : persistedEntry.scopeKey === scopeKey
       ? (persistedEntry.scenario ?? scopedData)

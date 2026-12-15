@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
+import type { ManualRunEntryState } from '@/pages/ManualTestRuns/NewManualTestRunPage';
 import { toaster } from '@/components/ui';
 import {
   useDeleteApiV2TestSuitesBySuiteIdMembersMutation,
@@ -12,11 +13,12 @@ import {
 } from '@/redux/apis/extendedApi';
 import { PATHS } from '@/types/paths';
 import { extractApiError } from '@/utils/apiErrors';
+import { useTestScenarioContextMenu } from '@/components/test-scenarios';
+import { useTestScenarioDetail } from '@/components/test-scenarios';
 
 import { TestScenarioDetailStateView, TestScenarioDetailsView } from '../components';
+import { restoreRunButtonFocus } from '../manualRunFocus';
 import { getTestScenarioEditPath } from '../constants';
-import { useTestScenarioContextMenu } from '../hooks/useTestScenarioContextMenu';
-import { useTestScenarioDetail } from '../hooks/useTestScenarioDetail';
 import { flattenScenarioFolders, getScenarioFolderReturnPath } from '../utils';
 import type { ScenarioOperationReport } from '../utils';
 import { getScenarioOrigin, scenarioOriginSearch } from '../scenarioOrigin';
@@ -24,12 +26,17 @@ import { getScenarioOrigin, scenarioOriginSearch } from '../scenarioOrigin';
 export interface TestScenarioDetailContainerProps {
   projectId: string;
   scenarioId: string;
+  originSearch?: string;
 }
 
-export const TestScenarioDetailContainer = ({ projectId, scenarioId }: TestScenarioDetailContainerProps) => {
+export const TestScenarioDetailContainer = ({
+  projectId,
+  scenarioId,
+  originSearch: sourceSearch,
+}: TestScenarioDetailContainerProps) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const search = new URLSearchParams(location.search);
+  const search = new URLSearchParams(sourceSearch ?? location.search);
   const originSearch = search.has('originProject')
     ? scenarioOriginSearch(projectId, getScenarioOrigin(search, projectId))
     : '';
@@ -49,6 +56,11 @@ export const TestScenarioDetailContainer = ({ projectId, scenarioId }: TestScena
     },
   );
   const detail = useTestScenarioDetail(projectId, scenarioId);
+  const runButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (runButtonRef.current) restoreRunButtonFocus(location.key, projectId, scenarioId, runButtonRef.current);
+  }, [detail.scenario, location.key, projectId, scenarioId]);
+
   const foldersQuery = useGetApiV2TestScenarioFoldersQuery({ projectId });
   const suitesQuery = useGetApiV2TestSuitesQuery({ projectId });
   const [removeSuiteMembers] = useDeleteApiV2TestSuitesBySuiteIdMembersMutation();
@@ -128,6 +140,19 @@ export const TestScenarioDetailContainer = ({ projectId, scenarioId }: TestScena
     }
   };
 
+  const handleRunSelected = () => {
+    navigate(PATHS.MANUAL_TEST_RUN_NEW, {
+      state: {
+        scenarioIds: [scenarioId],
+        detailOrigin: { locationKey: location.key, projectId, scenarioId, search: originSearch },
+      } satisfies ManualRunEntryState,
+    });
+  };
+
+  const handleEdit = () => {
+    navigate(`${getTestScenarioEditPath(scenarioId)}${originSearch}`);
+  };
+
   return (
     <TestScenarioDetailStateView
       scenario={detail.scenario}
@@ -151,7 +176,9 @@ export const TestScenarioDetailContainer = ({ projectId, scenarioId }: TestScena
           }
           originKind={origin.kind === 'suite' && originSuite ? 'suites' : 'scenarios'}
           backPath={backPath}
-          onEdit={() => navigate(`${getTestScenarioEditPath(scenario.id)}${originSearch}`)}
+          runButtonRef={runButtonRef}
+          onRunSelected={handleRunSelected}
+          onEdit={handleEdit}
           onContextMenu={onContextMenu}
           onAddSuiteComplete={(report) => void handleAddSuiteComplete(report)}
           suiteError={suiteError}

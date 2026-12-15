@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
+import { setRunButtonFocusTarget } from '@/components/test-scenarios/manualRunFocus';
 import {
   ManualRunDetailsDialog,
   normalizeEnvironment,
@@ -16,9 +17,15 @@ import {
 import type { ManualTestRunEnvironmentProperty, ManualTestRunSummary } from '@/redux/apis/generatedApi';
 import { useSelectedProjectId } from '@/redux/slices/projects';
 import { PATHS } from '@/types/paths';
+import { TestScenarioDetailPage, type ScenarioDetailOrigin } from '@/pages/TestScenarios/TestScenarioDetailPage';
 import { TestScenariosPage } from '@/pages/TestScenarios/TestScenariosPage';
 
-type EntryState = { scenarioIds?: string[]; suiteId?: string };
+export type ManualRunEntryState = {
+  scenarioIds?: string[];
+  suiteId?: string;
+  detailOrigin?: ScenarioDetailOrigin;
+};
+
 const date = () => new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
 export function NewManualTestRunPage() {
@@ -40,12 +47,16 @@ export function NewManualTestRunPage() {
       mounted.current = false;
     };
   }, []);
+  const entry = (location.state as ManualRunEntryState | null) ?? {};
+  const isForeignDraft = entry.detailOrigin !== undefined && entry.detailOrigin.projectId !== projectId;
+  const origin = isForeignDraft ? undefined : entry.detailOrigin;
   useEffect(() => {
+    // Browser Back bypasses close(), so prepare the return target while setup is open.
+    setRunButtonFocusTarget(draftInvalid.current ? undefined : origin);
     if (draftInvalid.current) navigate(PATHS.MANUAL_TEST_RUNS, { replace: true });
-  }, [projectId, navigate]);
-  const entry = (location.state as EntryState | null) ?? {};
+  }, [origin, projectId, navigate]);
   const [name, setName] = useState(`Manual run — ${date()}`);
-  const [selectedIds, setSelectedIds] = useState<string[]>(entry.scenarioIds ?? []);
+  const [selectedIds, setSelectedIds] = useState<string[]>(isForeignDraft ? [] : (entry.scenarioIds ?? []));
   const [environment, setEnvironment] = useState<ManualTestRunEnvironmentProperty[]>([]);
   const [error, setError] = useState('');
   const [createRun, createState] = usePostApiV2ManualTestRunsMutation();
@@ -107,6 +118,10 @@ export function NewManualTestRunPage() {
   }, [projectId, loadRuns]);
   const close = () => {
     scope.current.generation += 1;
+    if (origin && !draftInvalid.current) {
+      navigate(-1);
+      return;
+    }
     navigate(entry.suiteId || entry.scenarioIds ? PATHS.TEST_MANAGEMENT : PATHS.MANUAL_TEST_RUNS, {
       state: entry.suiteId ? { testManagementTab: 'suites' } : undefined,
     });
@@ -127,6 +142,7 @@ export function NewManualTestRunPage() {
         },
       }).unwrap();
       if (!isCurrentScope()) return;
+      setRunButtonFocusTarget(undefined);
       navigate(PATHS.MANUAL_TEST_RUN_DETAILS.replace(':runId', encodeURIComponent(run.id)), {
         state: { from: 'manual-test-run-history' },
       });
@@ -166,7 +182,11 @@ export function NewManualTestRunPage() {
 
   return (
     <>
-      <TestScenariosPage initialTab={entry.suiteId ? 'suites' : entry.scenarioIds ? 'scenarios' : 'manual-runs'} />
+      {origin ? (
+        <TestScenarioDetailPage origin={origin} />
+      ) : (
+        <TestScenariosPage initialTab={entry.suiteId ? 'suites' : entry.scenarioIds ? 'scenarios' : 'manual-runs'} />
+      )}
       <ManualRunDetailsDialog
         projectId={projectId}
         pickerScopeKey={location.key}
