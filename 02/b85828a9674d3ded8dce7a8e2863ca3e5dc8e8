@@ -1,0 +1,25 @@
+src/pages/ManualTestRuns/NewManualTestRunPage.tsx
+  s_22af0e70e9ed1d::t_3133a3ec12f106 7,53-57,145
+src/__tests__/pages/ManualTestRuns/NewManualTestRunPage.test.tsx
+  s_22af0e70e9ed1d::t_ede62b60e33bdb 16-21,75-76,223-224,242,248-249
+src/__tests__/components/test-scenarios/TestScenarioDetailContainer.test.tsx
+  s_22af0e70e9ed1d::t_0dd1df8ae67d14 233,253-256,258-259
+src/components/test-scenarios/manualRunFocus.ts
+  s_22af0e70e9ed1d::t_aba870ee14ffb3 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "02b85828a9674d3ded8dce7a8e2863ca3e5dc8e8",
+  "prompts": {},
+  "sessions": {
+    "s_22af0e70e9ed1d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278dd-c2d6-7a73-88de-06091f49cdbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
