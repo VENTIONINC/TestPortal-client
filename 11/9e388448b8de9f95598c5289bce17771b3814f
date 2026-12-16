@@ -1,0 +1,23 @@
+src/__tests__/components/results/assign-issue-modal/AssignIssueModalManagement.test.tsx
+  s_acc7bea0cd2882::t_d52720f92433c4 47,55,130-153
+src/components/manual-test-runs/components/ManageScenariosDialog/ScenarioSelectionTable.tsx
+  s_acc7bea0cd2882::t_d85c1a70fbc242 65
+src/components/results/assign-issue-modal/AssignIssueModal.tsx
+  s_acc7bea0cd2882::t_d65d71ac7357ba 135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "119e388448b8de9f95598c5289bce17771b3814f",
+  "prompts": {},
+  "sessions": {
+    "s_acc7bea0cd2882": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f3d-3735-7453-95b3-8f7a60a8d970",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
