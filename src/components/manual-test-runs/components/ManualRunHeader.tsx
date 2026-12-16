@@ -5,13 +5,12 @@ import type { RefObject } from 'react';
 import { Badge, Box, Button, Heading, HStack, IconButton, Menu, Portal, Text } from '@chakra-ui/react';
 import { FiCheckCircle, FiEdit, FiFlag, FiInfo, FiMoreHorizontal, FiRotateCcw, FiTrash2 } from 'react-icons/fi';
 
+import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 import type { ManualTestRunRead, ManualTestRunScenarioResult } from '@/redux/apis/generatedApi';
 
 import { MANUAL_RUN_RESULT } from '../constants';
 import { ManualRunProgress } from './ManualRunProgress';
 import { resultLabels } from './manualRunResults';
-
-const dateLabel = (date?: string | null) => (date ? new Date(date).toLocaleString() : '—');
 
 interface ManualRunHeaderProps {
   run: ManualTestRunRead;
@@ -40,6 +39,7 @@ export const ManualRunHeader = ({
   onEdit,
   onDelete,
 }: ManualRunHeaderProps) => {
+  const completedAt = formatRecordTimestamp(run.completedAt);
   return (
     <>
       <HStack justify="space-between" align="start" wrap="wrap">
@@ -63,11 +63,11 @@ export const ManualRunHeader = ({
               {completed ? 'Completed' : 'In Progress'}
             </Badge>
           </HStack>
-          <Text color="fg.muted" fontSize="xs" mt={1}>
+          <Text color="fg.muted" fontSize="xs" mt={1} overflowWrap="anywhere">
             {[run.browser, run.operatingSystem, run.device, run.apiEnvironment, run.build ? `build ${run.build}` : null]
               .filter(Boolean)
               .join(' · ') || 'Environment not set'}{' '}
-            · Started {dateLabel(run.startedAt)} by {run.executedBy?.name ?? 'Unknown user'}
+            · Started {formatRecordTimestamp(run.startedAt) ?? '—'} by {run.executedBy?.name ?? 'Unknown user'}
           </Text>
         </Box>
         <HStack>
@@ -124,11 +124,9 @@ export const ManualRunHeader = ({
       {completed && (
         <HStack role="status" borderRadius="md" bg="green.subtle" color="green.fg" p={3} align="start">
           <Box as={FiCheckCircle} flexShrink={0} mt="0.5" aria-hidden="true" />
-          <Text fontSize="sm">
+          <Text fontSize="sm" overflowWrap="anywhere">
             Completed
-            {run.completedAt
-              ? ` ${new Date(run.completedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`
-              : ''}
+            {completedAt && ` ${completedAt}`}
             {run.completedBy?.name ? ` by ${run.completedBy.name}` : ''}.
             {run.skippedAtCompletion > 0 &&
               ` ${run.skippedAtCompletion} untested ${run.skippedAtCompletion === 1 ? 'scenario was' : 'scenarios were'} marked Skipped.`}{' '}

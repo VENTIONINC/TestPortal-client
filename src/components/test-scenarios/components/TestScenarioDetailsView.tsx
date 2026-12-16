@@ -89,7 +89,6 @@ export const TestScenarioDetailsView = ({
     : 'No priority';
   const createdBy = authorLabel(scenario.createdBy?.name);
   const updatedBy = scenario.updatedBy?.name?.trim();
-  const dateLabel = (value?: string | null) => (value ? new Date(value).toLocaleDateString('en-US') : 'Unknown');
 
   return (
     <VStack align="stretch" gap={0} mx={{ base: 3, md: 6 }} my={4}>
@@ -427,7 +426,7 @@ export const TestScenarioDetailsView = ({
               </Text>
             )}
           </Box>
-          <Box>
+          <Box overflowWrap="anywhere">
             <Text fontSize="14px" mb={2}>
               History
             </Text>
@@ -436,7 +435,7 @@ export const TestScenarioDetailsView = ({
               {updatedBy && <span> by {authorLabel(updatedBy)}</span>}
             </Text>
             <Text fontSize="sm" color="text.secondary">
-              Created {dateLabel(scenario.createdAt)} by {createdBy}
+              Created <ScenarioUpdateTime value={scenario.createdAt} /> by {createdBy}
             </Text>
           </Box>
         </VStack>

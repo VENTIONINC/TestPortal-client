@@ -26,6 +26,8 @@ const { setResult, refetch, detailState, complete, deleteRun, saveDetails, loadS
       id: 'r',
       projectId: 'p',
       title: 'Run',
+      startedAt: new Date(2026, 0, 1, 9, 5).toISOString(),
+      completedAt: null as string | null,
       status: 'in_progress',
       scenarios: [] as Array<{
         id: string;
@@ -130,7 +132,7 @@ describe('Manual runs presentation', () => {
     status: 'in_progress' as const,
     executedById: null,
     executedBy: null,
-    startedAt: '2026-01-01',
+    startedAt: run.startedAt,
     updatedAt: '2026-01-01',
     completedAt: null,
     completedDay: null,
@@ -150,6 +152,26 @@ describe('Manual runs presentation', () => {
     untestedCount: 1,
   };
 
+  it('matches the completed row timestamp to the header', () => {
+    setUntestedScenario();
+    const completedAt = new Date(2026, 0, 2, 13, 18, 59).toISOString();
+    run.status = 'completed';
+    run.completedAt = completedAt;
+    try {
+      render(
+        <WorkspaceProvider>
+          <ManualRunSidebarItem item={{ ...item, status: 'completed', completedAt }} selected onSelectRun={vi.fn()} />
+          <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={() => {}} />
+        </WorkspaceProvider>,
+      );
+      expect(screen.getByRole('button', { name: /Run card/ })).toHaveTextContent('2 Jan 2026, 13:18');
+      expect(screen.getByText(/Completed 2 Jan 2026, 13:18/)).toBeVisible();
+    } finally {
+      run.status = 'in_progress';
+      run.completedAt = null;
+    }
+  });
+
   it('shows matching segments and preserves the marked result during selection and keyboard reset', async () => {
     setUntestedScenario();
     run.scenarios = ['passed', 'failed', 'blocked', 'skipped', 'untested'].map((result, index) => ({
@@ -167,6 +189,8 @@ describe('Manual runs presentation', () => {
     );
     expect(screen.getByRole('button', { name: /Run card/ })).toHaveAttribute('aria-current', 'true');
     expect(screen.getByText('In Progress')).toBeVisible();
+    expect(screen.getByText(/Started 1 Jan 2026, 09:05 by Unknown user/)).toBeVisible();
+    expect(screen.getByRole('button', { name: /Run card/ })).toHaveTextContent('1 Jan 2026, 09:05');
     const segments = (label: string) => Array.from(screen.getByLabelText(label).children, (child) => child.className);
     const card = segments('4 of 5 marked');
     expect(new Set(card).size).toBe(5);
@@ -205,6 +229,7 @@ describe('Manual runs presentation', () => {
         </WorkspaceProvider>,
       );
       expect(screen.getByRole('img', { name: label })).toBeVisible();
+      expect(screen.getByRole('button', { name: /Run card/ })).toHaveTextContent('1 Jan 2026, 09:05');
       expect(screen.getByRole('button', { name: /Run card/ })).toHaveAttribute('aria-current', 'true');
     },
   );

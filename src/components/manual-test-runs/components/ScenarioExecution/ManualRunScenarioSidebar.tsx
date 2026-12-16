@@ -5,6 +5,7 @@ import { Box, HStack, Text, VStack } from '@chakra-ui/react';
 import { LuFolder, LuLink } from 'react-icons/lu';
 import { Link } from 'react-router';
 
+import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 import { TagChips } from '@/components/test-scenarios/tags';
 import type { ActiveUserDirectoryEntry, ManualTestRunScenarioRead } from '@/redux/apis/generatedApi';
 import { PATHS } from '@/types/paths';
@@ -174,9 +175,13 @@ export function ManualRunScenarioSidebar({
                 </Text>
                 <Box minW={0}>
                   <Text>
-                    {resultLabels[entry.result]} · {new Date(entry.resultAt).toLocaleString()}
+                    {resultLabels[entry.result]} · {formatRecordTimestamp(entry.resultAt) ?? '—'}
                   </Text>
-                  {entry.resultBy?.name && <Text color="fg.muted">by {shortName(entry.resultBy.name)}</Text>}
+                  {entry.resultBy?.name && (
+                    <Text color="fg.muted" overflowWrap="anywhere">
+                      by {shortName(entry.resultBy.name)}
+                    </Text>
+                  )}
                 </Box>
               </HStack>
             ))}
