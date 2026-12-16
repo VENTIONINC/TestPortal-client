@@ -1,0 +1,63 @@
+src/__tests__/components/issues/card/issue-card.test.tsx
+  s_acc7bea0cd2882::t_6c1b828576e82f 46-82
+src/__tests__/components/manual-test-runs/ManualTestRunWorkspace.test.tsx
+  s_acc7bea0cd2882::t_eb3029324e0587 29-30,135,155-174,192-193,232
+src/__tests__/components/mcp-token/components/TokenReadyCard.test.tsx
+  s_acc7bea0cd2882::t_c3a08281e583dc 1-20
+src/__tests__/components/results/assign-issue-modal/AssignIssueModalManagement.test.tsx
+  s_acc7bea0cd2882::t_4c15479b8db337 21,167
+src/__tests__/components/results/components/ExecutionCard/results-execution-card.test.tsx
+  s_acc7bea0cd2882::t_c999fe9394bc60 1-65
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  s_acc7bea0cd2882::t_b868ac948d7f89 1057,1101
+src/__tests__/components/test-scenarios/TestScenarioDetailsView.test.tsx
+  s_acc7bea0cd2882::t_6fa329d7648b86 113-114,118-120
+src/__tests__/pages/ManualTestRuns/ManualTestRunScenarioPage.test.tsx
+  s_acc7bea0cd2882::t_b3374aab8e16ab 46-80
+src/__tests__/pages/UserSettings/UploadApiSettings.test.tsx
+  s_acc7bea0cd2882::t_e4ae310964a778 1-32
+src/__tests__/utils/formatRecordTimestamp.test.ts
+  s_acc7bea0cd2882::t_fc535350d85919 1-39
+src/components/issues/card/issue-card.tsx
+  s_acc7bea0cd2882::t_0678cb9ef7a975 9,44,52,57,60,65,68,84,102,147
+src/components/manual-test-runs/components/ManualRunHeader.tsx
+  s_acc7bea0cd2882::t_c3a73deeb56391 8,42,66,70,127,129
+src/components/manual-test-runs/components/ManualRunSidebar/ManualRunSidebarItem.tsx
+  s_acc7bea0cd2882::t_b943e824d734f0 6,20,51,73,99-100
+src/components/manual-test-runs/components/ScenarioExecution/ManualRunScenarioResults.tsx
+  s_acc7bea0cd2882::t_ca2ed024965aa6 9,50,160-161
+src/components/manual-test-runs/components/ScenarioExecution/ManualRunScenarioSidebar.tsx
+  s_acc7bea0cd2882::t_c118ee20116a07 8,178,180-184
+src/components/mcp-token/components/TokenReadyCard.tsx
+  s_acc7bea0cd2882::t_5b30b729debf25 8,50
+src/components/results/assign-issue-modal/AssignIssueModal.tsx
+  s_acc7bea0cd2882::t_944c056c522500 34,100
+src/components/results/components/ExecutionCard/results-execution-card.tsx
+  s_acc7bea0cd2882::t_0c936107c4ab2a 7,14,158,160
+src/components/test-scenarios/components/ScenarioUpdateTime.tsx
+  s_acc7bea0cd2882::t_87b65b73afc96a 4,7-8
+src/components/test-scenarios/components/TestScenarioDetailsView.tsx
+  s_acc7bea0cd2882::t_70d752c0f1a7bf 429,438
+src/components/test-scenarios/components/catalog/ScenarioSummaryCells.tsx
+  s_acc7bea0cd2882::t_f04cf0c2f8f459 7,24,52,143-146
+src/pages/UserSettings/UploadApiSettings.tsx
+  s_acc7bea0cd2882::t_2a5dee9a684bf6 7,112,118
+src/utils/formatRecordTimestamp.ts
+  s_acc7bea0cd2882::t_8ae69cad037983 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6ac6375cb560b7c70cf043ddea9094ef169383d1",
+  "prompts": {},
+  "sessions": {
+    "s_acc7bea0cd2882": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27f3d-3735-7453-95b3-8f7a60a8d970",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
