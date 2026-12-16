@@ -5,6 +5,7 @@ import { memo, useCallback } from 'react';
 import { Box, Text, Button, VStack, Input } from '@chakra-ui/react';
 import { LuCopy } from 'react-icons/lu';
 
+import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 import { InputGroup } from '@/components/ui';
 
 import { handleCopyToken } from '../utils';
@@ -46,7 +47,7 @@ export const TokenReadyCard = memo(function TokenReadyCard({ mcpToken, tokenExpi
       {tokenExpiresAt && (
         <Box>
           <Text fontSize="sm" color="text.muted">
-            <strong>Expires:</strong> {new Date(tokenExpiresAt).toLocaleString()}
+            <strong>Expires:</strong> {formatRecordTimestamp(tokenExpiresAt)}
           </Text>
         </Box>
       )}

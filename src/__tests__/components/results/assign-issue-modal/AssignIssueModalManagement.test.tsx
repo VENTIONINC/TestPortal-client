@@ -18,7 +18,7 @@ const mocks = vi.hoisted(() => ({
       generatedTestCase: null,
       location: 'checkout.spec.ts:1',
     },
-    result: { id: 'result-1', attempt: 1, startTime: '2026-10-01T12:00:00Z', duration: 20 },
+    result: { id: 'result-1', attempt: 1, startTime: new Date(2026, 9, 1, 12, 0, 35).toISOString(), duration: 20 },
     assignments: { confirmed: null, suggestions: [] },
   },
   scenario: {
@@ -164,6 +164,7 @@ describe('AssignIssueModal scenario management', () => {
       </ChakraProvider>,
     );
 
+    expect(screen.getByText(/Attempt #1 · Started 1 Oct 2026, 12:00 · Duration 00m 00s/)).toBeVisible();
     const issueName = screen.getByRole('textbox', { name: 'Issue name' });
     const description = screen.getByRole('textbox', { name: 'Description' });
     await user.clear(issueName);

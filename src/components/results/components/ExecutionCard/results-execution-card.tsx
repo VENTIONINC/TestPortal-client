@@ -4,13 +4,14 @@
 import { memo } from 'react';
 import { Box, Flex, HStack, Text, VStack } from '@chakra-ui/react';
 
+import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 import { Checkbox, ClipboardCopyText, ContextMenuButton, Tooltip, StatusIcon } from '@/components/ui';
 import { InlineIssue } from '@/components/issues';
 import { useResultAnalysisDialog } from '@/components/ui/components/Dialogs';
 import { useAssignIssueModalDialog } from '@/components/results/assign-issue-modal';
 import { useResultsSelection } from '@/contexts/results-selection';
 import { getAnalysisCategoryStyle, getConfidenceLabel } from '@/utils';
-import { toDuration, toStartTime } from '@/utils/date-time.converter';
+import { toDuration } from '@/utils/date-time.converter';
 import { BulkActions } from '@/components/BulkActions';
 
 import { ResultsExecutionCardProps } from './types';
@@ -154,9 +155,9 @@ export const ResultsExecutionCard = memo(
                 )}
 
                 <Tooltip content="Start Time">
-                  <Box w={{ base: 'auto', md: '90px' }} flexShrink={0}>
+                  <Box flexShrink={0}>
                     <Text textStyle="sm" whiteSpace="nowrap">
-                      {toStartTime(startTime)}
+                      {formatRecordTimestamp(startTime) ?? '—'}
                     </Text>
                   </Box>
                 </Tooltip>

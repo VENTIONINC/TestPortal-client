@@ -4,9 +4,9 @@
 import { memo, useMemo, useState, useEffect } from 'react';
 import { HStack, Text, Flex, Card, Box, IconButton, Tag, VStack } from '@chakra-ui/react';
 import { LuPencil, LuDot } from 'react-icons/lu';
-import dayjs from 'dayjs';
 import { useIntersectionObserver } from 'usehooks-ts';
 
+import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 import { IssueTimeDiscributionChart } from '@/components/ui/components/Charts';
 import { Wrap, Skeleton, Tooltip } from '@/components/ui';
 import { useFilterContext } from '@/contexts/FilterContext';
@@ -41,7 +41,7 @@ export const IssueCard = memo(({ issue }: IssueCardProps) => {
         flexDirection="column"
         gap={2}
       >
-        <Box as="li" display="flex" justifyContent="space-between" alignItems="center" gap={2}>
+        <Box as="li" display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center" gap={2}>
           <Text as="span" fontWeight={500} color="text.secondary">
             Occurrence count
           </Text>
@@ -49,23 +49,23 @@ export const IssueCard = memo(({ issue }: IssueCardProps) => {
             {occurrenceCount}
           </Text>
         </Box>
-        <Box as="li" display="flex" justifyContent="space-between" alignItems="center" gap={2}>
+        <Box as="li" display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center" gap={2}>
           <Text as="span" fontWeight={500} color="text.secondary">
             First seen
           </Text>
           <Text as="span" fontWeight={400} color="text.main">
-            {formatOccurrence(firstOccurrence)}
+            {formatRecordTimestamp(firstOccurrence) ?? 'N/A'}
           </Text>
         </Box>
-        <Box as="li" display="flex" justifyContent="space-between" alignItems="center" gap={2}>
+        <Box as="li" display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center" gap={2}>
           <Text as="span" fontWeight={500} color="text.secondary">
             Last seen
           </Text>
           <Text as="span" fontWeight={400} color="text.main">
-            {formatOccurrence(lastOccurrence)}
+            {formatRecordTimestamp(lastOccurrence) ?? 'N/A'}
           </Text>
         </Box>
-        <Box as="li" display="flex" justifyContent="space-between" alignItems="center" gap={2}>
+        <Box as="li" display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center" gap={2}>
           <Text as="span" fontWeight={500} color="text.secondary">
             Impacted tests
           </Text>
@@ -81,7 +81,7 @@ export const IssueCard = memo(({ issue }: IssueCardProps) => {
   return (
     <Card.Root w="100%" minW={0} bg="bg.section">
       <Card.Header p="2px 8px 7px 7px">
-        <HStack align="stretch" w="100%" minH="37px" alignItems="center" justifyContent="space-between">
+        <HStack wrap="wrap" align="stretch" w="100%" minH="37px" alignItems="center" justifyContent="space-between">
           <Flex>
             <Text fontWeight={600} color="text.main" pr={2}>
               {issue.name}
@@ -99,7 +99,7 @@ export const IssueCard = memo(({ issue }: IssueCardProps) => {
               <LuPencil size={16} />
             </IconButton>
           </Flex>
-          <Flex align="center">
+          <Flex align="center" wrap="wrap">
             <Tooltip
               content={
                 <VStack align="stretch" gap={1} minW="150px">
@@ -144,7 +144,7 @@ export const IssueCard = memo(({ issue }: IssueCardProps) => {
 
             <LuDot size={16} color="text.secondary" />
             <Text fontSize="xs" color="text.secondary">
-              Created on: {dayjs(issue.createdAt).format('MMM D, YYYY')}
+              Created on: {formatRecordTimestamp(issue.createdAt) ?? 'N/A'}
             </Text>
           </Flex>
         </HStack>
@@ -198,14 +198,3 @@ const IssueChartWrapper = memo(({ issue, color }: { issue: IssueWithStats; color
     </Box>
   );
 });
-
-const formatOccurrence = (date: string | null) => {
-  if (!date) return 'N/A';
-
-  const parsed = dayjs(date);
-
-  if (parsed.isSame(dayjs(), 'day')) return 'Today';
-  if (parsed.isSame(dayjs().subtract(1, 'day'), 'day')) return 'Yesterday';
-
-  return parsed.format('MMM D');
-};

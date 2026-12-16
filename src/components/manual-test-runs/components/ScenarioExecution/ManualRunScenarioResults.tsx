@@ -6,6 +6,7 @@ import { FiCheck, FiCheckCircle, FiFlag, FiInfo, FiRotateCcw } from 'react-icons
 import { LuArrowRight, LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 import { Link } from 'react-router';
 
+import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 import type { ManualTestRunRead, ManualTestRunScenarioResult } from '@/redux/apis/generatedApi';
 
 import { RESULTS, resultLabels } from '../manualRunResults';
@@ -46,6 +47,7 @@ export function ManualRunScenarioResults({
   onNavigate,
   onComplete,
 }: ManualRunScenarioResultsProps) {
+  const completedAt = formatRecordTimestamp(run.completedAt);
   return (
     <>
       <HStack wrap="wrap" gap={2}>
@@ -155,8 +157,8 @@ export function ManualRunScenarioResults({
           fontSize="sm"
         >
           <Box as={FiCheckCircle} boxSize="14px" flexShrink={0} mt="3px" aria-hidden="true" />
-          <Text>
-            Run completed{run.completedAt ? ` on ${new Date(run.completedAt).toLocaleDateString()}` : ''}
+          <Text overflowWrap="anywhere">
+            Run completed{completedAt && ` on ${completedAt}`}
             {run.completedBy?.name ? ` by ${run.completedBy.name}` : ''}. The results are locked. Reopen the run to
             change them.{' '}
             <Link to={runPath} style={{ fontWeight: 600, textDecoration: 'underline' }}>
