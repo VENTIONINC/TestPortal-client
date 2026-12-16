@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it, vi } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 
 import { ChakraProvider } from '@/components/ui';
 import { ManageScenariosDialog } from '@/components/manual-test-runs/components/ManageScenariosDialog/ManageScenariosDialog';
@@ -24,6 +24,17 @@ const suitesData = [
 ];
 const loadScenarios = vi.fn();
 const saveDetails = vi.fn();
+
+beforeEach(() => {
+  // user-event installs a getter; Chakra's focus tracker also wraps this method.
+  userEvent.setup();
+  Object.defineProperty(HTMLElement.prototype, 'focus', {
+    configurable: true,
+    writable: true,
+    value: HTMLElement.prototype.focus,
+  });
+});
+
 vi.mock('@/redux/apis/generatedApi', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/redux/apis/generatedApi')>()),
   useGetApiV2TestScenariosQuery: () => ({ currentData: scenariosData }),

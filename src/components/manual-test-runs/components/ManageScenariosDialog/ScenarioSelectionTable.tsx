@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { Box, HStack, Table, Text } from '@chakra-ui/react';
 
+import { Tooltip } from '@/components/ui/tooltip';
 import type { ManualTestRunScenarioResult, TestScenarioSummary } from '@/redux/apis/generatedApi';
 
 const resultColors: Record<ManualTestRunScenarioResult, { bg: string; color: string }> = {
@@ -28,6 +29,7 @@ interface ScenarioSelectionTableProps {
   existing: ExistingRunScenario[];
   fetching: boolean;
   disabled?: boolean;
+  pickerMode: boolean;
   onToggleScenario: (id: string) => void;
   onTogglePage: (allSelected: boolean) => void;
 }
@@ -38,10 +40,15 @@ export const ScenarioSelectionTable = ({
   existing,
   fetching,
   disabled,
+  pickerMode,
   onToggleScenario,
   onTogglePage,
 }: ScenarioSelectionTableProps) => {
   const allSelected = rows.length > 0 && rows.every((row) => ids.includes(row.id));
+  const showResults = !pickerMode || existing.length > 0;
+  const columnCount = showResults ? 6 : 5;
+  const longestKey = Math.max(0, ...rows.map((row) => row.scenarioKey.length));
+  const whiteSpace = pickerMode ? 'nowrap' : undefined;
   return (
     <Box
       borderWidth="1px"
@@ -52,10 +59,18 @@ export const ScenarioSelectionTable = ({
       minH={0}
       aria-busy={fetching}
     >
-      <Table.Root size="sm" minW="620px">
+      <Table.Root size="sm" minW="620px" tableLayout="fixed">
+        <colgroup>
+          <col style={{ width: '2rem' }} />
+          <col style={{ width: `max(4.5rem, ${1 + longestKey * 0.325}rem)` }} />
+          <col />
+          <col style={{ width: '8.5rem' }} />
+          {showResults && <col style={{ width: '5.5rem' }} />}
+          <col style={{ width: '5rem' }} />
+        </colgroup>
         <Table.Header>
           <Table.Row bg="bg.subtle">
-            <Table.ColumnHeader colSpan={6}>
+            <Table.ColumnHeader colSpan={columnCount}>
               <HStack>
                 <input
                   type="checkbox"
@@ -91,26 +106,46 @@ export const ScenarioSelectionTable = ({
                     onChange={() => onToggleScenario(row.id)}
                   />
                 </Table.Cell>
-                <Table.Cell color="fg.muted">{row.scenarioKey}</Table.Cell>
-                <Table.Cell fontWeight="medium">{row.title}</Table.Cell>
-                <Table.Cell color="fg.muted">{row.folderName ?? 'Unfiled'}</Table.Cell>
-                <Table.Cell>
-                  {result && (
-                    <Text
-                      as="span"
-                      display="inline-block"
-                      borderRadius="full"
-                      px={2}
-                      py="1px"
-                      fontSize="xs"
-                      bg={resultColors[result].bg}
-                      color={resultColors[result].color}
-                    >
-                      {result[0].toUpperCase() + result.slice(1)}
+                <Table.Cell color="fg.muted" whiteSpace={whiteSpace}>
+                  {row.scenarioKey}
+                </Table.Cell>
+                <Table.Cell fontWeight="medium">
+                  <Tooltip content={row.title} openDelay={300} positioning={{ placement: 'top-start' }}>
+                    <Text truncate tabIndex={0}>
+                      {row.title}
                     </Text>
+                  </Tooltip>
+                </Table.Cell>
+                <Table.Cell color="fg.muted">
+                  {row.folderName ? (
+                    <Tooltip content={row.folderName} openDelay={300}>
+                      <Text truncate tabIndex={0}>
+                        {row.folderName}
+                      </Text>
+                    </Tooltip>
+                  ) : (
+                    'Unfiled'
                   )}
                 </Table.Cell>
-                <Table.Cell>
+                {showResults && (
+                  <Table.Cell whiteSpace={whiteSpace}>
+                    {result && (
+                      <Text
+                        as="span"
+                        display="inline-block"
+                        borderRadius="full"
+                        px={2}
+                        py="1px"
+                        fontSize="xs"
+                        bg={resultColors[result].bg}
+                        color={resultColors[result].color}
+                      >
+                        {result[0].toUpperCase() + result.slice(1)}
+                      </Text>
+                    )}
+                  </Table.Cell>
+                )}
+                <Table.Cell whiteSpace={whiteSpace}>
                   {row.priority && (
                     <Text
                       as="span"
@@ -131,7 +166,7 @@ export const ScenarioSelectionTable = ({
           })}
           {!rows.length && (
             <Table.Row>
-              <Table.Cell colSpan={6}>No scenarios match these filters.</Table.Cell>
+              <Table.Cell colSpan={columnCount}>No scenarios match these filters.</Table.Cell>
             </Table.Row>
           )}
         </Table.Body>

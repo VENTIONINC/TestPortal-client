@@ -158,6 +158,7 @@ export const ScenarioSelectionDialog = ({
                 existing={existing}
                 fetching={isFetching}
                 disabled={saving}
+                pickerMode={pickerMode}
                 onToggleScenario={toggleScenario}
                 onTogglePage={(allSelected) => togglePage(rows, allSelected)}
               />
