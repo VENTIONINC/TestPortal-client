@@ -8,18 +8,10 @@ import { FiCheck, FiSkipForward, FiSlash, FiX } from 'react-icons/fi';
 
 import { TagChips } from '@/components/test-scenarios/tags';
 import type { ManualTestRunScenarioRead, ManualTestRunScenarioResult } from '@/redux/apis/generatedApi';
-import { green_100, grey_2100, grey_skipped, orange_300, red_100, yellow_100 } from '@/theme/colors/palette';
 
 import { MANUAL_RUN_RESULT } from '../constants';
 import { AssigneePicker } from './AssigneePicker';
-import { RESULTS, resultExplanations, resultLabels } from './manualRunResults';
-
-const resultPalettes = {
-  passed: 'green',
-  failed: 'red',
-  blocked: 'orange',
-  skipped: 'gray',
-} as const;
+import { RESULTS, resultColors, resultExplanations, resultLabels } from './manualRunResults';
 
 const resultIcons = {
   passed: FiCheck,
@@ -27,11 +19,6 @@ const resultIcons = {
   blocked: FiSlash,
   skipped: FiSkipForward,
 } as const;
-
-const selectedResultColors: Partial<Record<(typeof RESULTS)[number], string>> = {
-  [MANUAL_RUN_RESULT.BLOCKED]: orange_300,
-  [MANUAL_RUN_RESULT.SKIPPED]: grey_2100,
-};
 
 const INSTRUCTION_FIELDS = [
   ['Details', 'details'],
@@ -161,25 +148,17 @@ export const ManualRunScenarioTable = ({
                 onDrop={(event) => handleDrop(scenario.id, event)}
                 onDragEnd={handleDragEnd}
                 onKeyDown={(event) => onScenarioKeyDown(scenario, event)}
+                className="group"
+                color="text.main"
+                bg={isRowSelected ? 'bg.active' : resultColors[scenario.result].row}
                 _hover={
-                  scenario.result === MANUAL_RUN_RESULT.UNTESTED && !isRowSelected ? { bg: 'bg.subtle' } : undefined
+                  scenario.result === MANUAL_RUN_RESULT.UNTESTED && !isRowSelected ? { bg: 'bg.hover' } : undefined
                 }
-                bg={
-                  isRowSelected
-                    ? 'blue.subtle'
-                    : scenario.result === MANUAL_RUN_RESULT.PASSED
-                      ? green_100
-                      : scenario.result === MANUAL_RUN_RESULT.FAILED
-                        ? red_100
-                        : scenario.result === MANUAL_RUN_RESULT.BLOCKED
-                          ? yellow_100
-                          : scenario.result === MANUAL_RUN_RESULT.SKIPPED
-                            ? grey_skipped
-                            : undefined
-                }
+                _focusVisible={{ outline: '2px solid', outlineColor: 'text.main', outlineOffset: '-2px' }}
               >
                 <Table.Cell
-                  color="fg.muted"
+                  color="text.secondary"
+                  _groupHover={{ color: 'text.main' }}
                   cursor={completed ? 'default' : 'grab'}
                   aria-label={`Drag ${scenario.title} to reorder`}
                   title="Drag to reorder"
@@ -201,10 +180,7 @@ export const ManualRunScenarioTable = ({
                     {RESULTS.map((result) => {
                       const ResultIcon = resultIcons[result];
                       const isSelected = scenario.result === result;
-                      const selectedColor = selectedResultColors[result];
-                      const background = isSelected ? selectedColor : 'bg.panel';
-                      const borderColor = isSelected ? selectedColor : 'border.main';
-                      const hoverStyle = isSelected && selectedColor ? { bg: selectedColor } : undefined;
+                      const { fill, icon } = resultColors[result];
 
                       return (
                         <Button
@@ -219,11 +195,21 @@ export const ManualRunScenarioTable = ({
                           justifyContent="center"
                           fontSize="18px"
                           lineHeight="1"
-                          colorPalette={resultPalettes[result]}
                           variant={isSelected ? 'solid' : 'outline'}
-                          bg={background}
-                          borderColor={borderColor}
-                          _hover={hoverStyle}
+                          bg={isSelected ? fill : 'bg.panel'}
+                          color={isSelected ? icon : 'text.main'}
+                          borderColor={isSelected ? fill : 'border.main'}
+                          _hover={{
+                            bg: isSelected ? fill : 'bg.hover',
+                            '&:not(:focus-visible)': { outline: '1px solid', outlineColor: 'text.main' },
+                          }}
+                          _focusVisible={{
+                            outline: '2px solid',
+                            outlineColor: 'text.main',
+                            outlineOffset: '2px',
+                            boxShadow: '0 0 0 2px {colors.bg.panel}',
+                          }}
+                          _disabled={{ opacity: 1, cursor: 'not-allowed' }}
                           aria-label={`${scenario.title}: mark ${resultLabels[result]}`}
                           aria-pressed={isSelected}
                           title={`${resultLabels[result]} (${result[0].toUpperCase()}). ${resultExplanations[result]} ${isSelected ? 'Select again to reset this scenario to Untested.' : `Select to mark this scenario ${resultLabels[result]}.`}`}
@@ -292,11 +278,15 @@ export const ManualRunScenarioTable = ({
                                 <Text>
                                   {index + 1}. {step.action}
                                 </Text>
-                                <Text color="fg.muted">Expected: {step.expectedResult || 'Not specified'}</Text>
+                                <Text color="text.secondary" _groupHover={{ color: 'text.main' }}>
+                                  Expected: {step.expectedResult || 'Not specified'}
+                                </Text>
                               </Box>
                             ))
                         ) : (
-                          <Text color="fg.muted">No steps captured.</Text>
+                          <Text color="text.secondary" _groupHover={{ color: 'text.main' }}>
+                            No steps captured.
+                          </Text>
                         )}
                       </Box>
                     )}

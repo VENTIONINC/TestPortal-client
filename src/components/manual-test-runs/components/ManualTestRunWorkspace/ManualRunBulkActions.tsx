@@ -6,20 +6,12 @@ import { FiX } from 'react-icons/fi';
 
 import { Tooltip } from '@/components/ui';
 import type { ManualTestRunScenarioResult } from '@/redux/apis/generatedApi';
-import { orange_300 } from '@/theme/colors/palette';
 
 import { MANUAL_RUN_RESULT } from '../../constants';
 import { BulkAssigneePicker } from '../BulkAssigneePicker';
-import { RESULTS, resultExplanations, resultLabels } from '../manualRunResults';
+import { RESULTS, resultColors, resultExplanations, resultLabels } from '../manualRunResults';
 
 type MarkedResult = (typeof RESULTS)[number];
-
-const resultColors: Record<MarkedResult, string> = {
-  [MANUAL_RUN_RESULT.PASSED]: 'green.500',
-  [MANUAL_RUN_RESULT.FAILED]: 'red.500',
-  [MANUAL_RUN_RESULT.BLOCKED]: orange_300,
-  [MANUAL_RUN_RESULT.SKIPPED]: 'gray.400',
-};
 
 interface ManualRunBulkActionsProps {
   selectedCount: number;
@@ -61,7 +53,7 @@ export const ManualRunBulkActions = ({
       label,
       tooltip: `${resultExplanations[result]} ${action}`,
       ariaLabel: willReset ? 'Reset selected scenarios to Untested' : `Mark selected ${label}`,
-      color: resultColors[result],
+      color: resultColors[result].fill,
     };
   });
 
