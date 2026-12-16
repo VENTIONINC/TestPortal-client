@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import type { RefObject } from 'react';
-import { Badge, Box, Button, Flex, Heading, HStack, IconButton, Menu, Portal, Text } from '@chakra-ui/react';
+import { Badge, Box, Button, Heading, HStack, IconButton, Menu, Portal, Text } from '@chakra-ui/react';
 import { FiCheckCircle, FiEdit, FiFlag, FiInfo, FiMoreHorizontal, FiRotateCcw, FiTrash2 } from 'react-icons/fi';
 
 import type { ManualTestRunRead, ManualTestRunScenarioResult } from '@/redux/apis/generatedApi';
-import { orange_300 } from '@/theme/colors/palette';
 
 import { MANUAL_RUN_RESULT } from '../constants';
+import { ManualRunProgress } from './ManualRunProgress';
 import { resultLabels } from './manualRunResults';
 
 const dateLabel = (date?: string | null) => (date ? new Date(date).toLocaleString() : '—');
@@ -50,8 +50,8 @@ export const ManualRunHeader = ({
             </Heading>
             <Badge
               colorPalette={completed ? 'green' : 'blue'}
-              bg={completed ? 'green.subtle' : 'blue.subtle'}
-              color={completed ? 'green.fg' : undefined}
+              bg={completed ? 'status.success.bg' : 'status.info.bg'}
+              color="text.main"
               borderWidth="0"
               borderRadius="full"
               px={3}
@@ -170,20 +170,7 @@ export const ManualRunHeader = ({
           </Text>
         ))}
       </Box>
-      <Flex
-        role="img"
-        aria-label={`Run progress: ${marked} of ${run.scenarios.length} marked`}
-        h="1.5"
-        borderRadius="full"
-        overflow="hidden"
-        bg="bg.subtle"
-      >
-        {counts.passed > 0 && <Box flex={counts.passed} bg="green.500" />}
-        {counts.failed > 0 && <Box flex={counts.failed} bg="red.500" />}
-        {counts.blocked > 0 && <Box flex={counts.blocked} bg={orange_300} />}
-        {counts.skipped > 0 && <Box flex={counts.skipped} bg="gray.500" />}
-        {counts.untested > 0 && <Box flex={counts.untested} bg="gray.200" />}
-      </Flex>
+      <ManualRunProgress counts={counts} label={`Run progress: ${marked} of ${run.scenarios.length} marked`} />
     </>
   );
 };

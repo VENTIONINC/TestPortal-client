@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import type { ManualTestRunScenarioResult } from '@/redux/apis/generatedApi';
+import { orange_300 } from '@/theme/colors/palette';
 
 import { MANUAL_RUN_RESULT } from '../constants';
 
@@ -11,6 +12,15 @@ export const RESULTS = [
   MANUAL_RUN_RESULT.BLOCKED,
   MANUAL_RUN_RESULT.SKIPPED,
 ] as const;
+
+export const resultColors = {
+  passed: { fill: 'green.500', row: 'status.success.bg', icon: 'black' },
+  failed: { fill: 'red.500', row: 'status.error.bg', icon: 'black' },
+  blocked: { fill: orange_300, row: 'status.attention.bg', icon: 'white' },
+  skipped: { fill: 'gray.500', row: 'status.neutral.bg', icon: 'white' },
+  untested: { fill: 'gray.200', row: undefined },
+} satisfies Record<ManualTestRunScenarioResult, { fill: string; row?: string; icon?: string }>;
+
 export const resultLabels: Record<ManualTestRunScenarioResult, string> = {
   untested: 'Untested',
   passed: 'Passed',

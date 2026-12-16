@@ -1,12 +1,13 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
-import { Box, Button, Flex, HStack, Text, VStack } from '@chakra-ui/react';
+import { Box, Button, HStack, Text, VStack } from '@chakra-ui/react';
 
 import type { ManualTestRunSummary } from '@/redux/apis/generatedApi';
-import { orange_300 } from '@/theme/colors/palette';
 
 import { MANUAL_RUN_STATUS } from '../../constants';
+import { ManualRunProgress } from '../ManualRunProgress';
+import { resultColors } from '../manualRunResults';
 
 interface ManualRunSidebarItemProps {
   item: ManualTestRunSummary;
@@ -16,6 +17,15 @@ interface ManualRunSidebarItemProps {
 
 export const ManualRunSidebarItem = ({ item, selected, onSelectRun }: ManualRunSidebarItemProps) => {
   const markedCount = item.scenarioCount - item.untestedCount;
+  const cardProps = {
+    'aria-current': selected,
+    className: 'group',
+    color: 'text.main',
+    bg: selected ? 'bg.active' : 'transparent',
+    _hover: { bg: selected ? 'bg.active' : 'bg.activeSecondary', color: 'text.main' },
+    _focusVisible: { outline: '2px solid', outlineColor: 'text.main', outlineOffset: '1px' },
+  } as const;
+
   if (item.status === MANUAL_RUN_STATUS.COMPLETED) {
     const resultLabel =
       item.failedCount > 0
@@ -24,11 +34,15 @@ export const ManualRunSidebarItem = ({ item, selected, onSelectRun }: ManualRunS
           ? 'Blocked or skipped'
           : 'Passed';
     const resultColor =
-      resultLabel === 'Failed' ? 'red.500' : resultLabel === 'Blocked or skipped' ? orange_300 : 'green.500';
+      resultLabel === 'Failed'
+        ? resultColors.failed.fill
+        : resultLabel === 'Blocked or skipped'
+          ? resultColors.blocked.fill
+          : resultColors.passed.fill;
     return (
       <Button
         variant="ghost"
-        bg={selected ? 'blue.50' : undefined}
+        {...cardProps}
         h="auto"
         minH="0"
         w="full"
@@ -52,7 +66,7 @@ export const ManualRunSidebarItem = ({ item, selected, onSelectRun }: ManualRunS
             <Text fontSize="sm" fontWeight="medium" truncate title={item.title}>
               {item.title}
             </Text>
-            <Text fontSize="xs" color="fg.muted">
+            <Text fontSize="xs" color="text.secondary" _groupHover={{ color: 'text.main' }}>
               {item.passedCount}/{item.scenarioCount} passed
             </Text>
           </VStack>
@@ -62,9 +76,8 @@ export const ManualRunSidebarItem = ({ item, selected, onSelectRun }: ManualRunS
   }
   return (
     <Button
-      variant={selected ? 'subtle' : 'ghost'}
-      colorPalette={selected ? 'blue' : undefined}
-      bg={selected ? 'blue.50' : undefined}
+      variant="ghost"
+      {...cardProps}
       textAlign="left"
       justifyContent="flex-start"
       h="auto"
@@ -78,26 +91,23 @@ export const ManualRunSidebarItem = ({ item, selected, onSelectRun }: ManualRunS
         <Text fontSize="sm" fontWeight="medium" lineClamp={1} title={item.title}>
           {item.title}
         </Text>
-        <Text fontSize="xs" color="fg.muted">
+        <Text fontSize="xs" color="text.secondary" _groupHover={{ color: 'text.main' }}>
           {new Date(item.completedAt ?? item.startedAt).toLocaleDateString(undefined, {
             month: 'short',
             day: 'numeric',
           })}{' '}
           · {markedCount}/{item.scenarioCount} marked
         </Text>
-        <Flex
-          h="1.5"
-          borderRadius="full"
-          overflow="hidden"
-          bg="bg.subtle"
-          aria-label={`${markedCount} of ${item.scenarioCount} marked`}
-        >
-          {item.passedCount > 0 && <Box flex={item.passedCount} bg="green.500" />}
-          {item.failedCount > 0 && <Box flex={item.failedCount} bg="red.500" />}
-          {item.blockedCount > 0 && <Box flex={item.blockedCount} bg={orange_300} />}
-          {item.skippedCount > 0 && <Box flex={item.skippedCount} bg="gray.500" />}
-          {item.untestedCount > 0 && <Box flex={item.untestedCount} bg="gray.200" />}
-        </Flex>
+        <ManualRunProgress
+          label={`${markedCount} of ${item.scenarioCount} marked`}
+          counts={{
+            passed: item.passedCount,
+            failed: item.failedCount,
+            blocked: item.blockedCount,
+            skipped: item.skippedCount,
+            untested: item.untestedCount,
+          }}
+        />
       </VStack>
     </Button>
   );

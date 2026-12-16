@@ -6,37 +6,41 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { Provider } from 'react-redux';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ManualRunSidebarItem } from '@/components/manual-test-runs/components/ManualRunSidebar/ManualRunSidebarItem';
 import { ManualTestRunWorkspace } from '@/components/manual-test-runs/components/ManualTestRunWorkspace';
 import { unlockRunRecovery } from '@/components/manual-test-runs/recoveryLock';
 import { ChakraProvider, DialogPortal } from '@/components/ui';
 import dialogReducer from '@/redux/slices/dialog';
 
-const { refetch, detailState, complete, deleteRun, saveDetails, loadScenarios, bulk, run } = vi.hoisted(() => ({
-  refetch: vi.fn(),
-  detailState: { error: undefined as { status: number } | undefined },
-  complete: vi.fn(),
-  deleteRun: vi.fn(),
-  saveDetails: vi.fn(),
-  loadScenarios: vi.fn(),
-  bulk: vi.fn(),
-  run: {
-    id: 'r',
-    projectId: 'p',
-    title: 'Run',
-    status: 'in_progress',
-    scenarios: [] as Array<{
-      id: string;
-      title: string;
-      sourceScenarioId?: string;
-      sourceScenarioKey: string;
-      result: string;
-      folderPath: string | null;
-      assigneeId: string | null;
-      tags?: { id: string; name: string; description: string }[];
-    }>,
-    environmentProperties: [],
-  },
-}));
+const { setResult, refetch, detailState, complete, deleteRun, saveDetails, loadScenarios, bulk, run } = vi.hoisted(
+  () => ({
+    setResult: vi.fn(),
+    refetch: vi.fn(),
+    detailState: { error: undefined as { status: number } | undefined },
+    complete: vi.fn(),
+    deleteRun: vi.fn(),
+    saveDetails: vi.fn(),
+    loadScenarios: vi.fn(),
+    bulk: vi.fn(),
+    run: {
+      id: 'r',
+      projectId: 'p',
+      title: 'Run',
+      status: 'in_progress',
+      scenarios: [] as Array<{
+        id: string;
+        title: string;
+        sourceScenarioId?: string;
+        sourceScenarioKey: string;
+        result: string;
+        folderPath: string | null;
+        assigneeId: string | null;
+        tags?: { id: string; name: string; description: string }[];
+      }>,
+      environmentProperties: [],
+    },
+  }),
+);
 vi.mock('react-router', () => ({
   useNavigate: () => vi.fn(),
   Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
@@ -50,7 +54,7 @@ vi.mock('@/redux/apis/extendedApi', () => ({
   usePostApiV2ManualTestRunsByRunIdReopenMutation: () => [vi.fn()],
   usePostApiV2ManualTestRunsByRunIdScenariosBulkMutation: () => [bulk],
   usePatchApiV2ManualTestRunsByRunIdScenariosAndScenarioIdAssigneeMutation: () => [vi.fn()],
-  usePutApiV2ManualTestRunsByRunIdScenariosAndScenarioIdResultMutation: () => [vi.fn()],
+  usePutApiV2ManualTestRunsByRunIdScenariosAndScenarioIdResultMutation: () => [setResult],
   usePutApiV2ManualTestRunsByRunIdScenariosOrderMutation: () => [vi.fn()],
 }));
 vi.mock('@/redux/apis/generatedApi', () => ({
@@ -116,6 +120,94 @@ beforeEach(() => {
   deleteRun.mockReset();
   saveDetails.mockReset();
   loadScenarios.mockReturnValue({ unwrap: () => Promise.resolve({ totalPages: 1, scenarios: [] }) });
+});
+
+describe('Manual runs presentation', () => {
+  const item = {
+    id: 'r',
+    projectId: 'p',
+    title: 'Run card',
+    status: 'in_progress' as const,
+    executedById: null,
+    executedBy: null,
+    startedAt: '2026-01-01',
+    updatedAt: '2026-01-01',
+    completedAt: null,
+    completedDay: null,
+    hasBeenReopened: false,
+    environmentProperties: [],
+    browser: null,
+    operatingSystem: null,
+    device: null,
+    apiEnvironment: null,
+    build: null,
+    deployment: null,
+    scenarioCount: 5,
+    passedCount: 1,
+    failedCount: 1,
+    blockedCount: 1,
+    skippedCount: 1,
+    untestedCount: 1,
+  };
+
+  it('shows matching segments and preserves the marked result during selection and keyboard reset', async () => {
+    setUntestedScenario();
+    run.scenarios = ['passed', 'failed', 'blocked', 'skipped', 'untested'].map((result, index) => ({
+      ...run.scenarios[0],
+      id: String(index),
+      title: result,
+      result,
+    }));
+    setResult.mockReturnValue({ unwrap: () => Promise.resolve(run) });
+    render(
+      <WorkspaceProvider>
+        <ManualRunSidebarItem item={item} selected onSelectRun={vi.fn()} />
+        <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={() => {}} />
+      </WorkspaceProvider>,
+    );
+    expect(screen.getByRole('button', { name: /Run card/ })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByText('In Progress')).toBeVisible();
+    const segments = (label: string) => Array.from(screen.getByLabelText(label).children, (child) => child.className);
+    const card = segments('4 of 5 marked');
+    expect(new Set(card).size).toBe(5);
+    expect(segments('Run progress: 4 of 5 marked')).toEqual(card);
+    fireEvent.click(screen.getByLabelText('Select passed'));
+    const passed = screen.getByLabelText('passed: mark Passed');
+    expect(passed).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByLabelText('Reset selected scenarios to Untested')).toBeVisible();
+    fireEvent.keyDown(passed.closest('tr')!, { key: 'p' });
+    await waitFor(() => expect(screen.getByLabelText('Select failed').closest('tr')).toHaveFocus());
+    expect(setResult).toHaveBeenCalledWith(
+      expect.objectContaining({ manualTestRunScenarioResultRequest: { result: 'untested' } }),
+    );
+  });
+
+  it.each([
+    [1, 1, 1, 'Failed'],
+    [0, 1, 1, 'Blocked or skipped'],
+    [0, 0, 1, 'Blocked or skipped'],
+    [0, 0, 0, 'Passed'],
+  ] as const)(
+    'keeps completed outcome precedence for %i failures, %i blocked, %i skipped',
+    (failedCount, blockedCount, skippedCount, label) => {
+      const completed = {
+        ...item,
+        status: 'completed' as const,
+        failedCount,
+        blockedCount,
+        skippedCount,
+        untestedCount: 0,
+        passedCount: 5 - failedCount - blockedCount - skippedCount,
+      };
+      render(
+        <WorkspaceProvider>
+          <ManualRunSidebarItem item={completed} selected onSelectRun={vi.fn()} />
+        </WorkspaceProvider>,
+      );
+      expect(screen.getByRole('img', { name: label })).toBeVisible();
+      expect(screen.getByRole('button', { name: /Run card/ })).toHaveAttribute('aria-current', 'true');
+    },
+  );
 });
 
 describe('manual run recovery', () => {
@@ -499,6 +591,9 @@ describe('manual run selection behavior', () => {
         <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={() => {}} />
       </WorkspaceProvider>,
     );
+    expect(screen.getByText('Completed')).toBeVisible();
+    expect(screen.getByLabelText('Match 0: mark Failed')).toBeDisabled();
+    expect(screen.getByLabelText('Match 0: mark Failed')).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('checkbox', { name: 'Select visible scenarios' })).toBeDisabled();
     expect(screen.queryByRole('button', { name: /Select all 30/ })).not.toBeInTheDocument();
     view.unmount();
