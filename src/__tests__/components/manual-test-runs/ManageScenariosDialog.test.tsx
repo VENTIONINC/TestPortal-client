@@ -1,6 +1,6 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it, vi } from 'vitest';
 
@@ -8,7 +8,7 @@ import { ChakraProvider } from '@/components/ui';
 import { ManageScenariosDialog } from '@/components/manual-test-runs/components/ManageScenariosDialog/ManageScenariosDialog';
 import { SelectScenariosDialog } from '@/components/manual-test-runs/components/ManageScenariosDialog/SelectScenariosDialog';
 import type { ExistingRunScenario } from '@/components/manual-test-runs/components/ManageScenariosDialog/ScenarioSelectionTable';
-import type { ManualTestRunRead } from '@/redux/apis/generatedApi';
+import type { GetApiV2TestScenariosApiArg, ManualTestRunRead } from '@/redux/apis/generatedApi';
 
 const scenariosData = {
   scenarios: [
@@ -22,6 +22,40 @@ const suitesData = [
   { id: 'one', name: 'Smoke', members: [{ testScenarioId: 'a' }] },
   { id: 'two', name: 'Regression', members: [{ testScenarioId: 'a' }, { testScenarioId: 'b' }] },
 ];
+const nestedProject = 'nested-project';
+const nestedScenarios = Array.from({ length: 101 }, (_, index) => ({
+  id: `nested-${index + 1}`,
+  scenarioKey: `N-${index + 1}`,
+  title: index === 100 ? 'Final scenario' : `Nested scenario ${index + 1}`,
+  folderName: 'Child folder',
+  priority: 'low',
+}));
+const nestedFolders = [
+  {
+    id: 'parent',
+    name: 'Parent folder',
+    scenarioCount: 0,
+    children: [{ id: 'child', name: 'Child folder', scenarioCount: nestedScenarios.length }],
+  },
+];
+
+const getScenarios = vi.fn(
+  ({ projectId, folderId, includeDescendants, search, page = 1, limit = 100 }: GetApiV2TestScenariosApiArg) => {
+    if (projectId !== nestedProject) return { currentData: scenariosData };
+
+    const matchesFolder = !folderId || folderId === 'child' || (folderId === 'parent' && includeDescendants);
+    const matches = matchesFolder
+      ? nestedScenarios.filter((scenario) => scenario.title.toLowerCase().includes(search?.toLowerCase() ?? ''))
+      : [];
+    return {
+      currentData: {
+        scenarios: matches.slice((page - 1) * limit, page * limit),
+        total: matches.length,
+        totalPages: Math.ceil(matches.length / limit),
+      },
+    };
+  },
+);
 const loadScenarios = vi.fn();
 const saveDetails = vi.fn();
 
@@ -37,9 +71,11 @@ beforeEach(() => {
 
 vi.mock('@/redux/apis/generatedApi', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/redux/apis/generatedApi')>()),
-  useGetApiV2TestScenariosQuery: () => ({ currentData: scenariosData }),
+  useGetApiV2TestScenariosQuery: (args: GetApiV2TestScenariosApiArg) => getScenarios(args),
   useLazyGetApiV2TestScenariosQuery: () => [loadScenarios],
-  useGetApiV2TestScenarioFoldersQuery: () => ({ currentData: [] }),
+  useGetApiV2TestScenarioFoldersQuery: ({ projectId }: { projectId: string }) => ({
+    currentData: projectId === nestedProject ? nestedFolders : [],
+  }),
   usePutApiV2ManualTestRunsByRunIdDetailsMutation: () => [saveDetails],
   useGetApiV2TestSuitesQuery: () => ({ currentData: suitesData }),
 }));
@@ -119,6 +155,42 @@ const manageProps = (existing: ExistingRunScenario[]) => {
   };
 };
 
+it.each(['Select scenarios', 'Manage scenarios'])(
+  'shows the full subtree count across search and pages in %s',
+  async (dialog) => {
+    getScenarios.mockClear();
+    const user = userEvent.setup();
+    render(
+      <ChakraProvider>
+        {dialog === 'Select scenarios' ? (
+          <SelectScenariosDialog {...pickerProps} projectId={nestedProject} />
+        ) : (
+          <ManageScenariosDialog {...manageProps([])} projectId={nestedProject} />
+        )}
+      </ChakraProvider>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Parent folder 101' }));
+    expect(getScenarios).toHaveBeenCalledWith(
+      expect.objectContaining({ projectId: nestedProject, folderId: 'parent', includeDescendants: true, page: 1 }),
+    );
+    expect(screen.getByRole('checkbox', { name: 'Select Nested scenario 1' })).toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: 'Select Final scenario' })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.getByText('Page 2 of 2')).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Select Final scenario' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Parent folder 101' })).toBeInTheDocument();
+
+    await user.type(screen.getByRole('textbox', { name: 'Search available scenarios' }), 'Final');
+    expect(screen.getByRole('checkbox', { name: 'Select Final scenario' })).toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: 'Select Nested scenario 1' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Parent folder 101' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Child folder 101' })).toBeInTheDocument();
+  },
+);
+
 it('shows existing results and summarizes membership changes before saving', async () => {
   saveDetails.mockClear();
   render(
@@ -152,8 +224,10 @@ it('filters by multiple suites, shows counts, searches and clears the filter', a
   expect(screen.queryByText('Regression')).not.toBeInTheDocument();
   await user.clear(screen.getByRole('textbox', { name: 'Search suites' }));
   await user.click(screen.getByRole('checkbox', { name: 'Smoke' }));
-  expect(await screen.findByRole('checkbox', { name: 'Select Existing' })).toBeInTheDocument();
-  expect(screen.queryByRole('checkbox', { name: 'Select New' })).not.toBeInTheDocument();
+  await waitFor(() => {
+    expect(screen.getByRole('checkbox', { name: 'Select Existing' })).toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: 'Select New' })).not.toBeInTheDocument();
+  });
   await user.click(screen.getByRole('checkbox', { name: 'Regression' }));
   expect(await screen.findByRole('checkbox', { name: 'Select New' })).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Clear' }));
