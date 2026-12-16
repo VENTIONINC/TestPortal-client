@@ -132,7 +132,7 @@ export function AssignIssueModal({
       title={getResultDialogTitle(context?.result, isContextOnly, isConfirmedIssueStatus(state.status))}
       onClose={actions.close}
       size="xl"
-      headerProps={{ bg: 'white', _dark: { bg: 'transparent' } }}
+      headerProps={{ pe: 12, bg: 'white', _dark: { bg: 'transparent' } }}
       initialFocusEl={() => (isContextOnly || isReadOnly ? null : nameInputRef.current)}
       contentProps={{
         h: 'min(750px, calc(100dvh - 8rem))',
