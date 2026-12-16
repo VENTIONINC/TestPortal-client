@@ -1,0 +1,14 @@
+src/components/manual-test-runs/components/ManageScenariosDialog/ScenarioSelectionTable.tsx
+  h_fb7eb706e816d1 64-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "106c1b72b64b969b875b42dee9e9060ffdea8aa3",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
