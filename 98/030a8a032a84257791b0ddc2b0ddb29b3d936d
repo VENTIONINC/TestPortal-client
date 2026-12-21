@@ -1,0 +1,69 @@
+docs/MANUAL_TEST_RUNS.md
+  s_989e3586ae55b0::t_d2fac3650844e4 19-30
+src/__tests__/components/manual-test-runs/ManualTestRunWorkspace.test.tsx
+  s_989e3586ae55b0::t_5ef3011c6323b1 468,471,473,542-553,555-568,584,587,601-621,639-648,650-655,657,659-665,669,675,698-764,767
+src/__tests__/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/manualRunFilters.test.ts
+  s_989e3586ae55b0::t_e0ac90251a3988 1-84
+src/__tests__/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/useManualRunScenarioFilters.test.ts
+  s_989e3586ae55b0::t_c58a61054f4210 1-130
+src/__tests__/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/useManualRunScenarios.test.tsx
+  s_921ee50fbb79b6::t_451e5df69906d0 1-171
+src/__tests__/components/test-scenarios/tags/TagFilter.test.tsx
+  s_ba75bb1d0d11b7::t_c053bf7d66c9f7 76-129
+src/components/manual-test-runs/components/ManualTestRunWorkspace/ManualRunScenarioPagination.tsx
+  s_ba75bb1d0d11b7::t_33a21f1d7ab512 24,50,61
+src/components/manual-test-runs/components/ManualTestRunWorkspace/ManualTestRunWorkspace.tsx
+  s_ba75bb1d0d11b7::t_d9a53d15d6a938 41-50,93-96,163,168-169
+src/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/manualRunFilters.ts
+  s_989e3586ae55b0::t_f644542a7decb1 1-103
+src/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/useManualRun.ts
+  s_ba75bb1d0d11b7::t_f28c1ffdf114d9 208-210
+src/components/manual-test-runs/components/SearchableFilter.tsx
+  s_ba75bb1d0d11b7::t_c94082f9487564 23-24,30,41,43-47,52-68,83,92,95-104,130-138,141
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/hooks/useTagDeletion.ts
+  s_ba75bb1d0d11b7::t_f244270800a1e8 19-25,75-76,78
+src/components/test-scenarios/tags/TagDisclosure.tsx
+  s_989e3586ae55b0::t_3f8b98f5cf858a 20,69-73,80-86,89
+src/components/test-scenarios/tags/TagFilter.tsx
+  s_989e3586ae55b0::t_ee0d0c65775549 5,8,19,22-23,28,32,36,42,60,62-65,69,73-75,81-88,94
+src/components/test-scenarios/tags/TagPanel.tsx
+  s_ba75bb1d0d11b7::t_c1298269e28567 16,32,50,54-55,109-114,141-142,152,158-168,212,214-218,227-240
+src/components/test-scenarios/tags/tagUtils.ts
+  s_ba75bb1d0d11b7::t_80c0072082412d 36,48
+src/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/useManualRunScenarioFilters.ts
+  s_921ee50fbb79b6::t_f6b95aebba660b 4,6-7,9-58,64-65,67,73-81,83-92,95-137,139-141,147,154,157-168
+src/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/useManualRunScenarios.ts
+  s_921ee50fbb79b6::t_e1034f36008589 28-29,40-41,46-52,91-97,99,107-109,116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "98030a8a032a84257791b0ddc2b0ddb29b3d936d",
+  "prompts": {},
+  "sessions": {
+    "s_921ee50fbb79b6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a298ea-2d5d-7280-b61d-1452e9b5994b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_989e3586ae55b0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2897e-25e3-7510-b9c7-51492e2d78d6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_ba75bb1d0d11b7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297d9-4c33-7ff0-b80e-7a035bdf6d02",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
