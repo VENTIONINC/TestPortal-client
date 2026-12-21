@@ -6,7 +6,20 @@ src/components/prompts/hooks/usePromptBuilder.ts
   "git_ai_version": "1.7.5",
   "base_commit_sha": "02c961b71d3aa32eb57ecf07860660f7934c9031",
   "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  },
   "sessions": {
+    "s_7dc86b9f594ae7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19ca1-2d41-74d2-a58d-6ff9516e6d34",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
     "s_fb454cbe0d327e": {
       "agent_id": {
         "tool": "codex",

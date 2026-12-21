@@ -2,6 +2,16 @@ src/__tests__/components/manual-test-runs/ManageScenariosDialog.test.tsx
   s_fb41e2d48ec6ed::t_2310f2bdfe202e 3,11,25-58,63,65-67,147-182,216-219
 src/components/manual-test-runs/components/ManageScenariosDialog/ScenarioFolderList.tsx
   s_cff6ce1e321ce4::t_8e39ab8b5d7d78 5-6,13-21,30-35,38-39,41-65,67,69-71
+src/components/test-scenarios/containers/TestScenarioCatalogContainer.tsx
+  s_53045e2e1516ba::t_4e179ed12a0fe8 73-74
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  s_53045e2e1516ba::t_ec69c85c4c3436 85,495-505,768-769
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  s_53045e2e1516ba::t_6f309e87652f50 52,70-72,103,144-145,1555,1579
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_53045e2e1516ba::t_8ef61656c95313 645,647-649,656-658
+src/components/test-scenarios/components/SuitePicker.tsx
+  s_53045e2e1516ba::t_37f543654aa8fa 1-4,6-10,12,14,16-20,26,28-29,31-37,40-47,49-51,58,81-90,92-96,99-100,102-115,134-136,138-141,165-173,175-195,197-217,222-231,233-242,244-250,267-279,286-295
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -9,6 +19,14 @@ src/components/manual-test-runs/components/ManageScenariosDialog/ScenarioFolderL
   "base_commit_sha": "12d6e17e881ce9a4024360477af173027c7405be",
   "prompts": {},
   "sessions": {
+    "s_53045e2e1516ba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19cb9-b6d1-7c00-9433-d9384dcddae0",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
     "s_cff6ce1e321ce4": {
       "agent_id": {
         "tool": "codex",
