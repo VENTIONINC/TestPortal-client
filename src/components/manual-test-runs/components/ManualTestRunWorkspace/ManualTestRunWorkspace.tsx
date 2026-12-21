@@ -38,7 +38,16 @@ export const ManualTestRunWorkspace = ({ projectId, selectedRunId, onSelectRun }
     getRun: details.getRun,
     mutate,
   });
-  const scenarios = useManualRunScenarios({ projectId, selectedRunId, run, completed, writesBlocked, mutate });
+  const scenarios = useManualRunScenarios({
+    projectId,
+    selectedRunId,
+    run,
+    refreshing: details.refreshing,
+    detailStartedAt: details.detailStartedAt,
+    completed,
+    writesBlocked,
+    mutate,
+  });
   const { scenarioFilters } = scenarios;
   const openCompleteManualRunDialog = useCompleteManualRunDialog(projectId, selectedRunId);
   const openDeleteManualRunDialog = useDeleteManualRunDialog(projectId, selectedRunId);
@@ -81,7 +90,10 @@ export const ManualTestRunWorkspace = ({ projectId, selectedRunId, onSelectRun }
       scenarioCount: run.scenarios.length,
       marked: details.marked,
       onStart: details.beginWrite,
-      onDeleted: details.acceptDeletion,
+      onDeleted: () => {
+        scenarioFilters.forgetRun();
+        details.acceptDeletion();
+      },
       onError: details.recover,
       onSettled: details.finishWrite,
     });
@@ -148,17 +160,13 @@ export const ManualTestRunWorkspace = ({ projectId, selectedRunId, onSelectRun }
                 </Button>
               </Box>
             )}
-            <ManualRunScenarioFilters
-              projectId={projectId}
-              filters={scenarioFilters}
-              counts={details.counts}
-              users={scenarios.users}
-              onLoadUsers={scenarios.loadScenarioUsers}
-            />
+            <ManualRunScenarioFilters key={run.id} projectId={projectId} filters={scenarioFilters} />
             <ManualRunScenarioTable
               runId={run.id}
               completed={completed}
               writesBlocked={writesBlocked}
+              empty={filteredScenarioCount === 0}
+              onResetFilters={scenarioFilters.hasFilters ? scenarioFilters.resetFilters : undefined}
               visibleScenarios={scenarioFilters.visibleScenarios}
               selectedScenarioIds={scenarioFilters.selectedScenarioIds}
               setSelectedScenarioIds={scenarioFilters.setSelectedScenarioIds}

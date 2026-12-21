@@ -25,6 +25,8 @@ interface UseManualRunScenariosOptions {
   projectId: string;
   selectedRunId?: string;
   run: ManualTestRunRead | undefined;
+  refreshing: boolean;
+  detailStartedAt: number | undefined;
   completed: boolean;
   writesBlocked: boolean;
   mutate: ReturnType<typeof useManualRun>['mutate'];
@@ -35,11 +37,19 @@ export const useManualRunScenarios = ({
   selectedRunId,
   run,
   completed,
+  refreshing,
+  detailStartedAt,
   writesBlocked,
   mutate,
 }: UseManualRunScenariosOptions) => {
   const [expandedScenarioId, setExpandedScenarioId] = useState<string>();
-  const scenarioFilters = useManualRunScenarioFilters(projectId, selectedRunId, run?.scenarios);
+  const scenarioFilters = useManualRunScenarioFilters(
+    projectId,
+    selectedRunId,
+    run?.scenarios,
+    refreshing,
+    detailStartedAt,
+  );
   const { filteredScenarios, visibleScenarios, selectedScenarioIds, setSelectedScenarioIds } = scenarioFilters;
   const [loadUsers, usersQuery] = useLazyGetApiV2UsersQuery();
   const [bulkScenarios] = usePostApiV2ManualTestRunsByRunIdScenariosBulkMutation();
@@ -78,8 +88,15 @@ export const useManualRunScenarios = ({
         },
       }).unwrap(),
     );
+  const mutateAssignees = (operation: (runId: string) => Promise<ManualTestRunRead>) =>
+    mutate(async (runId) => {
+      const updated = await operation(runId);
+      scenarioFilters.reconcileAssignees(updated);
+      return updated;
+    });
+
   const updateAssignee = (scenarioId: string, assigneeId: string | null) =>
-    mutate((runId) =>
+    mutateAssignees((runId) =>
       setScenarioAssignee({
         projectId,
         runId,
@@ -87,14 +104,16 @@ export const useManualRunScenarios = ({
         manualTestRunScenarioAssigneeRequest: { assigneeId },
       }).unwrap(),
     );
-  const updateBulk = (input: { result?: ManualTestRunScenarioResult; assigneeId?: string | null }) =>
-    mutate((runId) =>
+  const updateBulk = (input: { result?: ManualTestRunScenarioResult; assigneeId?: string | null }) => {
+    const save = input.assigneeId === undefined ? mutate : mutateAssignees;
+    return save((runId) =>
       bulkScenarios({
         projectId,
         runId,
         manualTestRunScenarioBulkRequest: { scenarioIds: selectedScenarioIds, ...input },
       }).unwrap(),
     );
+  };
 
   const reorderScenarios = (sourceId: string, targetId: string) => {
     if (!run || sourceId === targetId) return;

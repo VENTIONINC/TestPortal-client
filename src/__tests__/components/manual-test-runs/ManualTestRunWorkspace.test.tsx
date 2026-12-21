@@ -465,12 +465,12 @@ describe('manual run bulk selection', () => {
 });
 
 describe('manual run selection behavior', () => {
-  const setup = () => {
+  const setup = (size = 30) => {
     unlockRunRecovery('p', 'r');
     run.status = 'in_progress';
-    run.scenarios = Array.from({ length: 30 }, (_, index) => ({
+    run.scenarios = Array.from({ length: size }, (_, index) => ({
       id: String(index),
-      title: index < 29 ? `Match ${index}` : 'Other',
+      title: index < size - 1 ? `Match ${index}` : 'Other',
       sourceScenarioKey: `S-${index}`,
       result: index === 0 ? 'failed' : 'passed',
       folderPath: null,
@@ -539,18 +539,33 @@ describe('manual run selection behavior', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Select visible scenarios' }));
     fireEvent.click(screen.getByRole('button', { name: 'Select all 27' }));
     expect(screen.getByText('27 selected')).toBeInTheDocument();
-    view.rerender(
-      <WorkspaceProvider>
-        <ManualTestRunWorkspace projectId="p" selectedRunId="other" onSelectRun={() => {}} />
-      </WorkspaceProvider>,
-    );
-    view.rerender(
-      <WorkspaceProvider>
-        <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={() => {}} />
-      </WorkspaceProvider>,
-    );
-    expect(screen.getByText('1–25 of 30')).toBeInTheDocument();
+    const show = (id: string) =>
+      view.rerender(
+        <WorkspaceProvider>
+          <ManualTestRunWorkspace projectId="p" selectedRunId={id} onSelectRun={() => {}} />
+        </WorkspaceProvider>,
+      );
+    const first = run.scenarios;
+    const second = [{ ...first[0], title: 'Other run', tags: [] }];
+    show('other'); // The old response must not be used for a different ID.
+    expect(screen.queryByText('1–25 of 27')).not.toBeInTheDocument();
+    Object.assign(run, { id: 'other', scenarios: second });
+    show('other');
     expect(screen.getByRole('button', { name: 'Tags' })).toBeInTheDocument();
+    expect(screen.getByText('1–1 of 1')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Status' }));
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Failed' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    Object.assign(run, { id: 'r', scenarios: first });
+    show('r');
+    expect(screen.getByText('1–25 of 27')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tags: M1' })).toBeInTheDocument();
+    expect(screen.queryByText('27 selected')).not.toBeInTheDocument();
+    Object.assign(run, { id: 'other', scenarios: second });
+    show('other');
+    expect(screen.getByRole('button', { name: /Status: / })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tags' })).toBeInTheDocument();
+    Object.assign(run, { id: 'r', scenarios: first });
   });
 
   it('combines any selected tag with other filters and uses their matches for tag counts', async () => {
@@ -566,10 +581,10 @@ describe('manual run selection behavior', () => {
         <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={() => {}} />
       </WorkspaceProvider>,
     );
-    fireEvent.change(screen.getByRole('textbox', { name: 'Search scenarios' }), { target: { value: 'Match' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Search scenarios in run' }), { target: { value: 'Match' } });
     fireEvent.click(screen.getByRole('button', { name: 'Status' }));
     fireEvent.click(await screen.findByRole('checkbox', { name: 'Passed' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Status: 1' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Status: Passed' }));
     fireEvent.click(screen.getByRole('button', { name: 'Tags' }));
     const m1Row = await screen.findByRole('checkbox', { name: 'M1' });
     const smokeRow = screen.getByRole('checkbox', { name: 'Smoke' });
@@ -581,6 +596,27 @@ describe('manual run selection behavior', () => {
     await waitFor(() => expect(smokeRow).toBeEnabled());
     fireEvent.click(smokeRow);
     expect(screen.getByText('1–25 of 27')).toBeInTheDocument();
+  });
+
+  it('keeps zeroes selectable, searches and clears only the open dropdown', async () => {
+    setup();
+    fireEvent.click(screen.getByRole('button', { name: 'Assignee' }));
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Unassigned' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Status' }));
+    const input = await screen.findByRole('textbox', { name: 'Search Status options' });
+    fireEvent.change(input, { target: { value: 'skipp' } });
+    expect(screen.getByRole('checkbox', { name: 'Skipped' }).closest('label')).toHaveTextContent('0');
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(screen.getByRole('button', { name: 'Status: Skipped' })).toBeInTheDocument();
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Passed' }));
+    expect(screen.getByRole('button', { name: 'Status: 2' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(screen.getByRole('checkbox', { name: 'Skipped' })).not.toBeChecked();
+    expect(screen.getByRole('button', { name: 'Assignee: Unassigned' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Status' })).toHaveFocus());
   });
 
   it('locks selection in completed runs', () => {
@@ -600,26 +636,43 @@ describe('manual run selection behavior', () => {
     run.status = 'in_progress';
   });
 
-  it('preserves selection across page size and page changes, and clears it on scope changes', async () => {
-    const view = setup();
+  it('preserves selection across page size and page changes', () => {
+    setup(105);
+    const pageSize = screen.getByLabelText('Rows per page');
+    expect(
+      within(pageSize)
+        .getAllByRole('option')
+        .map((o) => o.textContent),
+    ).toEqual(['25', '50', '100']);
+    expect(pageSize).toHaveValue('25');
+    expect(screen.getByText('1–25 of 105')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Select visible scenarios' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Select all 30' }));
-    fireEvent.change(screen.getByLabelText('Rows per page'), { target: { value: '10' } });
-    expect(screen.getByText('30 selected')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Select all 105' }));
+    fireEvent.change(pageSize, { target: { value: '100' } });
+    expect(screen.getByText('1–100 of 105')).toBeInTheDocument();
+    fireEvent.change(pageSize, { target: { value: '50' } });
+    expect(screen.getByText('105 selected')).toBeInTheDocument();
+    expect(screen.getByText('1–50 of 105')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Select visible scenarios' }));
-    expect(screen.getByText('20 selected')).toBeInTheDocument();
+    expect(screen.getByText('55 selected')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
-    expect(screen.getByRole('checkbox', { name: 'Select Match 10' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Select Match 50' })).toBeChecked();
+  }, 15000);
+
+  it('clears selection on changes to search, filters, run and project', async () => {
+    const view = setup(4);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Select visible scenarios' }));
+    expect(screen.getByText('4 selected')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Clear selection' }));
     expect(screen.queryByRole('toolbar', { name: 'Bulk scenario actions' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Select visible scenarios' }));
-    fireEvent.change(screen.getByRole('textbox', { name: 'Search scenarios' }), { target: { value: 'Match' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Search scenarios in run' }), { target: { value: 'Match' } });
     expect(screen.queryByRole('toolbar', { name: 'Bulk scenario actions' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Select visible scenarios' }));
     fireEvent.click(screen.getByRole('button', { name: 'Status' }));
     fireEvent.click(await screen.findByRole('checkbox', { name: 'Passed' }));
     expect(screen.queryByRole('toolbar', { name: 'Bulk scenario actions' })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Status: 1' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Status: Passed' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Select visible scenarios' }));
     view.rerender(
       <WorkspaceProvider>
@@ -642,9 +695,76 @@ describe('manual run selection behavior', () => {
     view.unmount();
   });
 
+  it('retains the query while resetting from page two and clears all checked IDs', async () => {
+    setup(76);
+    const search = screen.getByRole('textbox', { name: 'Search scenarios in run' });
+    fireEvent.change(search, { target: { value: 'Match' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Status' }));
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Passed' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Failed' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Select visible scenarios' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Select all 75' }));
+    fireEvent.change(screen.getByLabelText('Rows per page'), { target: { value: '50' } });
+    expect(screen.getByText('75 selected')).toBeVisible();
+    expect(screen.getByText('1–50 of 75')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(screen.getByText('51–75 of 75')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
+    expect(screen.getByText('1–50 of 75')).toBeVisible();
+    expect(screen.queryByText('75 selected')).not.toBeInTheDocument();
+    expect(search).toHaveValue('Match');
+    expect(screen.queryByRole('button', { name: 'Reset filters' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear scenario search' }));
+    expect(screen.getByText('1–50 of 76')).toBeVisible();
+  }, 15000);
+
+  it('resets Skipped + M1 from the table and leaves a search-only miss without a second clear action', async () => {
+    const view = setup(3);
+    run.scenarios = run.scenarios.map((row) => ({ ...row, tags: [{ id: 'm1', name: 'M1', description: '' }] }));
+    view.rerender(
+      <WorkspaceProvider>
+        <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={() => {}} />
+      </WorkspaceProvider>,
+    );
+    const search = screen.getByRole('textbox', { name: 'Search scenarios in run' });
+    const button = (name: string) => screen.getByRole('button', { name });
+    const select = async (field: string, value: string) => {
+      fireEvent.click(button(field));
+      fireEvent.click(await screen.findByRole('checkbox', { name: value }));
+      fireEvent.click(button('Done'));
+    };
+    expect(screen.queryByText('Reset filters')).not.toBeInTheDocument();
+    await select('Status', 'Skipped');
+    await select('Tags', 'M1');
+    const table = within(screen.getByRole('table'));
+    expect(table.getByText('No scenarios match these filters')).toBeVisible();
+    expect(table.getByRole('columnheader', { name: 'Title' })).toBeVisible();
+    expect(screen.getByText('0 of 0')).toBeVisible();
+    expect(button('Next page')).toBeDisabled();
+    expect(button('Previous page')).toBeDisabled();
+    expect(screen.getAllByRole('button', { name: 'Reset filters' })).toHaveLength(2);
+    await waitFor(() => expect(button('Tags: M1')).toHaveFocus());
+    const reset = table.getByRole('button', { name: 'Reset filters' });
+    reset.focus();
+    expect(reset).toHaveFocus();
+    fireEvent.click(reset);
+    expect(screen.getByText('1–3 of 3')).toBeVisible();
+    expect(screen.queryByText('Reset filters')).not.toBeInTheDocument();
+    fireEvent.change(search, { target: { value: 'zzz' } });
+    expect(screen.getByText('0 of 0')).toBeVisible();
+    expect(table.queryByRole('button')).not.toBeInTheDocument();
+    await select('Status', 'Failed');
+    fireEvent.click(table.getByRole('button', { name: 'Reset filters' }));
+    expect(search).toHaveValue('zzz');
+    expect(screen.getByText('0 of 0')).toBeVisible();
+    expect(screen.queryByText('Reset filters')).not.toBeInTheDocument();
+    expect(button('Clear scenario search')).toBeVisible();
+  });
+
   it('submits filtered off-page IDs for bulk result and assignment', async () => {
     const view = setup();
-    fireEvent.change(screen.getByRole('textbox', { name: 'Search scenarios' }), { target: { value: 'Match' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Search scenarios in run' }), { target: { value: 'Match' } });
     fireEvent.click(screen.getByRole('checkbox', { name: 'Select visible scenarios' }));
     fireEvent.click(screen.getByRole('button', { name: 'Select all 29' }));
     fireEvent.click(screen.getByRole('button', { name: 'Mark selected Passed' }));
