@@ -8,6 +8,11 @@ src/components/manual-test-runs/components/ManageScenariosDialog/ScenarioFolderL
   "git_ai_version": "1.7.5",
   "base_commit_sha": "726591b6160d2ec47e8357ee28bc85c5465c1eac",
   "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  },
   "sessions": {
     "s_cff6ce1e321ce4": {
       "agent_id": {
