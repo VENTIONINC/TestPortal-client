@@ -56,6 +56,8 @@ src/components/test-scenarios/containers/TestScenarioCatalogContainer.tsx
   h_fb7eb706e816d1 7,21,67
 src/hooks/useAuth.ts
   h_fb7eb706e816d1 46
+src/schemas/index.ts
+  h_fb7eb706e816d1 29
 ---
 {
   "schema_version": "authorship/3.0.0",
