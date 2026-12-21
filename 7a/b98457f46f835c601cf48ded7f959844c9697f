@@ -1,11 +1,5 @@
 src/components/test-scenarios/containers/TestScenarioDetailContainer.tsx
   s_22af0e70e9ed1d::t_2a416bdeea9b3a 143-155,180-181
-src/__tests__/components/test-scenarios/TestScenarioDetailContainer.test.tsx
-  s_22af0e70e9ed1d::t_863109f15f4579 4,6,10,20,85-93,96,109-110,150,192,203-265,287
-src/__tests__/pages/ManualTestRuns/NewManualTestRunPage.test.tsx
-  s_22af0e70e9ed1d::t_4fdd085803b542 10,119-141
-src/pages/ManualTestRuns/NewManualTestRunPage.tsx
-  s_22af0e70e9ed1d::t_b66dcf87849242 7,54-55,57,120-121
 ---
 {
   "schema_version": "authorship/3.0.0",
