@@ -1,7 +1,5 @@
 src/__tests__/components/manual-test-runs/ManualTestRunWorkspace.test.tsx
-  h_fb7eb706e816d1 324-345
-src/components/manual-test-runs/components/ManualRunScenarioTable.tsx
-  h_fb7eb706e816d1 9,110,118,146,308-310
+  s_989e3586ae55b0::t_f34672a3f64070 324-345
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -11,6 +9,16 @@ src/components/manual-test-runs/components/ManualRunScenarioTable.tsx
   "humans": {
     "h_fb7eb706e816d1": {
       "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  },
+  "sessions": {
+    "s_989e3586ae55b0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2897e-25e3-7510-b9c7-51492e2d78d6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
     }
   }
 }
