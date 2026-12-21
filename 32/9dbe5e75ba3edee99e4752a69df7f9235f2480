@@ -20,5 +20,23 @@ src/__tests__/components/ui/components/Dialogs/update-project/update-project-dia
     "h_fb7eb706e816d1": {
       "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
     }
+  },
+  "sessions": {
+    "s_89a3efd080c167": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a250c2-ec83-7b80-b8fa-a683a4957927",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_989e3586ae55b0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2897e-25e3-7510-b9c7-51492e2d78d6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
   }
 }
