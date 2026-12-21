@@ -33,7 +33,7 @@ export function toggleTag(ids: string[], id: string) {
 
 // A dialog may be opened from another control (for example the bulk bar).
 // Each mounted filter retains its own removed selection until the dialog retires Undo.
-type FilterListener = (projectId: string, deleted: string[]) => (() => void) | undefined;
+type FilterListener = (projectId: string, deleted: string[]) => ((undoStartedAt: number) => void) | undefined;
 const listeners = new Set<FilterListener>();
 
 export function subscribeToTagDeletion(listener: FilterListener) {
@@ -45,5 +45,5 @@ export function subscribeToTagDeletion(listener: FilterListener) {
 
 export function removeDeletedFilters(projectId: string, deleted: string[]) {
   const restore = Array.from(listeners, (listener) => listener(projectId, deleted));
-  return () => restore.forEach((callback) => callback?.());
+  return (undoStartedAt = Date.now()) => restore.forEach((callback) => callback?.(undoStartedAt));
 }

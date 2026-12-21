@@ -73,3 +73,57 @@ describe('TagFilter', () => {
     expect(screen.getByRole('button', { name: 'Tags' })).toBeInTheDocument();
   });
 });
+
+describe('run tag options', () => {
+  it('keeps multiline tag rows from shrinking into each other in the scrollable list', async () => {
+    const user = userEvent.setup();
+    const tags = Array.from({ length: 8 }, (_, index) => ({
+      id: String(index),
+      name: `Tag ${index}`,
+      description: 'Payments made from another account with insufficient funds using prepaid cards.',
+    }));
+    renderWithCatalogProviders(
+      <TagFilter projectId="p" selectedIds={[]} onChange={vi.fn()} counts={{}} runTags={tags} />,
+    );
+    await user.click(screen.getByRole('button', { name: 'Tags' }));
+    const checkboxes = screen.getAllByRole('checkbox');
+    expect(checkboxes).toHaveLength(8);
+    for (const checkbox of checkboxes) {
+      expect(checkbox.closest('label')).toHaveStyle({ flexShrink: '0' });
+    }
+  });
+
+  it('uses the supplied summaries for search, counts, trigger labels and menu actions', async () => {
+    const user = userEvent.setup();
+    const local = { id: 'b', name: 'AC-21', description: 'Releases' };
+    function RunFilter() {
+      const [ids, setIds] = useState<string[]>([]);
+      return <TagFilter projectId="p" selectedIds={ids} onChange={setIds} counts={{ b: 0 }} runTags={[local]} />;
+    }
+    renderWithCatalogProviders(<RunFilter />);
+    await user.click(screen.getByRole('button', { name: 'Tags' }));
+    expect(screen.queryByRole('checkbox', { name: 'Alpha' })).not.toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'AC-21' }).closest('label')).toHaveTextContent('0');
+    const input = screen.getByRole('textbox', { name: 'Search tags' });
+    await user.type(input, 'release{Enter}');
+    expect(screen.getByRole('button', { name: 'Tags: AC-21' })).toBeInTheDocument();
+    await user.clear(input);
+    await user.type(input, 'Missing');
+    expect(screen.getByText('No matches for “Missing”')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Manage tags' })).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(screen.getByRole('button', { name: 'Tags' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Done' }));
+    expect(list).toHaveBeenCalledWith({ projectId: 'p' }, { skip: true });
+  });
+  it('distinguishes no tags on any scenario from no matching search option', async () => {
+    const user = userEvent.setup();
+    renderWithCatalogProviders(
+      <TagFilter projectId="p" selectedIds={[]} onChange={vi.fn()} counts={{}} runTags={[]} />,
+    );
+    await user.click(screen.getByRole('button', { name: 'Tags' }));
+    expect(screen.getByText('No scenario in this run has a tag')).toBeVisible();
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Manage tags' })).toBeVisible();
+  });
+});

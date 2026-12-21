@@ -20,12 +20,14 @@ export const SearchableFilter = ({ label, value, options, onChange }: Searchable
   );
   const toggle = (optionValue: string) =>
     onChange(value.includes(optionValue) ? value.filter((item) => item !== optionValue) : [...value, optionValue]);
+  const selection = value.length === 1 ? options.find((o) => o.value === value[0])?.label : value.length;
+  const title = value.length ? `${label}: ${selection ?? value.length}` : label;
   const close = () => {
     setOpen(false);
     setSearch('');
   };
   const onSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter' && matches[0]) {
+    if (event.key === 'Enter' && !event.nativeEvent.isComposing && matches[0]) {
       event.preventDefault();
       toggle(matches[0].value);
     }
@@ -35,32 +37,35 @@ export const SearchableFilter = ({ label, value, options, onChange }: Searchable
     if (!nextOpen) setSearch('');
   };
 
-  const handleClear = () => {
-    onChange([]);
-    close();
-  };
-
   return (
-    <Popover.Root open={open} onOpenChange={handleOpenChange}>
+    <Popover.Root positioning={{ placement: 'bottom-start', gutter: 6 }} open={open} onOpenChange={handleOpenChange}>
       <Popover.Trigger asChild>
-        <Button
-          variant="outline"
-          bg="bg.card"
-          borderColor={value.length ? 'border.active' : undefined}
-          color={value.length ? 'text.primary' : undefined}
-          minW="90px"
-          maxW="250px"
-          justifyContent="space-between"
-          fontSize="sm"
-        >
-          {value.length ? `${label}: ${value.length}` : label}
-          <FiChevronDown aria-hidden="true" />
+        <Button variant="outline" data-run-filter="" data-active={value.length ? '' : undefined} title={title}>
+          <Text as="span" truncate>
+            {title}
+          </Text>
+          <FiChevronDown aria-hidden="true" size={14} />
         </Button>
       </Popover.Trigger>
       <Portal>
         <Popover.Positioner>
-          <Popover.Content w="260px" maxW="calc(100vw - 32px)" bg="bg.card" p={0}>
-            <Box position="relative" px={3} borderBottomWidth="1px" borderColor="border.main">
+          <Popover.Content
+            w="260px"
+            maxW="calc(100vw - 32px)"
+            bg="bg.card"
+            p={0}
+            borderWidth="1px"
+            borderColor="border.main"
+            borderRadius="10px"
+            shadow="0 8px 24px rgba(0,0,0,0.12)"
+          >
+            <Box
+              position="relative"
+              px={3}
+              borderBottomWidth="1px"
+              borderColor="border.main"
+              css={{ '&:focus-within svg': { color: 'text.active' } }}
+            >
               <Box
                 position="absolute"
                 insetStart={3}
@@ -75,7 +80,7 @@ export const SearchableFilter = ({ label, value, options, onChange }: Searchable
               <Input
                 size="sm"
                 aria-label={`Search ${label} options`}
-                placeholder={`Type to find ${label === 'Assignee' ? 'an assignee' : label === 'Status' ? 'a status' : 'a folder'}`}
+                placeholder={`Type to find ${label === 'Assignee' ? 'a person' : label === 'Status' ? 'a status' : 'a folder'}`}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 onKeyDown={onSearchKeyDown}
@@ -84,11 +89,19 @@ export const SearchableFilter = ({ label, value, options, onChange }: Searchable
                 focusRing="none"
               />
             </Box>
-            <Popover.Body p={1} maxH="240px" overflowY="auto">
+            <Popover.Body p={1} maxH="288px" overflowY="auto">
               <VStack align="stretch" gap={0}>
                 {matches.map((option) => (
-                  <HStack as="label" key={option.value} px={2} py={1.5} cursor="pointer" justify="space-between">
-                    <HStack gap={2} minW={0}>
+                  <HStack
+                    as="label"
+                    key={option.value}
+                    px={2}
+                    minH="36px"
+                    _hover={{ bg: 'bg.subtle' }}
+                    cursor="pointer"
+                    justify="space-between"
+                  >
+                    <HStack gap="10px" minW={0}>
                       <input
                         type="checkbox"
                         aria-label={option.label}
@@ -114,10 +127,18 @@ export const SearchableFilter = ({ label, value, options, onChange }: Searchable
               </VStack>
             </Popover.Body>
             <HStack justify="space-between" p={2} borderTopWidth="1px" borderColor="border.main">
-              <Button size="sm" variant="ghost" onClick={handleClear}>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => onChange([])}
+                h="32px"
+                color="text.active"
+                fontSize="13px"
+                fontWeight="normal"
+              >
                 Clear
               </Button>
-              <Button size="sm" variant="primary" onClick={close}>
+              <Button size="sm" variant="primary" h="32px" fontSize="13px" onClick={close}>
                 Done
               </Button>
             </HStack>

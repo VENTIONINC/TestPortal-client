@@ -205,6 +205,9 @@ export const useManualRun = ({ projectId, selectedRunId, listedRuns, onSelectRun
     counts,
     marked,
     untestedCount,
+    // The query can settle one render before its rows replace the local snapshot.
+    refreshing: detailQuery.isFetching || Boolean(loadError) || run?.scenarios !== matchingRun?.scenarios,
+    detailStartedAt: detailQuery.startedTimeStamp,
     isLoading: Boolean(selectedRunId && detailQuery.isLoading),
     isUnavailable: deletedRun || Boolean(selectedRunId && loadError),
     retryLoad,

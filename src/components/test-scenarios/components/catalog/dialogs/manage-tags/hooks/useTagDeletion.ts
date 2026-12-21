@@ -16,7 +16,13 @@ import {
 import type { TagRequest } from './useTagRequest';
 
 type Confirmation = { tags: ManagedScenarioTag[]; operationId: string; impact?: Impact };
-type Undo = { operationId: string; count: number; search: string; checked: string[]; restoreFilters: () => void };
+type Undo = {
+  operationId: string;
+  count: number;
+  search: string;
+  checked: string[];
+  restoreFilters: ReturnType<typeof removeDeletedFilters>;
+};
 
 interface Props {
   projectId: string;
@@ -66,8 +72,10 @@ export function useTagDeletion({ projectId, checked, search, setChecked, setSear
   function undoDeletion() {
     if (!undo) return;
     void request(async () => {
+      // Invalidation can start the next detail request before unwrap resolves.
+      const undoStartedAt = Date.now();
       await restore({ projectId, body: { operationId: undo.operationId } }).unwrap();
-      undo.restoreFilters();
+      undo.restoreFilters(undoStartedAt);
       setChecked(undo.checked);
       setSearch(undo.search);
       setUndo(undefined);

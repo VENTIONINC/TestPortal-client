@@ -17,7 +17,7 @@ export function TagDisclosure({
   projectId: string;
   openManager?: (onReturn: () => void) => void;
   trigger: (ref: RefObject<HTMLButtonElement | null>, open: boolean, toggle: () => void) => ReactElement;
-  mode: 'inline' | 'filter' | 'bulk';
+  mode: 'inline' | 'filter' | 'bulk' | 'run';
   panel: (props: Pick<TagPanelProps, 'input' | 'onClose' | 'onManage'>) => ReactElement;
 }) {
   const openManageTags = useManageTagsDialog(projectId);
@@ -66,17 +66,27 @@ export function TagDisclosure({
       open={open}
       onOpenChange={({ open: next }) => setOpen(next)}
       initialFocusEl={() => input.current}
-      positioning={{ placement: mode === 'bulk' ? 'top-start' : 'bottom-end' }}
+      positioning={
+        mode === 'run'
+          ? { placement: 'bottom-start', gutter: 6 }
+          : { placement: mode === 'bulk' ? 'top-start' : 'bottom-end' }
+      }
     >
       <Popover.Trigger asChild>{trigger(triggerRef, open, () => {})}</Popover.Trigger>
       {open && (
         <Portal>
           <Popover.Positioner>
             <Popover.Content
-              w="300px"
+              w={mode === 'run' ? '320px' : '300px'}
+              {...(mode === 'run' && {
+                borderWidth: '1px',
+                borderColor: 'border.main',
+                borderRadius: '10px',
+                shadow: '0 8px 24px rgba(0,0,0,0.12)',
+              })}
               maxW="calc(100vw - 24px)"
               p={3}
-              pt={mode === 'filter' ? 0 : 3}
+              pt={mode === 'filter' || mode === 'run' ? 0 : 3}
               bg="bg.card"
               color="text.primary"
             >

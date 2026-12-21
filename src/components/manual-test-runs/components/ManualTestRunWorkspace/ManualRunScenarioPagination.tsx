@@ -21,7 +21,7 @@ export const ManualRunScenarioPagination = ({ filters, total }: ManualRunScenari
   const { scenarioPage, scenarioPageCount, scenarioPageSize, setScenarioPage, setScenarioPageSize } = filters;
   const firstRow = (scenarioPage - 1) * scenarioPageSize + 1;
   const lastRow = Math.min(scenarioPage * scenarioPageSize, total);
-  const summary = total ? `${firstRow}–${lastRow} of ${total}` : 'No scenarios match these filters.';
+  const summary = total ? `${firstRow}–${lastRow} of ${total}` : '0 of 0';
   const previousPageDisabled = scenarioPage <= 1;
   const nextPageDisabled = scenarioPage >= scenarioPageCount;
 
@@ -47,7 +47,7 @@ export const ManualRunScenarioPagination = ({ filters, total }: ManualRunScenari
         <Text fontSize="sm" color="text.secondary" whiteSpace="nowrap">
           Rows per page
         </Text>
-        <Box w="64px">
+        <Box w="76px">
           <NativeSelect
             aria-label="Rows per page"
             h="8"
@@ -56,9 +56,9 @@ export const ManualRunScenarioPagination = ({ filters, total }: ManualRunScenari
             value={scenarioPageSize}
             onChange={handleScenarioPageSizeChange}
           >
-            <option value="10">10</option>
             <option value="25">25</option>
             <option value="50">50</option>
+            <option value="100">100</option>
           </NativeSelect>
         </Box>
         <IconButton
