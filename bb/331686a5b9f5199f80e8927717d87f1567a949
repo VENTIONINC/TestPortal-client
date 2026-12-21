@@ -1,0 +1,70 @@
+src/__tests__/components/test-scenarios/TestScenarioDetailContainer.test.tsx
+  s_9de56a48466ca1::t_55fbaa95e800a5 182-202,204-205,222,225,228,230-231,267,269-294,404
+  s_22af0e70e9ed1d::t_0dd1df8ae67d14 233-259
+  s_9de56a48466ca1::t_2fd6c07d29391a 203
+  s_9de56a48466ca1::t_37e633f9a759df 206-208,219-221
+  s_9de56a48466ca1::t_24c230687dfdc1 223-224
+  s_9de56a48466ca1::t_eab985b9a7fae4 226-227
+  s_9de56a48466ca1::t_094c7cc471f77a 229
+  s_9de56a48466ca1::t_a5b0c0693b129a 268
+src/components/test-scenarios/manualRunFocus.ts
+  s_22af0e70e9ed1d::t_aba870ee14ffb3 9
+  s_22af0e70e9ed1d::t_121bb0281cf030 6-8
+  s_22af0e70e9ed1d::t_34498f6993f63f 10-12
+src/__tests__/pages/ManualTestRuns/NewManualTestRunPage.test.tsx
+  s_9de56a48466ca1::t_4ae50bca9cc27e 34-44,87-96,115-117,156
+  s_9de56a48466ca1::t_f96ded32a36d78 9-15,24,48-50,56-58,65-67,81,97-114,118-155,157-160,245
+  s_22af0e70e9ed1d::t_ede62b60e33bdb 16-21,75-76,223-224,242,248-249
+src/__tests__/components/test-scenarios/TestScenarioDetailsView.test.tsx
+  s_9de56a48466ca1::t_c91d9827988c3a 58,84-86
+src/components/test-scenarios/containers/TestScenarioDetailContainer.tsx
+  s_9de56a48466ca1::t_5b6d1a41a35553 7,59-63,179
+  s_9de56a48466ca1::t_77f7e0a4ac7bfd 29,32-36,39
+  s_22af0e70e9ed1d::t_2a416bdeea9b3a 143-155,180-181
+src/components/test-scenarios/components/TestScenarioDetailsView.tsx
+  s_9de56a48466ca1::t_b46b4c69a5ecca 4,6,23-24,73-74,148
+  s_9de56a48466ca1::t_b26492f73899e9 153-156
+src/pages/ManualTestRuns/NewManualTestRunPage.tsx
+  s_9de56a48466ca1::t_913267af8b1a18 23-25,27-28,123-124
+  s_9de56a48466ca1::t_6bd5287b5910a7 20,26,121,185-189
+  s_22af0e70e9ed1d::t_3133a3ec12f106 7,54-55,57,145
+  s_9de56a48466ca1::t_3968a6f1c41929 122
+src/pages/TestScenarios/TestManagementTabs.tsx
+  s_9de56a48466ca1::t_7ad13bdf0f08b5 73,77
+src/pages/TestScenarios/TestScenarioDetailPage.tsx
+  s_9de56a48466ca1::t_c1a3712db01975 4,9-11,14-23
+src/components/manual-test-runs/components/ManualTestRunWorkspace/ManualTestRunWorkspace.tsx
+  s_989e3586ae55b0::t_76335d2f6d2a30 96-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bb331686a5b9f5199f80e8927717d87f1567a949",
+  "prompts": {},
+  "sessions": {
+    "s_22af0e70e9ed1d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278dd-c2d6-7a73-88de-06091f49cdbe",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_989e3586ae55b0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2897e-25e3-7510-b9c7-51492e2d78d6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_9de56a48466ca1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27621-f8bb-7d22-85a7-c37cd12d2e6b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
