@@ -2,13 +2,28 @@ src/__tests__/components/test-scenarios/tags/ManageTagsDialog.test.tsx
   s_b540c47c80a1bf::t_13d57bc7d8e28b 37,40,64-93,122
 src/components/test-scenarios/tags/ManageTagsDialog.tsx
   s_b540c47c80a1bf::t_4d7b78e4c2d620 5-6,8,185-186,195,202-216,218,220-239,242-252,254,257-261,263,265-271,273-276,278-394,398-399,408,410,412-422,440,442-448,455-460,463-473,516-526
+src/components/prompts/hooks/usePromptBuilder.ts
+  s_fb454cbe0d327e::t_0d733749a0a399 60
 ---
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.5",
   "base_commit_sha": "14bca3afe32749067086b341aef8f2d593278b1f",
   "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  },
   "sessions": {
+    "s_7dc86b9f594ae7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19ca1-2d41-74d2-a58d-6ff9516e6d34",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
     "s_b540c47c80a1bf": {
       "agent_id": {
         "tool": "codex",
@@ -16,6 +31,14 @@ src/components/test-scenarios/tags/ManageTagsDialog.tsx
         "model": "gpt-6.2-astra"
       },
       "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_fb454cbe0d327e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20d8d-35a0-7780-917c-047574bab5c5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
     }
   }
 }
