@@ -20,6 +20,14 @@ src/components/prompts/hooks/usePromptBuilder.ts
       },
       "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
     },
+    "s_b540c47c80a1bf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21791-182b-77d1-8a50-a939ebdb4c65",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
     "s_fb454cbe0d327e": {
       "agent_id": {
         "tool": "codex",

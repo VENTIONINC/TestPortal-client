@@ -18,6 +18,20 @@ src/components/prompts/hooks/usePromptBuilder.ts
   s_fb454cbe0d327e::t_0bc392b70b2171 7-12,18-25,32-45,49-52,60-64,84-106,120-121,132-137,141-143,147-166
 src/components/prompts/utils/parsePromptError.ts
   s_fb454cbe0d327e::t_f348ba6e6c34c5 4
+src/components/test-scenarios/components/catalog/CatalogBulkActions.tsx
+  s_5a9d90d5c86e1f::t_5b7e6142968ccc 15,16-34,53
+src/components/test-scenarios/components/catalog/CompactScenarioTable.tsx
+  s_267793e0141e74::t_0e2ce26dabb5db 72,75,78
+  s_5a9d90d5c86e1f::t_dd732204eed62e 1-4,7,9,11-12,32-47,49-69,70-93,112-119,121,134-138,147-161,164-168,169-189,270-286
+src/components/test-scenarios/components/catalog/SuiteScenarioTable.tsx
+  s_267793e0141e74::t_ca80767d1030de 91,95,99
+  s_5a9d90d5c86e1f::t_1e029d2a16dac7 11
+src/components/manual-test-runs/components/ManualRunScenarioTable.tsx
+  s_4a6986f5e30b02::t_3a63a05c731f96 16-26,83-86,206
+src/components/test-scenarios/components/catalog/dialogs/manage-suite-scenarios/TestSuiteAddScenariosDialogView.tsx
+  s_5a9d90d5c86e1f::t_2a8181929f4ff1 92-117,120-134,137-147,153-172,175-230,232-323,325-332,340-341
+src/components/test-scenarios/components/catalog/CatalogFilters.tsx
+  s_5a9d90d5c86e1f::t_73334fba3ee328 371-391,412
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -25,6 +39,62 @@ src/components/prompts/utils/parsePromptError.ts
   "base_commit_sha": "17d8c44c063dd5a106439fad33ec1881c4599f2c",
   "prompts": {},
   "sessions": {
+    "s_0477bf3506c224": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20da5-7e4f-7d83-a3a0-562194342a41",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_267793e0141e74": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2083d-ac1d-7642-b864-62bc60504f3b",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_4a6986f5e30b02": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f8d6-6f17-7a30-ba74-369c96b5a28c",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_5a9d90d5c86e1f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f8e9-98c8-7d43-a1ed-eb5065269979",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_bb97e527c4de41": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20d78-d0b5-7190-aecf-a07ffd2cf2df",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_bc58a1834d5beb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20d32-8d10-72b3-b6cc-f98195ec6488",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_c22001f06eab09": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20a42-af33-7931-9fb8-bd4a652165e2",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
     "s_fb454cbe0d327e": {
       "agent_id": {
         "tool": "codex",
