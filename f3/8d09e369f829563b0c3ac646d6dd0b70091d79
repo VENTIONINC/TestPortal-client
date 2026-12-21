@@ -105,12 +105,19 @@ src/__tests__/components/test-scenarios/TestScenarioEditContainer.test.tsx
   s_267793e0141e74::t_a5f75bb487a4eb 124,126
 src/components/context-menu/context-menu.tsx
   s_4e164d05b02c19::t_9ee62f037b88ec 184
+src/components/prompts/hooks/usePromptBuilder.ts
+  s_fb454cbe0d327e::t_0d733749a0a399 60
 ---
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.5",
   "base_commit_sha": "f38d09e369f829563b0c3ac646d6dd0b70091d79",
   "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  },
   "sessions": {
     "s_1cdb3a72a3145f": {
       "agent_id": {
@@ -184,6 +191,14 @@ src/components/context-menu/context-menu.tsx
       },
       "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
     },
+    "s_7dc86b9f594ae7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19ca1-2d41-74d2-a58d-6ff9516e6d34",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
     "s_91f3b27e7d8749": {
       "agent_id": {
         "tool": "codex",
@@ -208,6 +223,14 @@ src/components/context-menu/context-menu.tsx
       },
       "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
     },
+    "s_b540c47c80a1bf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21791-182b-77d1-8a50-a939ebdb4c65",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
     "s_d6a947a24442f5": {
       "agent_id": {
         "tool": "codex",
@@ -215,6 +238,14 @@ src/components/context-menu/context-menu.tsx
         "model": "unknown"
       },
       "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_fb454cbe0d327e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20d8d-35a0-7780-917c-047574bab5c5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
     },
     "s_fbe32e58cf1208": {
       "agent_id": {

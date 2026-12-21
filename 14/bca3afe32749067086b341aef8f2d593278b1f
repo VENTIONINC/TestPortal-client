@@ -32,6 +32,14 @@ src/components/prompts/hooks/usePromptBuilder.ts
       },
       "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
     },
+    "s_e5fab0efa45a77": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c07-d559-7140-9b3e-20322aa61aa1",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    },
     "s_fb454cbe0d327e": {
       "agent_id": {
         "tool": "codex",
