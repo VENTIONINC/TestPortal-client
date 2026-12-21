@@ -1,0 +1,279 @@
+src/components/test-scenarios/tags/TagPanel.tsx
+  s_d9dcb35506cd69::t_969813d53b274c 11,59-202
+  s_69d35a046479f3::t_058fb5897b9d36 4-8,13-39
+  s_ba75bb1d0d11b7::t_212261e2cd1868 1-3,9-10,12,40-58,203-220
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/TagEditorForm.tsx
+  s_69d35a046479f3::t_35f2c6f6b8d546 1-12,14-23,25-57,59-63,65,67-101,103-110
+  s_d9dcb35506cd69::t_fa519b4226692c 13,24,58,64,66,102
+src/__tests__/pages/ManualTestRuns/ManualTestRunScenarioPage.test.tsx
+  s_267793e0141e74::t_dd90bfd8871117 46,50-51,70,76-79
+  s_c22001f06eab09::t_1d6d96e2ef7ce9 47-49,52-69,71-75
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  s_c22001f06eab09::t_6ed3449c692803 362-369,385-387,440-442
+  s_0477bf3506c224::t_2f10d7beda9447 380
+  s_267793e0141e74::t_97e7eeceb47f1e 72,131-132,149,165,177,195,208,243,255,370-379,381-384,388-389,741-744
+src/components/manual-test-runs/components/ManualRunScenarioTable.tsx
+  s_bb97e527c4de41::t_786011ae5c4f77 140-144,148-166,176
+  s_0477bf3506c224::t_d7d837b913218e 167-175,178-192,194-198,200-204,206-218,220-255,258-260,262-265,267,269-316
+  s_69d35a046479f3::t_4dac64b6248022 16-29,101-106,193,199,219
+src/__tests__/components/test-scenarios/tags/TagChips.test.tsx
+  s_267793e0141e74::t_e4471be54135f3 1-11,17-21,25,36-41,47-49
+  s_c22001f06eab09::t_e7661feea21202 12-16,22-24,26-35,42-46
+src/components/test-scenarios/containers/TestScenarioCreateContainer.tsx
+  s_c22001f06eab09::t_732e788d02c4ad 143-151
+  s_267793e0141e74::t_5c287c814aaafd 15-16,68,93,99,142,166
+  s_0477bf3506c224::t_1e0ec4a832bd41 132-133
+src/components/test-scenarios/scenarioClone.ts
+  s_267793e0141e74::t_d0b745d3a1f0a3 21
+src/components/test-scenarios/hooks/useTestScenarioDetail.ts
+  s_267793e0141e74::t_0443b2f33ea374 22
+src/components/test-scenarios/components/catalog/CatalogTableStates.tsx
+  s_267793e0141e74::t_0f0daf67f6ab59 4,53-67
+src/components/test-scenarios/tags/TagPicker.tsx
+  s_69d35a046479f3::t_32ccfbb517c6fa 1-51
+src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
+  s_267793e0141e74::t_4f1ae9a56e47ac 5,17-20,24-28,92-93,119-122,250,727-732,737,759,767,769,781,815,817,825,1088
+  s_c22001f06eab09::t_1382cf79835a83 21-23,196-249,777-780,821-824
+src/__tests__/components/test-scenarios/tags/BulkTagPicker.test.tsx
+  s_69d35a046479f3::t_30edc00fbed54f 1-51
+src/__tests__/components/test-scenarios/useTestScenarioDetail.test.tsx
+  s_c22001f06eab09::t_866b634446a02c 20
+  s_267793e0141e74::t_06e92857e6dd3a 96-99
+src/components/test-scenarios/tags/TagChips.tsx
+  s_c22001f06eab09::t_46cd375343ce65 19-24,28,30-58,62-68
+  s_267793e0141e74::t_97cbbd93e809c2 1-18,25-27,29,59-61,69-71
+src/components/manual-test-runs/components/ManualTestRunWorkspace/hooks/useManualRunScenarioFilters.ts
+  s_267793e0141e74::t_0840a25ca87745 19,24-27,31,33,45-58,60-66,82-84
+src/__tests__/components/test-scenarios/TestScenarioCatalogBoundary.test.tsx
+  s_c22001f06eab09::t_f26823f19071f1 149-156,167-174
+  s_0477bf3506c224::t_382db7818dbb2d 38
+  s_267793e0141e74::t_17e727e7b9db0e 93,108
+src/components/test-scenarios/hooks/useScenarioDraftTags.ts
+  s_267793e0141e74::t_b4ffe19ba2ff56 1-22,34-56
+  s_0477bf3506c224::t_dfdbbb6d771efc 23-33
+src/components/test-scenarios/components/ScenarioCardTags.tsx
+  s_267793e0141e74::t_c6309189ded2e3 1-89
+src/__tests__/redux/apis/extendedApi.test.ts
+  s_267793e0141e74::t_fd17eab772c525 111-112,114-121,123-130,139,148-149,153-154
+  s_c22001f06eab09::t_42926db9220954 113,122,131-138,140-147,150-152
+src/__tests__/components/test-scenarios/TestScenarioDetailBoundary.test.tsx
+  s_267793e0141e74::t_d6b50f14b6d89e 8,22,117
+src/components/test-scenarios/tags/BulkPanel.tsx
+  s_69d35a046479f3::t_e5834fb19c0cc8 1-93
+src/components/test-scenarios/components/TestScenarioCatalogView/TestScenarioCatalogView.tsx
+  s_69d35a046479f3::t_55604859c8b7b8 179,974,1016,1023,1039
+  s_267793e0141e74::t_7e0b3dc78beb76 68-71,493,859,908-911,964,975,1032,1057
+  s_0477bf3506c224::t_39e3f4f2d1b4f3 481-483,488,1058
+src/__tests__/components/test-scenarios/tags/TagPicker.test.tsx
+  s_69d35a046479f3::t_3fa7f8a18ba13b 1-47,65-98
+  s_d9dcb35506cd69::t_38556d28695885 48-64
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/hooks/useTagRequest.ts
+  s_69d35a046479f3::t_5f780f9c325f50 1-29
+src/__tests__/components/test-scenarios/TestScenarioDetailsView.test.tsx
+  s_c22001f06eab09::t_8ba876f00bfa3c 12-14,22
+  s_267793e0141e74::t_0d7f31a2ceb8ac 11,15
+src/components/test-scenarios/components/catalog/ScenarioSummaryCells.tsx
+  s_267793e0141e74::t_86bd0aa793988d 1-149
+src/components/manual-test-runs/components/ManualTestRunWorkspace/ManualRunScenarioFilters.tsx
+  s_267793e0141e74::t_3b2883752f9506 8,19,30-32
+  s_c22001f06eab09::t_64f464ffb1acfc 40-46,123-128
+src/components/test-scenarios/tags/ManageTagsButton.tsx
+  s_69d35a046479f3::t_6d4d99ce8c2b64 1-17
+src/__tests__/redux/apis/testScenarioApi.test.ts
+  s_267793e0141e74::t_f02b821364ed1c 42,68,90
+src/components/test-scenarios/components/catalog/types.ts
+  s_69d35a046479f3::t_51379cc0d8cfaa 51
+  s_267793e0141e74::t_eb2a5b80ba20eb 74-77
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_0477bf3506c224::t_ceb23452a08335 59,371-373
+  s_267793e0141e74::t_c61050127e71b3 164,179,352-356,361-364,368-370,374-383,388,393-397,403-404,409-413,492
+  s_c22001f06eab09::t_570a83db1d76b7 297,310,357-360,365-367,384-387,389-392,398-402,405-408,725-732,749-757,771-778,804,817,868
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/hooks/useManageTagsDialog.ts
+  s_69d35a046479f3::t_a592ca2272f304 1-12
+src/components/test-scenarios/components/catalog/CatalogHeader.tsx
+  s_267793e0141e74::t_dbd104a09dd06a 29,32,56,206
+src/__tests__/components/test-scenarios/TestScenarioEditContainer.test.tsx
+  s_267793e0141e74::t_a5f75bb487a4eb 16,22,50,176-183
+  s_c22001f06eab09::t_5abe23fd4d4d06 17-21
+src/components/test-scenarios/components/TestScenarioForm/hooks/useTestScenarioForm.ts
+  s_267793e0141e74::t_c97dd586a94ac5 37,53
+  s_c22001f06eab09::t_237e33a9e62fa9 107
+src/redux/apis/extendedApi.ts
+  s_267793e0141e74::t_c82a8ec861ecba 63-65,117-130,305
+src/components/test-scenarios/containers/TestScenarioEditContainer/hooks/useTestScenarioEdit.ts
+  s_c22001f06eab09::t_5dc3515347d554 142-144
+  s_267793e0141e74::t_18a19b0cb00133 28,71-75,141
+src/__tests__/components/test-scenarios/components/catalog/dialogs/manage-tags/ManageTagsDialog.test.tsx
+  s_69d35a046479f3::t_ef4871cd873029 9
+  s_d9dcb35506cd69::t_e4698c62b8b501 65-66,74-75,77,80,82-94,105,108,143,146,165
+  s_69d35a046479f3::t_cccb95e85ae9cc 6-8
+  s_d9dcb35506cd69::t_ff50c3789d6069 67-69,71-73
+  s_d9dcb35506cd69::t_41faa3791230cf 76
+  s_d9dcb35506cd69::t_897a86c26f6a0b 78-79
+  s_d9dcb35506cd69::t_d82d6c822f393f 81
+  s_d9dcb35506cd69::t_dceb0f9ed90f6f 95-97,102-104
+  s_d9dcb35506cd69::t_7ef2418aea43b9 106-107
+  s_d9dcb35506cd69::t_299e87ec98df1a 109-111,140-142
+  s_d9dcb35506cd69::t_3cc9a094805d23 144-145
+  s_d9dcb35506cd69::t_12fc40ad6892f0 147-149,162-164
+  s_d9dcb35506cd69::t_3c6c09cb5e726b 166
+src/components/test-scenarios/components/catalog/CompactScenarioTable.tsx
+  s_0477bf3506c224::t_0d9cb13ef1ddbd 69-70
+  s_267793e0141e74::t_0e2ce26dabb5db 5,7-8,11-13,95,97,104-106,108-113,134-135,141-143,165-170
+src/components/test-scenarios/tags/TagFilter.tsx
+  s_69d35a046479f3::t_e6962a2d42e2d5 1-88
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/hooks/useTagDeletion.ts
+  s_69d35a046479f3::t_7635994b9ded25 1-88
+src/components/test-scenarios/components/TestScenarioDetailsView.tsx
+  s_267793e0141e74::t_1b158b11d73b9b 12
+  s_c22001f06eab09::t_b72b16cb7e6c78 331-336
+src/redux/apis/generatedApi.ts
+  s_267793e0141e74::t_639fd3512793dc 818-914,1101,1105,1129,1153,1177,2133-2221,2320,2324,2348,2365,2382,2874-2876,3690-3697,3741,3852,3876,3880-3882,3937,3972,3991-3997,4026,4037,4236-4245
+src/__tests__/components/test-scenarios/tags/TagFilter.test.tsx
+  s_69d35a046479f3::t_d2158128424273 10-26
+  s_989e3586ae55b0::t_dafa6a0aa2c92f 1-9,27-75
+src/components/manual-test-runs/components/ManualTestRunWorkspace/ManualTestRunWorkspace.tsx
+  s_267793e0141e74::t_630f4021bc6669 152
+src/__tests__/components/test-scenarios/TestScenarioDetailContainer.test.tsx
+  s_267793e0141e74::t_20ac0491a83e60 78,82
+  s_c22001f06eab09::t_1853d8379cf7ce 79-81
+src/components/test-scenarios/containers/TestScenarioEditContainer/TestScenarioEditContainer.tsx
+  s_267793e0141e74::t_d19d26a7b6b81c 6,49,57
+  s_c22001f06eab09::t_b707648c7d955f 50-56
+src/components/test-scenarios/tags/BulkTagPicker.tsx
+  s_69d35a046479f3::t_e8a6a6bf759178 1-38
+src/components/test-scenarios/tags/tagUtils.ts
+  s_c22001f06eab09::t_44e8e39d0a4a3b 17-19,23-25,31,41-43,47-48
+  s_267793e0141e74::t_d169d132cd8d7a 1-8,15-16,20-22,26-30,32-40,44-46,49
+  s_d9dcb35506cd69::t_c73d97a6d73edf 9-14
+src/__tests__/components/test-scenarios/TestScenarioStepsEditor.test.tsx
+  s_c22001f06eab09::t_f79989aa9fe7fc 44
+src/components/test-scenarios/components/catalog/utils.ts
+  s_267793e0141e74::t_f3e010ec73ffe2 49-54
+src/__tests__/components/test-scenarios/TestScenarioCreateContainer.test.tsx
+  s_267793e0141e74::t_ea1621e6d1493b 1-97
+src/__tests__/components/manual-test-runs/ManualTestRunWorkspace.test.tsx
+  s_c22001f06eab09::t_2bc7ea3ffd7637 35,58-63,377-378,380-384,398-407,417-418,420-424
+  s_267793e0141e74::t_c24933962fe63a 374-376,379,385-397,408-416,419,425-441
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/TagsTable.tsx
+  s_69d35a046479f3::t_f91eef863da74f 1-136
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/hooks/useTagEditor.ts
+  s_69d35a046479f3::t_6476ec5a83f77a 1-10,12-23,27-30,32-43,45
+  s_d9dcb35506cd69::t_2520c19985c7af 11,24-26,31,44
+src/components/test-scenarios/tags/TagDisclosure.tsx
+  s_69d35a046479f3::t_8cf5bf289f6bb5 1-90
+src/components/test-scenarios/components/TestScenarioCatalogView/hooks/useCatalogDialogs.ts
+  s_69d35a046479f3::t_689c8a63effeea 11,28,42
+src/components/test-scenarios/components/catalog/dialogs/manage-tags/ManageTagsDialog.tsx
+  s_69d35a046479f3::t_19d2a15c1c9c22 5-44,46-238,240-260
+  s_d9dcb35506cd69::t_82dcbcf364e8b2 45,239,279
+  s_69d35a046479f3::t_25402cbb42b620 2-4
+  s_d9dcb35506cd69::t_a2916020ce743e 280-282
+src/components/test-scenarios/components/catalog/CatalogBulkActions.tsx
+  s_267793e0141e74::t_4b30af9d77ab13 10,18,40,140-141,143-148
+  s_bc58a1834d5beb::t_aa261732058f5b 17,39,142
+src/components/test-scenarios/tags/index.ts
+  s_267793e0141e74::t_9516ad533aff26 1-4
+  s_69d35a046479f3::t_e3c645f936b51b 5-8
+src/__tests__/components/test-scenarios/scenarioClone.test.ts
+  s_c22001f06eab09::t_7a6625c9457ee4 22
+  s_267793e0141e74::t_5a9f396ae83e42 36
+src/components/test-scenarios/components/catalog/CatalogFilters.tsx
+  s_69d35a046479f3::t_db3eb758f55094 481
+  s_267793e0141e74::t_e4f37e747f8096 10,371-374,397-400
+src/components/manual-test-runs/components/ScenarioExecution/ManualRunScenarioSidebar.tsx
+  s_c22001f06eab09::t_92c8d4962d992d 100-102
+  s_267793e0141e74::t_2ca8e5be62e739 8,99,103-104
+src/components/test-scenarios/components/TestScenarioForm/TestScenarioForm.tsx
+  s_267793e0141e74::t_333ce149bcb851 46-47,632
+src/__tests__/components/manual-test-runs/ManageScenariosDialog.test.tsx
+  s_267793e0141e74::t_57f4cb93d1c7bd 83
+src/components/test-scenarios/components/catalog/SuiteScenarioTable.tsx
+  s_267793e0141e74::t_ca80767d1030de 5,8-10,114,118-120,122-128,132-146,148-169
+  s_0477bf3506c224::t_f5a39739534350 86-87,170-187,189-194,196-198
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "404cce05e2bd20c712025db398e73fc6a0b56c96",
+  "prompts": {},
+  "humans": {
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  },
+  "sessions": {
+    "s_0477bf3506c224": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20da5-7e4f-7d83-a3a0-562194342a41",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_267793e0141e74": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2083d-ac1d-7642-b864-62bc60504f3b",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_69d35a046479f3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22bc4-41c5-79d2-b475-c9a32ec6ba8d",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_989e3586ae55b0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2897e-25e3-7510-b9c7-51492e2d78d6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_ba75bb1d0d11b7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297d9-4c33-7ff0-b80e-7a035bdf6d02",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_bb97e527c4de41": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20d78-d0b5-7190-aecf-a07ffd2cf2df",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_bc58a1834d5beb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20d32-8d10-72b3-b6cc-f98195ec6488",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_c22001f06eab09": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a20a42-af33-7931-9fb8-bd4a652165e2",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_d9dcb35506cd69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c82-5de7-74c0-9a2d-8d351c631a32",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
