@@ -37,6 +37,7 @@ src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
 src/__tests__/components/test-scenarios/TestScenarioCatalogView.test.tsx
   s_4e164d05b02c19::t_543c70552b513e 21-35,43-59,132-136,138-150,175-176,181-184,187-206,212-215,222-232,251-261,278-280,310-319,328-330,333-339,341-346,350-352,354-356,358-360,362-364,369-378,385-390,401-403,407-413,416-421,429-450,452-457,461-471,476-492,494-499,571-587,635-644,700-703,711-721,920-923,937-940,1008-1015,1020-1021,1040-1049,1060-1064,1066-1079,1091-1095,1107-1112,1136-1138,1145-1147,1156-1173,1176-1181,1199-1209,1235-1245,1250-1252,1254-1256,1260-1262,1273-1290,1305-1309,1318-1328,1336-1338,1341-1353,1359-1363,1371-1381,1395-1399,1404-1409,1415-1432,1458-1460,1462-1466,1474-1484,1501-1506,1519-1536,1548-1550,1553-1555,1563-1568,1573-1583,1585-1589,1613-1615,1634-1644
   s_1cdb3a72a3145f::t_305e25d354aedf 5,15-16,164-174,451,460,493,503,792-804,807,855,934-936,941-952,959-970,973,1053,1085,1098,1103-1106,1113-1132,1356-1358,1364-1370,1382-1394,1400-1403,1410-1414,1433-1457,1461,1467-1473,1485-1497
+  s_267793e0141e74::t_4f1ae9a56e47ac 688,731
 src/__tests__/components/test-scenarios/TestScenarioDetailBoundary.test.tsx
   s_4e164d05b02c19::t_25ea317d34c77e 65-70,72-79,96-105,159-161,167-169
 src/__tests__/components/test-scenarios/TestScenarioDetailContainer.test.tsx
@@ -272,6 +273,7 @@ src/redux/apis/baseApi.ts
   s_4e164d05b02c19::t_c63ad362dfc07b 63-64
 src/redux/apis/extendedApi.ts
   s_4e164d05b02c19::t_e696508fac60d6 40,45,47,49-53,55-61,92,104-112,130-138,141-150,153,156-157,160-161,164-165,168-169,172,175,178-179,182-183,186-187,190-191,194-195,198-199,202-203,206,209-216,296-300,311,314,317,320-324,328-332,339-343,347-351,355-359,371-375,382-388
+  s_267793e0141e74::t_c82a8ec861ecba 62
 src/redux/apis/generatedResultDetailApi.ts
   s_4e164d05b02c19::t_7ad15102f5ac5e 1-2,19,25,69,72-73,86-87,110-111
 src/redux/apis/generatedScenarioManagementApi.ts
@@ -416,6 +418,14 @@ src/components/test-scenarios/components/catalog/CatalogTableStates.tsx
         "tool": "codex",
         "id": "01a1f91c-0390-7ec0-8f27-fe583ff19a63",
         "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_267793e0141e74": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2083d-ac1d-7642-b864-62bc60504f3b",
+        "model": "gpt-6.2-astra"
       },
       "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
     },
