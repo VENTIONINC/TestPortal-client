@@ -1,0 +1,14 @@
+.github/workflows/test-portal.yml
+  h_a7ee58a11b75fb 23-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5947db35c51548e816d481b4ae048189cb5d89d0",
+  "prompts": {},
+  "humans": {
+    "h_a7ee58a11b75fb": {
+      "author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}
