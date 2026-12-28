@@ -47,6 +47,7 @@ export const FilterContainer = ({ config, filters, initialFilters, onApplyFilter
 
   return (
     <Box
+      data-filter-panel={showFilters ? 'expanded' : 'collapsed'}
       width={showFilters ? FILTER_PANEL_WIDTH : FILTER_COLLAPSED_WIDTH}
       transition={`width ${PANEL_TRANSITION}`}
       flexShrink={0}
@@ -64,6 +65,7 @@ export const FilterContainer = ({ config, filters, initialFilters, onApplyFilter
         {/* Collapsed View */}
         <Box
           gridArea="1 / 1"
+          inert={showFilters}
           opacity={showFilters ? 0 : 1}
           pointerEvents={showFilters ? 'none' : 'auto'}
           transform={showFilters ? 'translateX(-12px)' : 'translateX(0px)'}
@@ -81,6 +83,7 @@ export const FilterContainer = ({ config, filters, initialFilters, onApplyFilter
         {/* Expanded View */}
         <Box
           gridArea="1 / 1"
+          inert={!showFilters}
           opacity={showFilters ? 1 : 0}
           pointerEvents={showFilters ? 'auto' : 'none'}
           transform={showFilters ? 'translateX(0px)' : 'translateX(-24px)'}

@@ -16,6 +16,7 @@ export type CategoriesChartDatum = {
 };
 
 export type MetricsBarChartProps = {
+  embedded?: boolean;
   title?: string;
   data: CategoriesChartDatum[];
   series: CategorySeries[];

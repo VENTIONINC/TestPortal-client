@@ -1,0 +1,74 @@
+/* Copyright 2026 VENSOLUTIONSGROUP LTD
+ * SPDX-License-Identifier: Apache-2.0 */
+
+.dashboard-area {
+  container: dashboard / inline-size;
+  overflow-x: clip;
+}
+
+.dashboard-content [data-filter-panel] {
+  overflow: clip;
+}
+
+/* Leave 320px for the widget and 48px for both page gutters beside either panel. */
+@container dashboard (width < 440px) {
+  .dashboard-content:has([data-filter-panel='collapsed']) {
+    flex-direction: column;
+  }
+
+  .dashboard-content [data-filter-panel='collapsed'] {
+    position: relative;
+    top: auto;
+    height: auto;
+    transition: none;
+  }
+}
+
+@container dashboard (width < 725px) {
+  .dashboard-content:has([data-filter-panel='expanded']) {
+    flex-direction: column;
+  }
+
+  .dashboard-content [data-filter-panel='expanded'] {
+    position: relative;
+    top: auto;
+    width: 100%;
+    height: auto;
+    transition: none;
+  }
+
+  .dashboard-content [data-filter-panel='expanded'] > div {
+    width: 100%;
+  }
+}
+
+.dashboard-header {
+  container: dashboard-header / inline-size;
+}
+
+@container dashboard-header (width < 700px) {
+  .dashboard-header .chakra-container {
+    padding-inline: 8px;
+  }
+
+  .dashboard-header .chakra-heading {
+    font-size: 1rem;
+  }
+
+  .dashboard-header .chakra-heading + div {
+    gap: 4px;
+    margin-right: 4px;
+  }
+
+  .dashboard-header [aria-label='Upload'] {
+    padding-inline: 8px;
+  }
+
+  .dashboard-header [aria-label='Upload'] p {
+    display: none;
+  }
+}
+
+.dashboard-content .react-grid-item {
+  transition: none;
+}

@@ -82,17 +82,17 @@ describe('ProductQualityWidget', () => {
     mockedIssuesQuery.mockImplementation(
       (args) =>
         ({
-          data: {
+          currentData: {
             issues:
               typeof args !== 'symbol' && args.statFrom === '2026-08-04'
                 ? [issue({ bug: 1, infra: 0, performance: 0, script: 0, other: 0 }, 0, 1, 1)]
                 : [],
           },
-          isLoading: false,
+          isFetching: false,
         }) as never,
     );
     mockedDashboardQuery.mockReturnValue({
-      data: {
+      currentData: {
         history: [
           { date: '2026-08-04', metrics: { total: 1, passed: 0, failed: 2 } },
           { date: '2026-08-05', metrics: { total: 0, passed: 0, failed: 0 } },
@@ -100,13 +100,31 @@ describe('ProductQualityWidget', () => {
           { date: '2026-08-07', metrics: { total: 0, passed: 0, failed: 0 } },
         ],
       },
-      isLoading: false,
+      isFetching: false,
     } as never);
   });
 
   afterEach(() => {
     vi.useRealTimers();
     vi.clearAllMocks();
+  });
+
+  it('waits for independent queries and distinguishes low coverage from a score', () => {
+    mockedIssuesQuery.mockReturnValueOnce({ isFetching: true } as never);
+    const widget = () => createElement(ProductQualityWidget, { period: '2' });
+    const { rerender } = render(widget());
+    expect(screen.queryByText('No test runs')).not.toBeInTheDocument();
+    expect(screen.queryByText('100%')).not.toBeInTheDocument();
+    rerender(widget());
+    expect(screen.getByText('100%')).toBeInTheDocument();
+    mockedDashboardQuery.mockReturnValue({
+      currentData: { history: [{ date: '2026-08-06', metrics: { total: 10, failed: 9 } }] },
+    } as never);
+    rerender(widget());
+    expect(screen.getByText('Not enough data')).toBeInTheDocument();
+    mockedIssuesQuery.mockReturnValueOnce({ isError: true } as never);
+    rerender(widget());
+    expect(screen.getByText('Product quality unavailable.')).toBeInTheDocument();
   });
 
   it('shows the comparison when the previous period has runs even below the current linking threshold', () => {

@@ -152,7 +152,11 @@ const DashboardContent = () => {
   );
 
   const dateRange = getDashboardDateRange(period);
-  const { data, isLoading, error } = useGetApiV2ProjectsByProjectIdDashboardQuery({
+  const {
+    currentData: data,
+    isFetching,
+    error,
+  } = useGetApiV2ProjectsByProjectIdDashboardQuery({
     projectId: selectedProjectId,
     period: dateRange ? DEFAULT_PERIOD : period,
     ...dateRange,
@@ -227,7 +231,7 @@ const DashboardContent = () => {
 
   if (error) {
     return (
-      <MainTemplate pageHeader="Dashboard" actionButton={actionButton}>
+      <MainTemplate pageHeader="Dashboard" dashboardLayout collapseSidebarOnNarrow actionButton={actionButton}>
         <Alert.Root status="error">
           <Alert.Indicator />
           <Alert.Content>
@@ -239,12 +243,14 @@ const DashboardContent = () => {
   }
 
   return (
-    <MainTemplate pageHeader="Dashboard" actionButton={actionButton}>
+    <MainTemplate pageHeader="Dashboard" dashboardLayout collapseSidebarOnNarrow actionButton={actionButton}>
       <FormProvider {...formMethods}>
-        <Flex align="stretch" gap={6}>
-          <Filter config={dynamicFilterConfig} {...filterProps} />
-          <DashboardGrid summary={summary} history={history} isLoading={isLoading} period={period} />
-        </Flex>
+        <div className="dashboard-area">
+          <Flex className="dashboard-content" align="stretch">
+            <Filter config={dynamicFilterConfig} {...filterProps} />
+            <DashboardGrid summary={summary} history={history} isLoading={isFetching || !data} period={period} />
+          </Flex>
+        </div>
       </FormProvider>
     </MainTemplate>
   );
