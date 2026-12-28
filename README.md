@@ -75,6 +75,21 @@ Open the local URL printed by Vite, normally [http://localhost:5173](http://loca
 
 To populate results, follow the [CLI usage guide](https://github.com/VENTIONINC/TestPortal-cli#-usage) to upload a report to the same backend.
 
+## Publish Vitest results to Test Portal
+
+The [Test Portal workflow](.github/workflows/test-portal.yml) runs manually. In Test Portal, open **Settings → Upload API Keys → Generate API Key** and choose the destination project (Test Portal Development for this client). In GitHub, open **Settings → Secrets and variables → Actions** and add:
+
+- Repository variable `TEST_PORTAL_URL` — the full upload endpoint, for example `https://portal.example.com/api/v2/upload-ctrf-report-api-key`.
+- Repository secret `TEST_PORTAL_API_KEY` — the upload key for that project. The key selects the destination.
+
+Open **Actions → Test Portal → Run workflow**, select a trusted revision of `main` and start the run. Vitest uses a localhost URL for mocked requests. No local server is required.
+
+A failing suite keeps the job red. If Vitest writes JSON, the CLI still attempts publication. Missing settings fail the publish step. Download **test-portal-reports** within seven days to inspect the available files, `vitest.json` and `report.ctrf.json`. Treat failure details as sensitive.
+
+CLI 2.1.1 can log an upload failure and exit successfully. In **Results**, select the destination project and run date. Match the execution name to the GitHub run number and check the start time. Compare counts by status with both files, counting Vitest pending assertions as skipped. Check `results.environment.buildUrl` in CTRF against the Actions run before retrying to avoid duplicate imports.
+
+See the [GitHub Actions guide](https://ventioninc.github.io/TestPortal-documentation/docs/integrations/github-actions) for the full workflow and troubleshooting steps.
+
 ## Development
 
 | Command                 | Purpose                                                           |
