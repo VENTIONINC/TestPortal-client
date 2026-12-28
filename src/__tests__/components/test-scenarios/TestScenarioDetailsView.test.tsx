@@ -110,13 +110,14 @@ describe('TestScenarioDetailsView', () => {
 
   it('shows the local update time with the updater and keeps the creation date', () => {
     const updatedAt = new Date(2026, 11, 7, 14, 35, 52).toISOString();
-    renderView({ updatedAt, updatedBy: { id: 'user-2', name: 'Ada Lovelace', email: 'ada@example.test' } });
+    const createdAt = new Date(2026, 11, 6, 9, 5, 37).toISOString();
+    renderView({ createdAt, updatedAt, updatedBy: { id: 'user-2', name: 'Ada Lovelace', email: 'ada@example.test' } });
     const time = screen.getByText('7 Dec 2026, 14:35');
     expect(time).toHaveAttribute('datetime', updatedAt);
     expect(time.parentElement).toHaveTextContent('Updated 7 Dec 2026, 14:35 by Ada L.');
-    expect(
-      screen.getByText(`Created ${new Date(scenario.createdAt).toLocaleDateString('en-US')} by Creator`),
-    ).toBeVisible();
+    const created = screen.getByText('6 Dec 2026, 09:05');
+    expect(created).toHaveAttribute('datetime', createdAt);
+    expect(created.parentElement).toHaveTextContent('Created 6 Dec 2026, 09:05 by Creator');
   });
 
   it('shows the update time without attribution when the updater is unknown', () => {

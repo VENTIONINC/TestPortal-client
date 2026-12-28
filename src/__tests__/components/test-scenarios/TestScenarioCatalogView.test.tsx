@@ -1054,7 +1054,7 @@ describe('TestScenarioCatalogView', () => {
     expect(updated.parentElement).toHaveAttribute('tabindex', '0');
     expect(updated.closest('[data-tooltip-content]')).toHaveAttribute(
       'data-tooltip-content',
-      `September 2, ${new Date().getFullYear()} · Ada Lovelace`,
+      `2 Sep ${new Date().getFullYear()}, 12:00 · Ada Lovelace`,
     );
     expect(screen.getByText('M1')).toBeInTheDocument();
     expect(screen.queryByText('9/1/2026')).not.toBeInTheDocument();
@@ -1098,7 +1098,7 @@ describe('TestScenarioCatalogView', () => {
     expect(screen.getByText('Ada L.')).toBeInTheDocument();
     expect(
       screen.getByText(`2 Sep ${new Date().getFullYear()}, 12:00`).closest('[data-tooltip-content]'),
-    ).toHaveAttribute('data-tooltip-content', `September 2, ${new Date().getFullYear()} · Ada Lovelace`);
+    ).toHaveAttribute('data-tooltip-content', `2 Sep ${new Date().getFullYear()}, 12:00 · Ada Lovelace`);
     expect(screen.getByText('M1')).toBeInTheDocument();
     expect(screen.queryByRole('columnheader', { name: /Details|Created by|Created/ })).not.toBeInTheDocument();
   });

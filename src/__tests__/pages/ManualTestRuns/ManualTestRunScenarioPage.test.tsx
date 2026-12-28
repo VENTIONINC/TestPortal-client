@@ -43,6 +43,41 @@ beforeEach(() => {
   saveEvidence.mockReset().mockReturnValue({ unwrap: () => Promise.resolve() });
 });
 
+it.each([null, new Date(2026, 11, 7, 13, 18, 59).toISOString()])(
+  'shows history and completion with completedAt %s',
+  (completedAt) => {
+    state.run = {
+      id: 'r',
+      projectId: 'p',
+      title: 'Run',
+      status: 'completed',
+      completedAt,
+      scenarios: [
+        {
+          id: 's',
+          sourceScenarioId: 'source',
+          sourceScenarioKey: 'S-1',
+          title: 'Scenario',
+          tags: [],
+          result: 'passed',
+          requirementContext: [],
+          steps: [],
+          resultHistory: [{ id: 'e', result: 'passed', resultAt: new Date(2026, 11, 7, 9, 5).toISOString() }],
+        },
+      ],
+    };
+    render(
+      <ChakraProvider>
+        <ManualTestRunScenarioPage />
+      </ChakraProvider>,
+    );
+    expect(screen.getByText('Passed · 7 Dec 2026, 09:05')).toBeVisible();
+    expect(screen.getByText(/^Run completed/)).toHaveTextContent(
+      completedAt ? 'Run completed on 7 Dec 2026, 13:18.' : 'Run completed.',
+    );
+  },
+);
+
 it.each([
   ['in_progress', false],
   ['completed', false],

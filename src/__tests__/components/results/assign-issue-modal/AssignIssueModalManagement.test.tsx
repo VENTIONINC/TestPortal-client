@@ -18,7 +18,7 @@ const mocks = vi.hoisted(() => ({
       generatedTestCase: null,
       location: 'checkout.spec.ts:1',
     },
-    result: { id: 'result-1', attempt: 1, startTime: '2026-10-01T12:00:00Z', duration: 20 },
+    result: { id: 'result-1', attempt: 1, startTime: new Date(2026, 9, 1, 12, 0, 35).toISOString(), duration: 20 },
     assignments: { confirmed: null, suggestions: [] },
   },
   scenario: {
@@ -44,7 +44,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/components/results/assign-issue-modal/useAssignIssueModal', async () => {
   const React = await import('react');
   return {
-    useAssignIssueModal: () => {
+    useAssignIssueModal: ({ mode }: { mode: string }) => {
       const [form, setForm] = React.useState({
         name: 'Draft issue',
         description: 'Draft description',
@@ -52,7 +52,7 @@ vi.mock('@/components/results/assign-issue-modal/useAssignIssueModal', async () 
       });
       const noop = () => undefined;
       return {
-        state: { status: 'unassigned', form, closed: false, requestId: 1 },
+        state: { status: mode === 'confirmed' ? 'confirmed-edit' : 'unassigned', form, closed: false, requestId: 1 },
         context: mocks.context,
         contextQuery: { isError: false, refetch: vi.fn() },
         actions: {
@@ -126,6 +126,30 @@ vi.mock('@/redux/apis/extendedApi', () => ({
 
 import { AssignIssueModal } from '@/components/results/assign-issue-modal/AssignIssueModal';
 import { ChakraProvider } from '@/components/ui';
+
+describe('AssignIssueModal header', () => {
+  it.each([
+    ['assign', 'Assign Issue'],
+    ['confirmed', 'Edit Issue'],
+    ['context', 'Result details'],
+  ] as const)('reserves space for Close beside the timestamp in %s mode', (mode, title) => {
+    render(
+      <ChakraProvider>
+        <AssignIssueModal
+          resultErrorId="error-1"
+          projectId="project-1"
+          mode={mode}
+          closeDialog={vi.fn()}
+          closeAllDialogs={vi.fn()}
+        />
+      </ChakraProvider>,
+    );
+
+    const heading = screen.getByRole('heading', { name: new RegExp(title) });
+    expect(heading).toHaveTextContent('Attempt #1 · Started 1 Oct 2026, 12:00 · Duration 00m 00s');
+    expect(getComputedStyle(heading.parentElement!).paddingInlineEnd).toBe('var(--chakra-spacing-12)');
+  });
+});
 
 describe('AssignIssueModal scenario management', () => {
   it('keeps the real issue draft and category through search, inspection, cancellation and evidence tabs', async () => {

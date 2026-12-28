@@ -1,12 +1,9 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
-import { format, isValid, parseISO } from 'date-fns';
+import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 
 export const ScenarioUpdateTime = ({ value }: { value?: string | null }) => {
-  if (!value) return <>Unknown</>;
-  const date = parseISO(value);
-  if (!isValid(date)) return <>Unknown</>;
-
-  return <time dateTime={value}>{format(date, 'd MMM yyyy, HH:mm')}</time>;
+  const label = formatRecordTimestamp(value);
+  return value && label ? <time dateTime={value}>{label}</time> : <>Unknown</>;
 };

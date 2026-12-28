@@ -31,6 +31,7 @@ import {
   LuWandSparkles,
 } from 'react-icons/lu';
 
+import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 import { Badge, Dialog, DialogBody, DialogFooter, Input, Textarea, Tooltip, toaster } from '@/components/ui';
 import { ResultCategory } from '@/types';
 import type { DefaultDialogProps } from '@/types';
@@ -96,12 +97,7 @@ export function getResultDialogTitle(
   const mainTitle = isContextOnly ? 'Result details' : existingTitle;
   if (!result) return 'Result';
 
-  const startedAt = new Date(result.startTime).toLocaleString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
+  const startedAt = formatRecordTimestamp(result.startTime) ?? '—';
 
   return (
     <>
@@ -136,7 +132,7 @@ export function AssignIssueModal({
       title={getResultDialogTitle(context?.result, isContextOnly, isConfirmedIssueStatus(state.status))}
       onClose={actions.close}
       size="xl"
-      headerProps={{ bg: 'white', _dark: { bg: 'transparent' } }}
+      headerProps={{ pe: 12, bg: 'white', _dark: { bg: 'transparent' } }}
       initialFocusEl={() => (isContextOnly || isReadOnly ? null : nameInputRef.current)}
       contentProps={{
         h: 'min(750px, calc(100dvh - 8rem))',

@@ -3,6 +3,7 @@
 
 import { Box, Button, HStack, Text, VStack } from '@chakra-ui/react';
 
+import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 import type { ManualTestRunSummary } from '@/redux/apis/generatedApi';
 
 import { MANUAL_RUN_STATUS } from '../../constants';
@@ -16,6 +17,7 @@ interface ManualRunSidebarItemProps {
 }
 
 export const ManualRunSidebarItem = ({ item, selected, onSelectRun }: ManualRunSidebarItemProps) => {
+  const timestamp = formatRecordTimestamp(item.completedAt ?? item.startedAt);
   const markedCount = item.scenarioCount - item.untestedCount;
   const cardProps = {
     'aria-current': selected,
@@ -46,6 +48,7 @@ export const ManualRunSidebarItem = ({ item, selected, onSelectRun }: ManualRunS
         h="auto"
         minH="0"
         w="full"
+        whiteSpace="normal"
         px={2}
         py={2}
         justifyContent="flex-start"
@@ -67,6 +70,7 @@ export const ManualRunSidebarItem = ({ item, selected, onSelectRun }: ManualRunS
               {item.title}
             </Text>
             <Text fontSize="xs" color="text.secondary" _groupHover={{ color: 'text.main' }}>
+              {timestamp && `${timestamp} · `}
               {item.passedCount}/{item.scenarioCount} passed
             </Text>
           </VStack>
@@ -92,11 +96,8 @@ export const ManualRunSidebarItem = ({ item, selected, onSelectRun }: ManualRunS
           {item.title}
         </Text>
         <Text fontSize="xs" color="text.secondary" _groupHover={{ color: 'text.main' }}>
-          {new Date(item.completedAt ?? item.startedAt).toLocaleDateString(undefined, {
-            month: 'short',
-            day: 'numeric',
-          })}{' '}
-          · {markedCount}/{item.scenarioCount} marked
+          {timestamp && `${timestamp} · `}
+          {markedCount}/{item.scenarioCount} marked
         </Text>
         <ManualRunProgress
           label={`${markedCount} of ${item.scenarioCount} marked`}

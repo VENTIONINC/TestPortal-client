@@ -4,6 +4,7 @@
 import { Box, HStack, Link as ChakraLink, Table, Text } from '@chakra-ui/react';
 import { Link as RouterLink } from 'react-router';
 
+import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 import { Tooltip } from '@/components/ui';
 
 import { TagChips } from '../../tags/TagChips';
@@ -20,7 +21,7 @@ export const ScenarioSummaryHeaders = ({ showFolder = true }: { showFolder?: boo
     {showFolder && <Table.ColumnHeader w="116px">Folder</Table.ColumnHeader>}
     <Table.ColumnHeader w="140px">Tags</Table.ColumnHeader>
     <Table.ColumnHeader w="130px">Author</Table.ColumnHeader>
-    <Table.ColumnHeader w="120px">Updated</Table.ColumnHeader>
+    <Table.ColumnHeader w="148px">Updated</Table.ColumnHeader>
   </>
 );
 
@@ -48,7 +49,7 @@ export const ScenarioSummaryCells = ({
   const priorityStyle = priority ? priorityColors[priority] : undefined;
 
   const author = scenario.createdBy.name || scenario.createdBy.email || 'Unknown author';
-  const date = new Date(scenario.updatedAt);
+
   return (
     <>
       <Table.Cell>
@@ -139,7 +140,10 @@ export const ScenarioSummaryCells = ({
         </Tooltip>
       </Table.Cell>
       <Table.Cell whiteSpace="nowrap" color="text.secondary">
-        <Tooltip content={`${date.toLocaleDateString('en-US', { dateStyle: 'long' })} · ${author}`}>
+        <Tooltip
+          contentProps={{ maxW: 'min(480px, 90vw)' }}
+          content={`${formatRecordTimestamp(scenario.updatedAt) ?? 'Unknown'} · ${author}`}
+        >
           <Text as="span" tabIndex={0} fontSize="xs">
             <ScenarioUpdateTime value={scenario.updatedAt} />
           </Text>

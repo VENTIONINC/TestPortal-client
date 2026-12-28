@@ -1,20 +1,6 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
-export const toStartTime = (date: string | Date): string => {
-  if (!date) {
-    throw new Error('Unable to convert toStartTime: missing date');
-  }
-
-  const value: Date = typeof date === 'string' ? new Date(date) : date;
-
-  return new Intl.DateTimeFormat('en-US', {
-    hour: 'numeric',
-    minute: 'numeric',
-    second: 'numeric',
-  }).format(value);
-};
-
 export const toDuration = (duration: string | number | null | undefined): string => {
   if (!duration) {
     // handles null, undefined, empty string, 0

@@ -4,6 +4,7 @@
 import { Box, Text, VStack, Flex, Button, HStack, Input } from '@chakra-ui/react';
 import { LuCopy, LuTrash } from 'react-icons/lu';
 
+import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 import { useGetApiV2UploadKeysQuery, useDeleteApiV2UploadKeysByIdMutation } from '@/redux/apis/generatedApi';
 import { useGenerateApiKeyDialog, useConfirmApiKeyDeletionDialog } from '@/components/ui/components/Dialogs';
 import { toaster, InputGroup } from '@/components/ui';
@@ -108,13 +109,13 @@ export function UploadApiSettings() {
           {apiKeys.map((key) => (
             <Box key={key.id} p={4} border="1px" borderColor="border.main" borderRadius="md" bg="bg.page">
               <VStack align="stretch" gap={3}>
-                <HStack justify="space-between">
+                <HStack justify="space-between" wrap="wrap">
                   <Text fontWeight="semibold" fontSize="md" color="text.main">
                     {key.projectName}
                   </Text>
                   <HStack gap={2}>
                     <Text fontSize="sm" color="text.muted">
-                      Created: {new Date(key.createdAt).toLocaleDateString()}
+                      Created: {formatRecordTimestamp(key.createdAt) ?? '—'}
                     </Text>
                     <Button
                       size="sm"
