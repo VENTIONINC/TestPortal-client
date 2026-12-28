@@ -1,0 +1,19 @@
+.github/workflows/test-portal.yml
+  s_8fb4f159a80ce8::t_f91ac2d15deebb 27-31,33-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a581147c921e21fc85af362aec75b5b6a2309757",
+  "prompts": {},
+  "sessions": {
+    "s_8fb4f159a80ce8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bc3b-1631-7dd0-986b-ac593bd8ebd1",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}
