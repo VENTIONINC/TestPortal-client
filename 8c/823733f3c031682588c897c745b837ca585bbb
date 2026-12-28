@@ -1,0 +1,63 @@
+src/__tests__/components/dashboard/DashboardContainer.test.tsx
+  s_94af166b1a2c2c::t_760b36c582cba2 82-84,119-130
+src/__tests__/components/dashboard/DashboardGrid.test.tsx
+  s_ab48f2a1559649::t_def8e28252f3c4 4-5,7-9,22-107
+src/__tests__/components/dashboard/ProductQualityWidget.test.ts
+  s_94af166b1a2c2c::t_cf3d74a87c8d99 85,91,95,103,112-129
+src/__tests__/components/dashboard/containers/DashboardGrid.test.tsx
+  s_94af166b1a2c2c::t_9a7e070f34187f 1-125
+src/__tests__/components/dashboard/containers/useGridWidth.test.ts
+  s_94af166b1a2c2c::t_17a798b894796f 1-49
+src/__tests__/components/dashboard/utils/layout.test.ts
+  s_ab48f2a1559649::t_29ddaa00f2e36d 1-222
+src/components/dashboard/components/DashboardChart/components/FailureBreakdownChart/index.tsx
+  s_ab48f2a1559649::t_885ac358940842 4,8-10,14-16,18-20,26,57-58,62
+src/components/dashboard/components/DashboardChart/components/HistoryRegressionRunChart/index.tsx
+  s_ab48f2a1559649::t_cc89fb5bd3a7d8 4,9,12-25,50-51,55
+src/components/dashboard/components/DashboardChart/components/PassRateChart/index.tsx
+  s_ab48f2a1559649::t_033514742b76c9 4,9,12-25,49-50,54
+src/components/dashboard/components/DashboardChart/useChartControls.ts
+  s_ab48f2a1559649::t_bd560bd3b3ce5c 1-17
+src/components/dashboard/components/ProductQualityWidget/index.tsx
+  s_94af166b1a2c2c::t_3529c160e75acd 96-100,106-110,116-120,132-133,135,172,207,282,284-285,319,402-417
+src/components/dashboard/components/TestDescription/components/donutChart.tsx
+  s_ab48f2a1559649::t_7b407323e8330e 18,28,34,38-45,47-48,50-61,68-70,83,95,99,105-123
+src/components/dashboard/components/TestDescription/components/stats.tsx
+  s_94af166b1a2c2c::t_b7b272f5d9efa5 9,12-16,20-28
+src/components/dashboard/containers/useGridWidth.ts
+  s_94af166b1a2c2c::t_7dd8507c41ea52 1-29
+src/components/dashboard/utils/layout.ts
+  s_ab48f2a1559649::t_84df1da5e1796b 1-226
+src/components/ui/components/Charts/MetricsBarChart.tsx
+  s_94af166b1a2c2c::t_645b28021b7c1c 33,102-107,109,111-113,124,142,160-168,170,172-189,193-205,211,222,238,247,257-268,275-276,292,311-312
+src/components/ui/components/Filter/containers/index.tsx
+  s_94af166b1a2c2c::t_19d7525436ee8c 50,68,86
+src/components/ui/components/Templates/MainTemplate.tsx
+  s_94af166b1a2c2c::t_8f757db5d33e12 18,37,54,88
+src/types/charts.ts
+  s_94af166b1a2c2c::t_c2e83ea9d2067c 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8c823733f3c031682588c897c745b837ca585bbb",
+  "prompts": {},
+  "sessions": {
+    "s_94af166b1a2c2c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bc3c-d7a5-7a20-930b-160e79f62c23",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_ab48f2a1559649": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bca1-64f4-7a30-9cdd-3a9f598f0aef",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
