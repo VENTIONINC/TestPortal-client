@@ -15,7 +15,7 @@ interface FilterProps {
   projectId: string;
   selectedIds: string[];
   onChange: (ids: string[]) => void;
-  counts: Record<string, number>;
+  counts?: Record<string, number>;
 }
 
 export function TagFilter({ projectId, selectedIds, onChange, counts }: FilterProps) {

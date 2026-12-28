@@ -18,6 +18,7 @@ vi.mock('@/components/test-scenarios/components/SuitePicker', () => ({
 }));
 
 const scenario: TestScenario = {
+  isAutomated: false,
   revision: 1,
   tags: [],
   suites: [{ id: 'suite-1', name: 'Smoke R2.4' }],
@@ -67,6 +68,17 @@ const renderView = (overrides: Partial<TestScenario> = {}) =>
   );
 
 describe('TestScenarioDetailsView', () => {
+  it('shows a read-only Automated label in the sidebar for a marked scenario', () => {
+    renderView({ isAutomated: true });
+    expect(screen.getByTestId('scenario-detail-sidebar')).toContainElement(screen.getByText('Automated'));
+    expect(screen.queryByRole('checkbox', { name: 'Automated' })).not.toBeInTheDocument();
+  });
+
+  it('omits the automation label for an unmarked scenario', () => {
+    renderView({ isAutomated: false });
+    expect(screen.queryByText('Automated')).not.toBeInTheDocument();
+  });
+
   it('places folder and priority in the sidebar and the scenario key in the breadcrumb', () => {
     renderView();
     expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toHaveTextContent('TMS-1');

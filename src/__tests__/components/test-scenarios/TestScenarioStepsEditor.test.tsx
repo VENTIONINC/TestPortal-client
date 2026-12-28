@@ -40,6 +40,7 @@ const mockedDelete = vi.mocked(useDeleteApiV2TestScenariosByScenarioIdStepsAndSt
 const mockedReorder = vi.mocked(usePutApiV2TestScenariosByScenarioIdStepsOrderMutation);
 
 const scenario: TestScenario = {
+  isAutomated: false,
   revision: 1,
   tags: [],
   suites: [],

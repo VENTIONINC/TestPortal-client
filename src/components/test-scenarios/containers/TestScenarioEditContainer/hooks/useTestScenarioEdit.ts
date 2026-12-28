@@ -39,7 +39,7 @@ export const useTestScenarioEdit = (projectId: string, scenarioId: string, onSav
   }, []);
 
   useEffect(() => {
-    if (detail.scenario && !baseline) setBaseline(detail.scenario);
+    if (detail.scenario && typeof detail.scenario.isAutomated === 'boolean' && !baseline) setBaseline(detail.scenario);
   }, [baseline, detail.scenario]);
 
   const adopt = (scenario: TestScenario) => {
@@ -50,7 +50,7 @@ export const useTestScenarioEdit = (projectId: string, scenarioId: string, onSav
   };
 
   const handleSubmit: TestScenarioFormProps['onSubmit'] = async (values, steps, folderId, collections) => {
-    if (inFlight.current || !baseline) return;
+    if (inFlight.current || !baseline || !detail.scenario) return;
     const fields = getTestScenarioPatchPayload(values, getTestScenarioEditableValues(baseline));
     const finalSteps = steps.map(({ id, action, expectedResult }) => ({
       ...(id ? { id } : {}),
@@ -134,17 +134,20 @@ export const useTestScenarioEdit = (projectId: string, scenarioId: string, onSav
     }
   };
 
-  const scenario = baseline ?? detail.scenario;
+  const loaded = baseline ?? detail.scenario;
+  const missingStatus = loaded && typeof loaded.isAutomated !== 'boolean';
+  const scenario = missingStatus ? undefined : loaded;
 
   return {
     scenario,
+    suspended: Boolean(baseline && !detail.scenario),
     tags: detail.scenario?.tags ?? [],
     onTagsAssigned: () => {
       changedTags.current = true;
     },
     isLoading: !scenario && detail.isLoading,
     isUnavailable: detail.isUnavailable,
-    isError: detail.isError,
+    isError: detail.isError || Boolean(missingStatus),
     retry: detail.refetch,
     allowNavigation,
     hasUnsavedChanges: dirty && !saved,

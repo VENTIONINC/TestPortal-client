@@ -76,6 +76,7 @@ describe('Test Scenario structured payload helpers', () => {
     expect(getTestScenarioCreatePayload('project-1', { title: 'Checkout', scenarioKey: 'ignored' })).toEqual({
       projectId: 'project-1',
       title: 'Checkout',
+      isAutomated: false,
       priority: 'medium',
     });
     expect(
@@ -104,6 +105,7 @@ describe('Test Scenario structured payload helpers', () => {
 
     expect(getTestScenarioCreatePayload('project-1', { ...persisted, details: '  ' }, steps)).toEqual({
       projectId: 'project-1',
+      isAutomated: false,
       priority: 'medium',
       title: 'Checkout',
       preconditions: 'Signed in',
@@ -112,6 +114,7 @@ describe('Test Scenario structured payload helpers', () => {
     });
     expect(getTestScenarioCreatePayload('project-1', { title: 'Checkout' })).toEqual({
       projectId: 'project-1',
+      isAutomated: false,
       priority: 'medium',
       title: 'Checkout',
     });
@@ -151,12 +154,13 @@ describe('Test Scenario structured payload helpers', () => {
     expect(getTestScenarioCreatePayload('project-1', values)).toEqual({
       projectId: 'project-1',
       title: 'Checkout',
+      isAutomated: false,
       priority: 'high',
       relatedIssueUrl: 'https://example.test/TP-20',
     });
     expect(
       getTestScenarioCreatePayload('project-1', { title: 'Checkout', priority: '', relatedIssueUrl: ' ' }),
-    ).toEqual({ projectId: 'project-1', title: 'Checkout', priority: 'medium' });
+    ).toEqual({ projectId: 'project-1', title: 'Checkout', priority: 'medium', isAutomated: false });
   });
 
   it('preserves omitted metadata, clears explicitly empty metadata and skips unchanged values', () => {

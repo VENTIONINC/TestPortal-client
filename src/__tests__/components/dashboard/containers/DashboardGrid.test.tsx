@@ -7,6 +7,23 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { DashboardGrid } from '@/components/dashboard/containers/DashboardGrid';
 import { ChakraProvider } from '@/components/ui';
 
+vi.mock('@/components/dashboard/components/AutomationCoverageWidget', () => ({
+  AutomationCoverageWidget: ({
+    projectId,
+    filters,
+    setFilters,
+  }: {
+    projectId: string;
+    filters: { suiteId?: string };
+    setFilters: (next: { suiteId: string }) => void;
+  }) => (
+    <button onClick={() => setFilters({ suiteId: 'smoke' })}>
+      Coverage for {projectId}
+      {filters.suiteId && ' - ' + filters.suiteId}
+    </button>
+  ),
+}));
+
 const grid = vi.hoisted(() => ({ width: 1300 }));
 vi.mock('@/components/dashboard/containers/useGridWidth', () => ({ useGridWidth: () => grid }));
 vi.mock('@/components/dashboard/components', () => ({ ProductQualityWidget: () => null }));
@@ -19,6 +36,7 @@ beforeEach(() => {
 afterEach(() => {
   grid.width = 1300;
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   localStorage.removeItem('dashboard_grid_layout_v5');
 });
 
@@ -60,9 +78,9 @@ it('only saves a preferred height when the user changes it', () => {
   expect(resize(-360, 0)).toMatchObject({ w: 4, preferredRows: 20 });
 });
 
-const dashboard = (totalRuns = 22, isLoading = false) => (
+const dashboard = (totalRuns = 22, isLoading = false, projectId = 'one') => (
   <ChakraProvider>
-    <DashboardGrid summary={{ totalRuns, failures: 0, passRate: 100 }} isLoading={isLoading} />
+    <DashboardGrid projectId={projectId} summary={{ totalRuns, failures: 0, passRate: 100 }} isLoading={isLoading} />
   </ChakraProvider>
 );
 
@@ -86,6 +104,34 @@ it('keeps the right column packed after a short drag and reset', () => {
   expect(positions()).toEqual(initial);
 });
 
+it('keeps coverage and its help available without execution results', async () => {
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
+  const { rerender } = render(dashboard(0));
+  expect(screen.getByText('Coverage for one')).toBeVisible();
+  const heading = screen.getByRole('heading', { name: 'Automation coverage' });
+  const help = within(heading.parentElement!.parentElement!).getByRole('button', { name: 'About this widget' });
+  fireEvent.click(help);
+  expect((await screen.findAllByText(/Percentage of test scenarios marked as automated/)).length).toBeGreaterThan(0);
+  rerender(
+    <ChakraProvider>
+      <DashboardGrid projectId="one" isLoading />
+    </ChakraProvider>,
+  );
+  expect(screen.getByText('Coverage for one')).toBeVisible();
+  rerender(
+    <ChakraProvider>
+      <DashboardGrid projectId="one" executionError />
+    </ChakraProvider>,
+  );
+  expect(screen.getByText('Coverage for one')).toBeVisible();
+});
+
 it('preserves independent chart controls across pending and empty results', () => {
   const { rerender } = render(dashboard());
   const control = (name: string, label: string) =>
@@ -94,6 +140,15 @@ it('preserves independent chart controls across pending and empty results', () =
   fireEvent.click(control('History regression runs', 'Percent view'));
   fireEvent.click(control('History regression runs', 'Stacked view'));
   fireEvent.click(control('Failure Breakdown', 'Stacked view'));
+
+  fireEvent.click(screen.getByText('Coverage for one'));
+  expect(screen.getByText('Coverage for one - smoke')).toBeVisible();
+  rerender(dashboard(22, false, 'two'));
+  expect(screen.getByText('Coverage for two')).toBeVisible();
+  expect(control('History regression runs', 'Percent view')).toHaveAttribute('aria-pressed', 'true');
+  expect(control('History regression runs', 'Stacked view')).toHaveAttribute('aria-pressed', 'true');
+  rerender(dashboard());
+  expect(screen.getByText('Coverage for one')).toBeVisible();
 
   for (const pending of [true, false]) {
     rerender(dashboard(0, pending));

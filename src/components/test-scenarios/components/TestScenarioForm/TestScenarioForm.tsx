@@ -44,6 +44,7 @@ export interface TestScenarioFormProps {
   initialValues?: Partial<TestScenarioEditableValues> & Pick<TestScenarioEditableValues, 'title'>;
   initialSteps?: TestScenarioInitialStepDraft[];
   tagField?: React.ReactNode;
+  suspended?: boolean;
   draftTagsDirty?: boolean;
   initialSuites?: ScenarioSuiteDraft[];
   suites?: Array<{ id: string; name: string; members?: unknown[] }>;
@@ -133,6 +134,9 @@ export const TestScenarioForm = (props: TestScenarioFormProps) => {
       folderSearchRef,
     },
   } = useTestScenarioForm(props);
+
+  // Retain the draft in the form hook while removing inaccessible inputs from the DOM.
+  if (props.suspended) return null;
   const selectedFolderPath = folder?.path ?? folder?.name ?? 'No folder';
   const handleClearCreatedConfirmation = () => {
     if (createdConfirmation) setCreatedConfirmation(false);
@@ -648,6 +652,10 @@ export const TestScenarioForm = (props: TestScenarioFormProps) => {
                 </Portal>
               </Popover.Root>
             </Box>
+            <HStack as="label" fontSize="sm" gap={2} cursor={pending ? 'not-allowed' : 'pointer'}>
+              <input type="checkbox" {...register('isAutomated')} disabled={pending} />
+              Automated
+            </HStack>
             {props.tagField}
             <Box>
               <Heading size="sm" mb={2}>

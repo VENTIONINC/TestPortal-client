@@ -18,15 +18,15 @@ export const gridSize = (width: number): Size => {
   return width >= 480 ? 'xs' : 'xxs';
 };
 
-const order = ['stats', 'passRate', 'quality', 'issues', 'donut', 'regression'];
-const medium = ['stats', 'quality', 'passRate', 'issues', 'donut', 'regression'];
+const order = ['stats', 'passRate', 'quality', 'issues', 'donut', 'regression', 'automationCoverage'];
+const medium = ['stats', 'quality', 'passRate', 'issues', 'donut', 'regression', 'automationCoverage'];
 
 export function defaultLayout(size: Size): LayoutItem[] {
   const cols = columns[size];
   const paired = size === 'md' || size === 'sm';
   return (paired ? medium : order).map((i, index) => {
     const summary = i === 'stats' || i === 'quality';
-    const split = size === 'lg' ? 4 : paired && index < 2 ? cols / 2 : 0;
+    const split = i === 'automationCoverage' ? 0 : size === 'lg' ? 4 : paired && index < 2 ? cols / 2 : 0;
     const x = index % 2 ? split : 0;
     const w = x ? cols - x : split || cols;
     const row = size === 'lg' ? Math.floor(index / 2) : paired ? Math.max(0, index - 1) : index;
@@ -88,6 +88,7 @@ function isLegacyDefault(items: SavedItem[]) {
     items.length === 6 &&
     new Set(items.map((item) => item.i)).size === 6 &&
     items.every(({ i, x, y, w }) => {
+      if (!stock[i]) return false;
       const [left, top, span] = stock[i];
       return (x === left || (i === 'issues' && x === 4)) && top === y && span === w;
     })
@@ -114,15 +115,16 @@ export function displayLayout(size: Size, saved: Preferences, rows: Record<strin
       const pref = custom ? source.find((p) => p.i === item.i) : undefined;
       const minH = rows[item.i] ?? item.h;
       const preferred = preferredHeight(source.find((p) => p.i === item.i));
+      const allowResize = !compact || item.i === 'automationCoverage';
       const h =
-        !compact && item.isResizable && preferred && Number.isSafeInteger(preferred) && preferred <= 100
+        allowResize && item.isResizable && preferred && Number.isSafeInteger(preferred) && preferred <= 100
           ? Math.max(minH, preferred)
           : minH;
       const w = pref ? Math.min(cols, Math.max(item.minW ?? 1, pref.w)) : item.w;
       const x = Math.min(cols - w, Math.max(0, pref?.x ?? item.x));
       return {
         ...item,
-        isResizable: item.isResizable && !compact,
+        isResizable: item.isResizable && allowResize,
         w,
         x,
         h,

@@ -26,7 +26,7 @@ describe('Dashboard layout', () => {
       const size = gridSize(width + delta);
       expect(size).toBe(delta < 0 ? before : after);
       const layout = defaultLayout(size);
-      expect(new Set(layout.map((item) => item.i)).size).toBe(6);
+      expect(new Set(layout.map((item) => item.i)).size).toBe(7);
       for (const y of new Set(layout.map((item) => item.y))) {
         const row = layout.filter((item) => item.y === y);
         let edge = 0;
@@ -57,7 +57,7 @@ it('repairs invalid, missing, duplicate and oversized entries without mutation',
   const saved = parseLayouts(raw);
   const copy = JSON.stringify(saved);
   const items = displayLayout('xxs', saved, { stats: 18 });
-  expect(new Set(items.map((item) => item.i)).size).toBe(6);
+  expect(new Set(items.map((item) => item.i)).size).toBe(7);
   items.forEach((item, index) => {
     expect(item).toMatchObject({ x: 0, w: 2, minW: 2 });
     expect(item.y).toBe(index ? items[index - 1].y + items[index - 1].h : 0);
@@ -65,8 +65,20 @@ it('repairs invalid, missing, duplicate and oversized entries without mutation',
   expect(JSON.stringify(saved)).toBe(copy);
 });
 it('repairs the original v5 large layout including the off-grid issues chart', () => {
-  const lg = defaultLayout('lg').map((item, n) => ({ ...item, x: n === 3 ? 8 : item.x, y: [0, 0, 6, 9, 12, 18][n] }));
+  const lg = defaultLayout('lg')
+    .slice(0, 6)
+    .map((item, n) => ({ ...item, x: n === 3 ? 8 : item.x, y: [0, 0, 6, 9, 12, 18][n] }));
   expect(displayLayout('lg', { lg }, {})).toEqual(defaultLayout('lg'));
+});
+it('appends coverage to saved layouts and handles partial layouts containing it', () => {
+  for (const size of Object.keys(columns) as (keyof typeof columns)[]) {
+    const previous = defaultLayout(size).slice(0, 6);
+    const saved = displayLayout(size, { [size]: previous }, {});
+    expect(saved.at(-1)).toMatchObject({ i: 'automationCoverage', w: columns[size], x: 0 });
+    const partial = displayLayout(size, { [size]: saved.slice(1) }, {});
+    expect(partial.filter((item) => item.i === 'automationCoverage')).toHaveLength(1);
+    expect(partial).toHaveLength(7);
+  }
 });
 it('keeps intentional moves and explicit sizes isolated across reflow, reload and reset', () => {
   const moved = defaultLayout('lg');
@@ -193,7 +205,9 @@ it('matches a reordered summary pair but preserves the independent heights of se
 describe('hasCustomLayout', () => {
   it('ignores defaults, invalid storage and automatically measured heights', () => {
     expect(hasCustomLayout(parseLayouts('{'))).toBe(false);
-    const lg = defaultLayout('lg').map((item, n) => ({ ...item, x: n === 3 ? 8 : item.x, y: [0, 0, 6, 9, 12, 18][n] }));
+    const lg = defaultLayout('lg')
+      .slice(0, 6)
+      .map((item, n) => ({ ...item, x: n === 3 ? 8 : item.x, y: [0, 0, 6, 9, 12, 18][n] }));
     expect(hasCustomLayout({ lg })).toBe(false);
     for (const size of Object.keys(columns) as (keyof typeof columns)[]) {
       const layout = displayLayout(size, {}, { stats: 21, quality: 11, regression: 28 });

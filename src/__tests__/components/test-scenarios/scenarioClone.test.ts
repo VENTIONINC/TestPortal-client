@@ -12,6 +12,7 @@ describe('scenario clone', () => {
       projectId: 'p',
       scenarioKey: 'P-1',
       revision: 5,
+      isAutomated: true,
       title: 'Copy of Login',
       details: 'Details',
       preconditions: 'Ready',
@@ -25,6 +26,7 @@ describe('scenario clone', () => {
     } as TestScenario;
     const draft = scenarioCloneDraft(source);
     expect(draft.values).toEqual({
+      isAutomated: false,
       title: 'Copy of Login',
       details: 'Details',
       preconditions: 'Ready',

@@ -23,6 +23,7 @@ const newStep = (): TestScenarioInitialStepDraft => ({
 const toValues = (values: TestScenarioFormProps['initialValues']) => ({
   title: values?.title ?? '',
   details: values?.details ?? '',
+  isAutomated: values?.isAutomated ?? false,
   priority: values?.priority || ('medium' as const),
   preconditions: values?.preconditions ?? '',
   testData: values?.testData ?? '',

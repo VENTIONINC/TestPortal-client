@@ -229,29 +229,35 @@ const DashboardContent = () => {
     />
   );
 
-  if (error) {
-    return (
-      <MainTemplate pageHeader="Dashboard" dashboardLayout collapseSidebarOnNarrow actionButton={actionButton}>
+  const accessDenied = error && 'status' in error && [401, 403, 404].includes(Number(error.status));
+
+  return (
+    <MainTemplate pageHeader="Dashboard" dashboardLayout collapseSidebarOnNarrow actionButton={actionButton}>
+      {error && (
         <Alert.Root status="error">
           <Alert.Indicator />
           <Alert.Content>
             <Alert.Title>Failed to load dashboard data. Please try again later.</Alert.Title>
           </Alert.Content>
         </Alert.Root>
-      </MainTemplate>
-    );
-  }
-
-  return (
-    <MainTemplate pageHeader="Dashboard" dashboardLayout collapseSidebarOnNarrow actionButton={actionButton}>
-      <FormProvider {...formMethods}>
-        <div className="dashboard-area">
-          <Flex className="dashboard-content" align="stretch">
-            <Filter config={dynamicFilterConfig} {...filterProps} />
-            <DashboardGrid summary={summary} history={history} isLoading={isFetching || !data} period={period} />
-          </Flex>
-        </div>
-      </FormProvider>
+      )}
+      {!accessDenied && (
+        <FormProvider {...formMethods}>
+          <div className="dashboard-area">
+            <Flex className="dashboard-content" align="stretch">
+              <Filter config={dynamicFilterConfig} {...filterProps} />
+              <DashboardGrid
+                projectId={selectedProjectId}
+                executionError={!!error}
+                summary={summary}
+                history={history}
+                isLoading={isFetching || !data}
+                period={period}
+              />
+            </Flex>
+          </div>
+        </FormProvider>
+      )}
     </MainTemplate>
   );
 };
