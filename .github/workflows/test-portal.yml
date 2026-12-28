@@ -20,6 +20,9 @@ jobs:
           yarn install --immutable
 
       - name: Run Vitest
+        env:
+          # Tests mock fetch and only need an absolute URL. No local server is required.
+          VITE_API_URL: http://localhost:3001
         run: |
           mkdir reports
           yarn test --reporter=default --reporter=json --outputFile.json=reports/vitest.json
