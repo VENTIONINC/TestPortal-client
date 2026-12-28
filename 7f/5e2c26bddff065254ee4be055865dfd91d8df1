@@ -1,0 +1,19 @@
+README.md
+  s_8fb4f159a80ce8::t_3961a20ed51a3a 70-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7f5e2c26bddff065254ee4be055865dfd91d8df1",
+  "prompts": {},
+  "sessions": {
+    "s_8fb4f159a80ce8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bc3b-1631-7dd0-986b-ac593bd8ebd1",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}
