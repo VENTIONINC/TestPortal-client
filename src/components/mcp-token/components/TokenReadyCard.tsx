@@ -1,7 +1,7 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useEffect, useState } from 'react';
 import { Box, Text, Button, VStack, Input } from '@chakra-ui/react';
 import { LuCopy } from 'react-icons/lu';
 
@@ -15,7 +15,38 @@ interface TokenReadyCardProps {
   tokenExpiresAt: string | null;
 }
 
+function Expiration({ deadline }: { deadline: number }) {
+  const [expired, setExpired] = useState(() => Date.now() > deadline);
+
+  useEffect(() => {
+    let timer: number;
+    const check = () => {
+      window.clearTimeout(timer);
+      const remaining = deadline - Date.now();
+      setExpired(remaining < 0);
+      if (remaining >= 0) {
+        timer = window.setTimeout(check, Math.min(remaining + 1, 2_147_483_647));
+      }
+    };
+    check();
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', check);
+    };
+  }, [deadline]);
+
+  return (
+    <Box>
+      <Text fontSize="sm" color="text.muted">
+        <strong>{expired ? 'Expired' : 'Expires'}:</strong> {formatRecordTimestamp(new Date(deadline))}
+      </Text>
+    </Box>
+  );
+}
+
 export const TokenReadyCard = memo(function TokenReadyCard({ mcpToken, tokenExpiresAt }: TokenReadyCardProps) {
+  const deadline = Date.parse(tokenExpiresAt ?? '');
   const onCopy = useCallback(() => {
     handleCopyToken(mcpToken);
   }, [mcpToken]);
@@ -44,13 +75,7 @@ export const TokenReadyCard = memo(function TokenReadyCard({ mcpToken, tokenExpi
           <Input value={mcpToken} readOnly fontFamily="mono" fontSize="sm" bg="bg.page" />
         </InputGroup>
       </Box>
-      {tokenExpiresAt && (
-        <Box>
-          <Text fontSize="sm" color="text.muted">
-            <strong>Expires:</strong> {formatRecordTimestamp(tokenExpiresAt)}
-          </Text>
-        </Box>
-      )}
+      {Number.isFinite(deadline) && <Expiration key={deadline} deadline={deadline} />}
     </VStack>
   );
 });
