@@ -1,0 +1,95 @@
+name: Test Portal
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          corepack enable
+          yarn install --immutable
+
+      - name: Run Vitest
+        id: suite
+        run: |
+          mkdir reports
+          yarn test --reporter=default --reporter=json --outputFile.json=reports/vitest.json
+
+      - name: Convert and check assertions
+        id: convert
+        if: ${{ !cancelled() && steps.suite.outcome != 'skipped' }}
+        run: |
+          cd "$(mktemp -d)"
+          cp "$GITHUB_WORKSPACE/reports/vitest.json" vitest.json
+          npx --yes --registry=https://registry.npmjs.org test-portal-integration-cli@2.1.1 -i vitest.json -t vitest -o "$GITHUB_WORKSPACE/reports/report.ctrf.json"
+          cd "$GITHUB_WORKSPACE"
+          node <<'NODE'
+          const assert = require('node:assert/strict')
+          const source = require('./reports/vitest.json')
+          const { results } = require('./reports/report.ctrf.json')
+          const assertions = source.testResults.flatMap(file => file.assertionResults)
+          assert.ok(assertions.length > 0)
+          const statuses = assertions.map(({ status }) => status === 'pending' ? 'skipped' : status)
+          assert.deepEqual(results.tests.map(test => test.status).sort(), statuses.sort())
+          const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID } = process.env
+          assert.equal(results.environment.buildUrl, `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}`)
+          console.log(results.environment.buildUrl, Object.fromEntries(
+            [...new Set(statuses)].map(status => [status, statuses.filter(s => s === status).length])
+          ))
+          NODE
+
+      - name: Retain reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: test-portal-reports
+          path: |
+            reports/vitest.json
+            reports/report.ctrf.json
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Publish to Test Portal
+        if: ${{ !cancelled() && steps.convert.outcome == 'success' }}
+        env:
+          TEST_PORTAL_URL: ${{ vars.TEST_PORTAL_URL }}
+          TEST_PORTAL_API_KEY: ${{ secrets.TEST_PORTAL_API_KEY }}
+        run: |
+          node <<'NODE'
+          const { TEST_PORTAL_URL: url, TEST_PORTAL_API_KEY: key } = process.env
+          async function publish() {
+            if (!url || !key?.trim()) throw new Error('Missing Test Portal settings')
+            const endpoint = new URL(url)
+            if (endpoint.protocol !== 'https:' || endpoint.pathname !== '/api/v2/upload-ctrf-report-api-key') {
+              throw new Error('Invalid Test Portal endpoint')
+            }
+            const file = await require('node:fs').openAsBlob('reports/report.ctrf.json', { type: 'application/json' })
+            const count = JSON.parse(await file.text()).results.tests.length
+            const body = new FormData()
+            body.append('report', file, 'report.ctrf.json')
+            const response = await fetch(endpoint, {
+              method: 'POST', headers: { 'X-API-Key': key }, body,
+              redirect: 'error', signal: AbortSignal.timeout(60000)
+            })
+            if (response.status !== 201) throw new Error(`HTTP ${response.status}`)
+            const { success, executionId, specsProcessed } = await response.json()
+            if (success !== true || typeof executionId !== 'string' || !executionId.trim() || specsProcessed !== count) {
+              throw new Error('Invalid acknowledgement')
+            }
+            console.log('Execution:', executionId, 'Processed:', count)
+          }
+          publish().catch(() => {
+            console.error('Test Portal upload unconfirmed. Check settings and Results before retrying.')
+            process.exitCode = 1
+          })
+          NODE
