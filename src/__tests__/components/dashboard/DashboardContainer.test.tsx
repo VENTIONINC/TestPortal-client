@@ -79,7 +79,9 @@ vi.mock('@/components/ui', () => ({
 }));
 
 vi.mock('@/components/dashboard/containers/DashboardGrid', () => ({
-  DashboardGrid: () => null,
+  DashboardGrid: ({ isLoading, summary }: { isLoading: boolean; summary?: { totalRuns: number } }) => (
+    <div>{isLoading ? 'Pending' : summary?.totalRuns}</div>
+  ),
 }));
 
 vi.mock('@/components/dashboard/containers/DashboardExportSelect', () => ({
@@ -112,6 +114,18 @@ describe('DashboardContainer', () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.clearAllMocks();
+  });
+
+  it('keeps stale data out of pending and failed results and recovers', () => {
+    mockedDashboardQuery.mockReturnValue({ data: { summary: { totalRuns: 99 } }, isFetching: true } as never);
+    const { rerender } = render(<DashboardContainer />);
+    expect(screen.getByText('Pending')).toBeInTheDocument();
+    mockedDashboardQuery.mockReturnValue({ error: { status: 500 } } as never);
+    rerender(<DashboardContainer />);
+    expect(screen.getByText(/Failed to load dashboard/)).toBeInTheDocument();
+    mockedDashboardQuery.mockReturnValue({ currentData: { summary: { totalRuns: 42 } } } as never);
+    rerender(<DashboardContainer />);
+    expect(screen.getByText('42')).toBeInTheDocument();
   });
 
   it('requests dashboard data for every environment while preserving the selected period', () => {

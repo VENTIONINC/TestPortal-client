@@ -3,10 +3,11 @@
 
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
+import './DashboardGrid.css';
 
-import { ReactNode, useCallback, useState } from 'react';
-import { Responsive, WidthProvider } from 'react-grid-layout/legacy';
-import type { Layout, LayoutItem, ResponsiveLayouts } from 'react-grid-layout/legacy';
+import { ReactNode, useCallback, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
+import GridLayout from 'react-grid-layout/legacy';
+import type { Layout } from 'react-grid-layout/legacy';
 import { Box, Button, Flex, Icon, IconButton, Text } from '@chakra-ui/react';
 import { useChart } from '@chakra-ui/charts';
 import { PiDotsNineBold } from 'react-icons/pi';
@@ -14,40 +15,43 @@ import { FaCircleCheck, FaRegCircleXmark } from 'react-icons/fa6';
 import { LuCircleHelp, LuClock3, LuRotateCcw, LuSkipForward } from 'react-icons/lu';
 
 import { type DashboardResponse } from '@/redux/apis/generatedApi';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip } from '@/components/ui';
 import { aggregateDashboardStatusMetrics } from '@/components/dashboard/utils/statusMetrics';
 import { FailureBreakdownChart } from '@/components/dashboard/components/DashboardChart/components';
 import { HistoryRegressionRunChart } from '@/components/dashboard/components/DashboardChart/components';
 
+import { useChartControls } from '../components/DashboardChart/useChartControls';
+import { NoTestRuns } from '../components/ProductQualityWidget';
 import { TestDescriptionSummary, TestStat } from '../types';
 import { Stats } from '../components/TestDescription/components/stats';
 import { DonutChart } from '../components/TestDescription/components/donutChart';
 import { PassRateChart } from '../components/DashboardChart/components/PassRateChart';
 import { ProductQualityWidget } from '../components';
-
-const ResponsiveGridLayout = WidthProvider(Responsive);
+import {
+  columns,
+  displayLayout,
+  pairedPlotHeight,
+  gridSize,
+  hasCustomLayout,
+  gap,
+  rowHeight,
+  parseLayouts,
+  resolveDrop,
+  rowsForHeight,
+  samePlacement,
+  savePlacement,
+} from '../utils/layout';
+import { useGridWidth } from './useGridWidth';
 
 const STORAGE_KEY = 'dashboard_grid_layout_v5';
 
-const DEFAULT_LAYOUT: LayoutItem[] = [
-  { i: 'stats', x: 0, y: 0, w: 4, h: 6, minH: 6, maxH: 6, minW: 3, isResizable: false },
-  { i: 'quality', x: 0, y: 6, w: 4, h: 6, minH: 5, minW: 3, isResizable: false },
-  { i: 'donut', x: 0, y: 12, w: 4, h: 7, minH: 3, minW: 3, isResizable: false },
-  { i: 'passRate', x: 4, y: 0, w: 8, h: 9, minH: 4, minW: 3 },
-  { i: 'issues', x: 8, y: 9, w: 8, h: 9, minH: 4, minW: 3 },
-  { i: 'regression', x: 4, y: 18, w: 8, h: 9, minH: 4, minW: 6 },
-];
-
-const DEFAULT_LAYOUTS: ResponsiveLayouts = { lg: DEFAULT_LAYOUT };
-
-const loadLayouts = (): ResponsiveLayouts => {
+const loadLayouts = () => {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return JSON.parse(saved) as ResponsiveLayouts;
+    return parseLayouts(localStorage.getItem(STORAGE_KEY));
   } catch {
-    /* ignore parse errors */
+    return {};
   }
-  return DEFAULT_LAYOUTS;
 };
 
 interface DashboardGridProps {
@@ -68,48 +72,71 @@ export const WIDGET_DESCRIPTIONS = {
   historyRegressionRuns: 'Regression run outcomes over time: passed, failed, and skipped tests per time bucket.',
 } as const;
 
-const GridCard = ({ title, description, children }: { title: string; description: string; children: ReactNode }) => (
-  <Box
-    h="100%"
-    borderRadius="xl"
-    border="1px solid"
-    borderColor="border.muted"
-    overflow="hidden"
-    display="flex"
-    flexDirection="column"
-    bg="bg"
-    transition="all 0.2s"
-    _hover={{ boxShadow: 'sm', borderColor: 'border.main' }}
-  >
-    <Flex px={4} pt={4} pb={2} align="center" justify="space-between" gap={2} flexShrink={0}>
-      <Flex className="drag-handle" cursor="grab" align="center" userSelect="none" minW={0} flex="1">
-        <Icon as={PiDotsNineBold} color="fg.muted" mr={2} boxSize="18px" flexShrink={0} />
-        <Text fontSize="md" color="fg" fontWeight="semibold" letterSpacing="tight" truncate>
-          {title}
-        </Text>
-      </Flex>
-      <Tooltip content={description} contentProps={{ maxW: '300px' }} positioning={{ placement: 'top' }}>
-        <IconButton
-          aria-label="About this widget"
-          variant="ghost"
-          size="xs"
-          color="fg.muted"
-          cursor="help"
-          flexShrink={0}
-          minW="auto"
-          h="auto"
-          p={1}
-          _hover={{ color: 'fg', bg: 'bg.subtle' }}
-        >
-          <Icon as={LuCircleHelp} boxSize="16px" />
-        </IconButton>
-      </Tooltip>
-    </Flex>
-    <Box flex="1" overflow="auto" px={4} pb={4}>
-      {children}
+interface GridCardProps {
+  id: string;
+  title: string;
+  description: string;
+  children: ReactNode;
+  onMeasure: (id: string, rows: number) => void;
+  figure: boolean;
+  extraHeight: number;
+}
+const GridCard = ({ id, title, description, children, onMeasure, figure, extraHeight }: GridCardProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const heading = 'dashboard-' + id;
+  const inset = figure && id !== 'donut' ? 0 : extraHeight / 2;
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    // Measure natural content, never the height assigned by the grid.
+    const observer = new ResizeObserver(([entry]) =>
+      onMeasure(id, rowsForHeight(entry.contentRect.height + 2 - extraHeight)),
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [id, onMeasure, extraHeight]);
+  return (
+    <Box
+      h="100%"
+      borderRadius="xl"
+      border="1px solid"
+      borderColor="border.muted"
+      bg="bg"
+      transition="box-shadow 0.2s"
+      _hover={{ boxShadow: 'sm', borderColor: 'border.main' }}
+    >
+      <Box ref={ref} css={{ '--dashboard-plot-extra': extraHeight + 'px' }}>
+        <Flex px={4} pt={4} pb={2} align="center" justify="space-between" gap={2} flexShrink={0}>
+          <Flex className="drag-handle" cursor="grab" align="center" userSelect="none" minW={0} flex="1">
+            <Icon as={PiDotsNineBold} color="fg.muted" mr={2} boxSize="18px" flexShrink={0} />
+            <Text as="h2" id={heading} fontSize="md" color="fg" fontWeight="semibold" letterSpacing="tight">
+              {title}
+            </Text>
+          </Flex>
+          <Tooltip content={description} contentProps={{ maxW: '300px' }} positioning={{ placement: 'top' }}>
+            <IconButton
+              aria-label="About this widget"
+              variant="ghost"
+              size="xs"
+              color="fg.muted"
+              cursor="help"
+              flexShrink={0}
+              minW="auto"
+              h="auto"
+              p={1}
+              _hover={{ color: 'fg', bg: 'bg.subtle' }}
+            >
+              <Icon as={LuCircleHelp} boxSize="16px" />
+            </IconButton>
+          </Tooltip>
+        </Flex>
+        <Box as={figure ? 'figure' : 'div'} aria-labelledby={figure ? heading : undefined} px={4} pb={4}>
+          <div style={{ paddingBlock: inset }}>{children}</div>
+        </Box>
+      </Box>
     </Box>
-  </Box>
-);
+  );
+};
 
 const StatsWidget = ({
   summary,
@@ -148,80 +175,155 @@ const DonutChartWidget = ({
     data: donutData,
     series: donutData.map((item) => ({ name: item.name as keyof typeof item, color: item.color })),
   });
-  return <DonutChart title="Test runs" metrics={metrics} donutChart={donutChart} />;
+  return <DonutChart embedded title="Test runs" metrics={metrics} donutChart={donutChart} />;
 };
 
-export const DashboardGrid = ({ summary, history, period }: DashboardGridProps) => {
-  const [layouts, setLayouts] = useState<ResponsiveLayouts>(loadLayouts);
-
-  const handleLayoutChange = useCallback((_layout: Layout, allLayouts: ResponsiveLayouts) => {
-    setLayouts(allLayouts);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(allLayouts));
+export const DashboardGrid = ({ summary, history, period, isLoading }: DashboardGridProps) => {
+  // Keep view preferences while a loading or empty state replaces the charts.
+  const passRateControls = useChartControls();
+  const issuesControls = useChartControls();
+  const regressionControls = useChartControls();
+  const [layouts, setLayouts] = useState(loadLayouts);
+  const canReset = useMemo(() => hasCustomLayout(layouts), [layouts]);
+  const [gridRevision, resetGrid] = useReducer((revision: number) => revision + 1, 0);
+  const [rows, setRows] = useState<Record<string, number>>({});
+  const onMeasure = useCallback((id: string, h: number) => {
+    setRows((prev) => (prev[id] === h ? prev : { ...prev, [id]: h }));
   }, []);
+  const { ref, width } = useGridWidth();
+  const size = gridSize(width);
+  const empty = !isLoading && aggregateDashboardStatusMetrics(history, summary).total === 0;
+  const compact = empty || !!isLoading;
+  const layout = useMemo(() => displayLayout(size, layouts, rows, compact), [size, layouts, rows, compact]);
+  const save = (next: Layout, heightChangedId?: string) => {
+    const updated = savePlacement(layouts, size, next, heightChangedId);
+    // The grid keeps its internal positions when normalization yields unchanged props.
+    if (samePlacement(layout, displayLayout(size, updated, rows, compact))) resetGrid();
+    setLayouts(updated);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  };
+  const widgets: Record<string, [string, string, ReactNode]> = {
+    stats: ['Statistics', WIDGET_DESCRIPTIONS.statistics, <StatsWidget summary={summary} history={history} />],
+    quality: ['Product quality', WIDGET_DESCRIPTIONS.productQuality, <ProductQualityWidget period={period} />],
+    donut: ['Test runs', WIDGET_DESCRIPTIONS.testRuns, <DonutChartWidget summary={summary} history={history} />],
+    passRate: [
+      'Pass rate',
+      WIDGET_DESCRIPTIONS.passRate,
+      <PassRateChart
+        embedded
+        controls={passRateControls}
+        data={history}
+        height={pairedPlotHeight(layout, 'passRate')}
+      />,
+    ],
+    issues: [
+      'Failure Breakdown',
+      WIDGET_DESCRIPTIONS.issuesCategories,
+      <FailureBreakdownChart
+        embedded
+        controls={issuesControls}
+        data={history}
+        height={pairedPlotHeight(layout, 'issues')}
+      />,
+    ],
+    regression: [
+      'History regression runs',
+      WIDGET_DESCRIPTIONS.historyRegressionRuns,
+      <HistoryRegressionRunChart
+        embedded
+        controls={regressionControls}
+        data={history}
+        height={pairedPlotHeight(layout, 'regression')}
+      />,
+    ],
+  };
 
   const handleReset = useCallback(() => {
-    setLayouts(DEFAULT_LAYOUTS);
+    setLayouts({});
+    resetGrid();
     localStorage.removeItem(STORAGE_KEY);
   }, []);
 
   return (
-    <Box position="relative" w="full">
-      <Flex justify="flex-end" mb={4}>
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={handleReset}
-          borderColor="border.muted"
-          color="fg.muted"
-          fontWeight="medium"
-          fontSize="xs"
-          _hover={{ bg: 'bg.subtle', color: 'fg', borderColor: 'border.main' }}
-        >
-          <Icon as={LuRotateCcw} />
-          Reset Layout
-        </Button>
+    // The grid and toolbar provide 16px inside this 8px margin, matching the 24px page gutters.
+    <Box ref={ref} position="relative" flex="1" minW={0} mx={2}>
+      <Flex justify="flex-end" pt={4} px={4}>
+        <Tooltip content="Restore the default widget layout" positioning={{ placement: 'bottom-end' }} openDelay={350}>
+          {/* Keep the tooltip reachable by keyboard even on the default layout. */}
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            aria-disabled={!canReset}
+            onClick={canReset ? handleReset : undefined}
+            bg={{ base: 'white', _dark: 'gray.800' }}
+            color={{ base: 'gray.700', _dark: 'gray.200' }}
+            borderColor={{ base: 'gray.300', _dark: 'gray.600' }}
+            borderRadius="6px"
+            gap="6px"
+            fontWeight="medium"
+            fontSize="sm"
+            _hover={{
+              bg: { base: 'gray.50', _dark: 'gray.700' },
+              color: { base: 'gray.900', _dark: 'white' },
+              borderColor: { base: 'gray.400', _dark: 'gray.500' },
+            }}
+            _disabled={{ opacity: 0.6, cursor: 'not-allowed' }}
+            _focusVisible={{
+              outline: '2px solid',
+              outlineColor: { base: 'blue.600', _dark: 'blue.400' },
+              outlineOffset: '2px',
+            }}
+          >
+            <Icon as={LuRotateCcw} boxSize="16px" />
+            Reset Layout
+          </Button>
+        </Tooltip>
       </Flex>
-      <ResponsiveGridLayout
-        layouts={layouts}
-        onLayoutChange={handleLayoutChange}
-        breakpoints={{ lg: 1200, md: 996, sm: 768, xs: 480, xxs: 0 }}
-        cols={{ lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 }}
-        rowHeight={50}
-        draggableHandle=".drag-handle"
-        margin={[16, 16]}
-      >
-        <div key="stats">
-          <GridCard title="Statistics" description={WIDGET_DESCRIPTIONS.statistics}>
-            <StatsWidget summary={summary} history={history} />
-          </GridCard>
-        </div>
-        <div key="quality">
-          <GridCard title="Product quality" description={WIDGET_DESCRIPTIONS.productQuality}>
-            <ProductQualityWidget period={period} />
-          </GridCard>
-        </div>
-        <div key="donut">
-          <GridCard title="Test runs" description={WIDGET_DESCRIPTIONS.testRuns}>
-            <DonutChartWidget summary={summary} history={history} />
-          </GridCard>
-        </div>
-
-        <div key="passRate">
-          <GridCard title="Pass rate" description={WIDGET_DESCRIPTIONS.passRate}>
-            <PassRateChart data={history} />
-          </GridCard>
-        </div>
-        <div key="issues">
-          <GridCard title="Failure Breakdown" description={WIDGET_DESCRIPTIONS.issuesCategories}>
-            <FailureBreakdownChart data={history} />
-          </GridCard>
-        </div>
-        <div key="regression">
-          <GridCard title="History regression runs" description={WIDGET_DESCRIPTIONS.historyRegressionRuns}>
-            <HistoryRegressionRunChart data={history} />
-          </GridCard>
-        </div>
-      </ResponsiveGridLayout>
+      {width > 0 && (
+        <GridLayout
+          key={gridRevision}
+          width={width}
+          layout={layout}
+          cols={columns[size]}
+          rowHeight={rowHeight}
+          draggableHandle=".drag-handle"
+          margin={[gap, gap]}
+          compactType="vertical"
+          onDragStop={(next, old, item) => {
+            if (old && item && !samePlacement(layout, next)) save(resolveDrop(size, layout, next, old));
+          }}
+          onResizeStop={(next, old, item) => {
+            if (item && old && (item.w !== old.w || item.h !== old.h)) {
+              save(next, item.h !== old.h ? item.i : undefined);
+            }
+          }}
+        >
+          {layout.map(({ i, h, minH }) => {
+            const [title, description, content] = widgets[i];
+            return (
+              <div key={i} data-widget={i}>
+                <GridCard
+                  extraHeight={(h - (minH ?? h)) * (rowHeight + gap)}
+                  id={i}
+                  title={title}
+                  description={description}
+                  onMeasure={onMeasure}
+                  figure={!compact && i !== 'quality' && i !== 'stats'}
+                >
+                  {isLoading ? (
+                    <Skeleton aria-label="Loading dashboard" h="64px" />
+                  ) : empty && i !== 'stats' ? (
+                    <NoTestRuns />
+                  ) : (
+                    content
+                  )}
+                </GridCard>
+              </div>
+            );
+          })}
+        </GridLayout>
+      )}
     </Box>
   );
 };

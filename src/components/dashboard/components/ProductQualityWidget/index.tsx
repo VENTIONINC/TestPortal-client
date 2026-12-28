@@ -93,19 +93,31 @@ export const ProductQualityWidget = ({ period = DEFAULT_PERIOD }: ProductQuality
   const prevStatTo = formatLocalDate(prevPeriodEnd);
 
   // 1. Fetch current period issues stats
-  const { data: currentIssuesData, isLoading: isLoadingCurrentIssues } = useGetApiV2IssuesWithStatsQuery(
+  const {
+    currentData: currentIssuesData,
+    isFetching: isLoadingCurrentIssues,
+    isError: currentError,
+  } = useGetApiV2IssuesWithStatsQuery(
     { projectId: selectedProjectId, statFrom, statTo, limit: 1000 },
     { skip: !selectedProjectId },
   );
 
   // 2. Fetch previous period issues stats
-  const { data: prevIssuesData, isLoading: isLoadingPrevIssues } = useGetApiV2IssuesWithStatsQuery(
+  const {
+    currentData: prevIssuesData,
+    isFetching: isLoadingPrevIssues,
+    isError: prevError,
+  } = useGetApiV2IssuesWithStatsQuery(
     { projectId: selectedProjectId, statFrom: prevStatFrom, statTo: prevStatTo, limit: 1000 },
     { skip: !selectedProjectId },
   );
 
   // 3. Fetch double period dashboard summary to extract raw failures counts
-  const { data: doubleDashboardData, isLoading: isLoadingDashboard } = useGetApiV2ProjectsByProjectIdDashboardQuery(
+  const {
+    currentData: doubleDashboardData,
+    isFetching: isLoadingDashboard,
+    isError: dashboardError,
+  } = useGetApiV2ProjectsByProjectIdDashboardQuery(
     {
       projectId: selectedProjectId,
       period: String(periodDays * 2),
@@ -117,9 +129,10 @@ export const ProductQualityWidget = ({ period = DEFAULT_PERIOD }: ProductQuality
 
   const isLoading = isLoadingCurrentIssues || isLoadingPrevIssues || isLoadingDashboard;
 
-  if (isLoading) {
+  if (currentError || prevError || dashboardError) return <Text color="fg.muted">Product quality unavailable.</Text>;
+  if (isLoading || !doubleDashboardData || !currentIssuesData || !prevIssuesData) {
     return (
-      <Flex direction="column" justify="center" align="center" h="100%" minH="200px" gap={4}>
+      <Flex direction="column" justify="center" align="center" gap={4}>
         <Skeleton w="120px" h="120px" borderRadius="full" />
         <Skeleton w="80px" h="20px" borderRadius="md" />
         <Skeleton w="180px" h="12px" borderRadius="md" />
@@ -156,21 +169,7 @@ export const ProductQualityWidget = ({ period = DEFAULT_PERIOD }: ProductQuality
 
   // State 4: No runs in period
   if (totalRuns === 0) {
-    return (
-      <Flex direction="column" justify="center" align="center" h="100%" minH="200px" textAlign="center" gap={3}>
-        <Circle size="48px" bg="bg.subtle" border="1px solid" borderColor="border.muted">
-          <Icon as={FiMinusSquare} color="fg.muted" boxSize={5} />
-        </Circle>
-        <Flex direction="column" align="center" gap={1}>
-          <Text fontSize="md" fontWeight="bold" color="fg" textAlign="center">
-            No test runs
-          </Text>
-          <Text fontSize="xs" color="fg.muted" textAlign="center">
-            No runs found in selected period.
-          </Text>
-        </Flex>
-      </Flex>
-    );
+    return <NoTestRuns />;
   }
 
   // Linked failures calculations
@@ -205,7 +204,7 @@ export const ProductQualityWidget = ({ period = DEFAULT_PERIOD }: ProductQuality
   // State 3: Triage threshold not met (< 80% linked)
   if (linkedRate < 80) {
     return (
-      <Flex direction="column" justify="center" align="center" h="100%" minH="200px" px={4} gap={3.5}>
+      <Flex direction="column" justify="center" align="center" px={4} gap={3.5}>
         <Circle size="48px" bg="rgba(245, 158, 11, 0.1)" border="1px solid" borderColor="orange.200">
           <Icon as={FiAlertTriangle} color="orange.500" boxSize={5} />
         </Circle>
@@ -280,10 +279,10 @@ export const ProductQualityWidget = ({ period = DEFAULT_PERIOD }: ProductQuality
   };
 
   return (
-    <Flex direction="column" align="center" justify="center" h="100%" minH="200px" py={1} gap={5}>
+    <Flex direction="column" align="center" justify="center" py={1} gap={5}>
       {/* SVG Arc Gauge */}
-      <Box position="relative" w="260px" h="125px" mb={2}>
-        <svg width="260px" height="125px" viewBox="0 0 260 125">
+      <Box position="relative" w="260px" maxW="full" mb={2}>
+        <svg width="100%" viewBox="0 0 260 125">
           {/* Background Track - Rounded single arc */}
           <circle
             cx="130"
@@ -317,7 +316,7 @@ export const ProductQualityWidget = ({ period = DEFAULT_PERIOD }: ProductQuality
         {/* Score & Delta Centered */}
         <Flex
           position="absolute"
-          bottom="10px"
+          bottom="30px"
           left="0"
           right="0"
           direction="column"
@@ -400,3 +399,19 @@ export const ProductQualityWidget = ({ period = DEFAULT_PERIOD }: ProductQuality
     </Flex>
   );
 };
+
+export const NoTestRuns = () => (
+  <Flex direction="column" justify="center" align="center" textAlign="center" py={2} gap={2}>
+    <Circle size="48px" bg="bg.subtle" border="1px solid" borderColor="border.muted">
+      <Icon as={FiMinusSquare} color="fg.muted" boxSize={5} />
+    </Circle>
+    <Flex direction="column" align="center" gap={1}>
+      <Text fontSize="md" fontWeight="bold" color="fg" textAlign="center">
+        No test runs
+      </Text>
+      <Text fontSize="xs" color="fg.muted" textAlign="center">
+        No runs found in the selected period.
+      </Text>
+    </Flex>
+  </Flex>
+);
