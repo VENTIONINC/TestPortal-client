@@ -1,6 +1,6 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it, vi } from 'vitest';
 
@@ -9,6 +9,7 @@ import { ManageScenariosDialog } from '@/components/manual-test-runs/components/
 import { SelectScenariosDialog } from '@/components/manual-test-runs/components/ManageScenariosDialog/SelectScenariosDialog';
 import type { ExistingRunScenario } from '@/components/manual-test-runs/components/ManageScenariosDialog/ScenarioSelectionTable';
 import type { GetApiV2TestScenariosApiArg, ManualTestRunRead } from '@/redux/apis/generatedApi';
+import { useManageScenarioFilters } from '@/components/manual-test-runs/components/ManageScenariosDialog/hooks/useManageScenarioFilters';
 
 const scenariosData = {
   scenarios: [
@@ -210,6 +211,47 @@ it('shows existing results and summarizes membership changes before saving', asy
   });
 });
 
+it('retains the matching suite during delayed pagination and ignores late pages after a filter change', async () => {
+  let first = scenariosData;
+  getScenarios.mockImplementation(() => ({ currentData: first }) as never);
+  const { result, rerender, unmount } = renderHook(() => useManageScenarioFilters('p'));
+  try {
+    act(() => result.current.toggleSuite('one'));
+    await waitFor(() => expect(result.current.rows.map((row) => row.id)).toEqual(['a']));
+    let finish!: (value: typeof scenariosData) => void;
+    const pending = new Promise<typeof scenariosData>((resolve) => {
+      finish = resolve;
+    });
+    loadScenarios.mockReturnValueOnce({ unwrap: () => pending });
+    first = { ...scenariosData, totalPages: 2 };
+    rerender();
+    expect(result.current.isFetching).toBe(true);
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.rows.map((row) => row.id)).toEqual(['a']);
+
+    first = scenariosData;
+    act(() => result.current.toggleSuite('two'));
+    expect(result.current.rows).toEqual([]);
+    await waitFor(() => expect(result.current.rows).toHaveLength(2));
+    await act(async () => finish(scenariosData));
+    expect(result.current.rows.map((row) => row.id)).toEqual(['a', 'b']);
+  } finally {
+    unmount();
+    getScenarios.mockReset();
+  }
+});
+
+it('keeps loaded scenarios readable while a refresh is pending', () => {
+  getScenarios.mockReturnValueOnce({ currentData: scenariosData, isFetching: true } as never);
+  render(
+    <ChakraProvider>
+      <SelectScenariosDialog {...pickerProps} />
+    </ChakraProvider>,
+  );
+  expect(screen.getByRole('checkbox', { name: 'Select Existing' })).toBeDisabled();
+  expect(screen.queryByText('Loading scenarios…')).not.toBeInTheDocument();
+});
+
 it('filters by multiple suites, shows counts, searches and clears the filter', async () => {
   render(
     <ChakraProvider>
@@ -221,7 +263,7 @@ it('filters by multiple suites, shows counts, searches and clears the filter', a
   expect(screen.getByText('Smoke').closest('label')).toHaveTextContent('1');
   expect(screen.getByText('Regression').closest('label')).toHaveTextContent('2');
   await user.type(screen.getByRole('textbox', { name: 'Search suites' }), 'smoke');
-  expect(screen.queryByText('Regression')).not.toBeInTheDocument();
+  await waitFor(() => expect(screen.queryByText('Regression')).not.toBeInTheDocument());
   await user.clear(screen.getByRole('textbox', { name: 'Search suites' }));
   await user.click(screen.getByRole('checkbox', { name: 'Smoke' }));
   await waitFor(() => {

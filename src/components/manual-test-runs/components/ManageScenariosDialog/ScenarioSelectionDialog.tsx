@@ -82,6 +82,9 @@ export const ScenarioSelectionDialog = ({
     if (!saving) onClose();
   };
 
+  const isSaveDisabled =
+    saving || isFetching || isLoading || saveBlocked || (!pickerMode && (ids.length === 0 || (!added && !removed)));
+
   return (
     <Dialog
       title={title}
@@ -157,7 +160,7 @@ export const ScenarioSelectionDialog = ({
                 ids={ids}
                 existing={existing}
                 fetching={isFetching}
-                disabled={saving}
+                disabled={saving || isFetching}
                 pickerMode={pickerMode}
                 onToggleScenario={toggleScenario}
                 onTogglePage={(allSelected) => togglePage(rows, allSelected)}
@@ -203,12 +206,7 @@ export const ScenarioSelectionDialog = ({
               <Button variant="ghost" onClick={handleClose} disabled={saving}>
                 Cancel
               </Button>
-              <Button
-                colorPalette="blue"
-                onClick={() => onSave(ids)}
-                loading={saving}
-                disabled={saving || saveBlocked || (!pickerMode && (ids.length === 0 || (!added && !removed)))}
-              >
+              <Button colorPalette="blue" onClick={() => onSave(ids)} loading={saving} disabled={isSaveDisabled}>
                 {pickerMode ? 'Done' : hasWarning ? 'Remove results and save' : 'Save changes'}
               </Button>
             </HStack>

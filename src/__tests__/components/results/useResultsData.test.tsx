@@ -9,10 +9,12 @@ import { ResultsFilters } from '@/types';
 import { GetResultsResponse } from '@/types/apis';
 
 const queryMock = vi.hoisted(() =>
-  vi.fn<(params: unknown) => { data: GetResultsResponse | undefined; isFetching: boolean }>((params: unknown) => {
-    void params;
-    return { data: undefined, isFetching: false };
-  }),
+  vi.fn<(params: unknown) => { currentData: GetResultsResponse | undefined; isFetching: boolean }>(
+    (params: unknown) => {
+      void params;
+      return { currentData: undefined, isFetching: false };
+    },
+  ),
 );
 
 vi.mock('@/redux/apis/extendedApi', () => ({
@@ -70,7 +72,7 @@ describe('useResultsData', () => {
 
   it('returns available tags when filtered and raw results are empty', () => {
     queryMock.mockReturnValue({
-      data: {
+      currentData: {
         results: [],
         rawResults: [],
         availableTags: ['L1', 'L2', 'L3'],
@@ -79,7 +81,7 @@ describe('useResultsData', () => {
         page: 1,
         totalPages: 0,
       },
-      isFetching: false,
+      isFetching: true,
     });
 
     const { result } = renderHook(() =>
@@ -91,6 +93,7 @@ describe('useResultsData', () => {
       }),
     );
 
+    expect(result.current.isFetching).toBe(false);
     expect(result.current.availableTags).toEqual(['L1', 'L2', 'L3']);
     expect(result.current.rawResults).toEqual([]);
   });

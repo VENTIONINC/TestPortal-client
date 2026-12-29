@@ -109,6 +109,20 @@ describe('ProductQualityWidget', () => {
     vi.clearAllMocks();
   });
 
+  it.each(['current', 'previous', 'dashboard'])('retains the score during a %s refresh', (pending) => {
+    const widget = () => createElement(ProductQualityWidget, { period: '2' });
+    const { rerender } = render(widget());
+    const [current, previous] = mockedIssuesQuery.mock.results;
+    const dashboard = mockedDashboardQuery.mock.results[0];
+    mockedIssuesQuery
+      .mockReturnValueOnce({ ...current.value, isFetching: pending === 'current' } as never)
+      .mockReturnValueOnce({ ...previous.value, isFetching: pending === 'previous' } as never);
+    mockedDashboardQuery.mockReturnValueOnce({ ...dashboard.value, isFetching: pending === 'dashboard' } as never);
+    rerender(widget());
+    expect(screen.getByText('100%')).toBeInTheDocument();
+    expect(screen.getByText('vs prev. period')).toBeInTheDocument();
+  });
+
   it('waits for independent queries and distinguishes low coverage from a score', () => {
     mockedIssuesQuery.mockReturnValueOnce({ isFetching: true } as never);
     const widget = () => createElement(ProductQualityWidget, { period: '2' });

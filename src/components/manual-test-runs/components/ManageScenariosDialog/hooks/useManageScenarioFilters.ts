@@ -17,7 +17,9 @@ export const useManageScenarioFilters = (projectId: string) => {
   const [search, setSearch] = useState('');
   const [folder, setFolder] = useState('');
   const [suiteIds, setSuiteIds] = useState<string[]>([]);
-  const [filteredRows, setFilteredRows] = useState<TestScenarioSummary[]>([]);
+  const selection = JSON.stringify([projectId, search, folder, suiteIds]);
+  const [filtered, setFiltered] = useState<{ selection: string; rows: TestScenarioSummary[] }>();
+  const filteredRows = filtered?.selection === selection ? filtered.rows : undefined;
   const [filterLoading, setFilterLoading] = useState(false);
   const [filterError, setFilterError] = useState(false);
   const [page, setPage] = useState(1);
@@ -74,9 +76,10 @@ export const useManageScenarioFilters = (projectId: string) => {
         );
 
         if (active) {
-          setFilteredRows(
-            [first, ...remaining].flatMap((result) => result.scenarios).filter((row) => memberIds.has(row.id)),
-          );
+          setFiltered({
+            selection,
+            rows: [first, ...remaining].flatMap((result) => result.scenarios).filter((row) => memberIds.has(row.id)),
+          });
         }
       } catch {
         if (active) setFilterError(true);
@@ -90,14 +93,14 @@ export const useManageScenarioFilters = (projectId: string) => {
     return () => {
       active = false;
     };
-  }, [suiteIds, scenarios.currentData, suites.currentData, loadScenarios, projectId, search, folder]);
+  }, [selection, suiteIds, scenarios.currentData, suites.currentData, loadScenarios, projectId, search, folder]);
 
   const hasSuiteFilter = suiteIds.length > 0;
   const rows = hasSuiteFilter
-    ? filteredRows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+    ? (filteredRows ?? []).slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
     : (scenarios.currentData?.scenarios ?? []);
   const totalPages = hasSuiteFilter
-    ? Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE))
+    ? Math.max(1, Math.ceil((filteredRows?.length ?? 0) / PAGE_SIZE))
     : (scenarios.currentData?.totalPages ?? 1);
 
   const changeFolder = (id: string) => {
@@ -132,9 +135,13 @@ export const useManageScenarioFilters = (projectId: string) => {
     suitesHaveError: Boolean(suites.error),
     page,
     totalPages,
-    isFetching: scenarios.isFetching,
-    hasError: Boolean(scenarios.error) || (hasSuiteFilter && filterError),
-    isLoading: scenarios.isLoading || (hasSuiteFilter && (filterLoading || scenarios.isFetching)),
+    isFetching: scenarios.isFetching || (hasSuiteFilter && (filterLoading || suites.isFetching)),
+    hasError: hasSuiteFilter
+      ? !filteredRows && Boolean(filterError || scenarios.error || suites.error)
+      : Boolean(scenarios.error && !scenarios.currentData),
+    isLoading: hasSuiteFilter
+      ? !filteredRows && !filterError && !scenarios.error && !suites.error
+      : scenarios.isFetching && !scenarios.currentData,
     changeFolder,
     changeSearch,
     toggleSuite,

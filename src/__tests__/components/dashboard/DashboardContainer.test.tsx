@@ -126,6 +126,10 @@ describe('DashboardContainer', () => {
     mockedDashboardQuery.mockReturnValue({ currentData: { summary: { totalRuns: 42 } } } as never);
     rerender(<DashboardContainer />);
     expect(screen.getByText('42')).toBeInTheDocument();
+    mockedDashboardQuery.mockReturnValue({ currentData: { summary: { totalRuns: 42 } }, isFetching: true } as never);
+    rerender(<DashboardContainer />);
+    expect(screen.getByText('42')).toBeInTheDocument();
+    expect(screen.queryByText('Pending')).not.toBeInTheDocument();
   });
 
   it('requests dashboard data for every environment while preserving the selected period', () => {

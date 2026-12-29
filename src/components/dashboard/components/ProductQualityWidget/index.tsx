@@ -93,31 +93,19 @@ export const ProductQualityWidget = ({ period = DEFAULT_PERIOD }: ProductQuality
   const prevStatTo = formatLocalDate(prevPeriodEnd);
 
   // 1. Fetch current period issues stats
-  const {
-    currentData: currentIssuesData,
-    isFetching: isLoadingCurrentIssues,
-    isError: currentError,
-  } = useGetApiV2IssuesWithStatsQuery(
+  const { currentData: currentIssuesData, isError: currentError } = useGetApiV2IssuesWithStatsQuery(
     { projectId: selectedProjectId, statFrom, statTo, limit: 1000 },
     { skip: !selectedProjectId },
   );
 
   // 2. Fetch previous period issues stats
-  const {
-    currentData: prevIssuesData,
-    isFetching: isLoadingPrevIssues,
-    isError: prevError,
-  } = useGetApiV2IssuesWithStatsQuery(
+  const { currentData: prevIssuesData, isError: prevError } = useGetApiV2IssuesWithStatsQuery(
     { projectId: selectedProjectId, statFrom: prevStatFrom, statTo: prevStatTo, limit: 1000 },
     { skip: !selectedProjectId },
   );
 
   // 3. Fetch double period dashboard summary to extract raw failures counts
-  const {
-    currentData: doubleDashboardData,
-    isFetching: isLoadingDashboard,
-    isError: dashboardError,
-  } = useGetApiV2ProjectsByProjectIdDashboardQuery(
+  const { currentData: doubleDashboardData, isError: dashboardError } = useGetApiV2ProjectsByProjectIdDashboardQuery(
     {
       projectId: selectedProjectId,
       period: String(periodDays * 2),
@@ -127,10 +115,11 @@ export const ProductQualityWidget = ({ period = DEFAULT_PERIOD }: ProductQuality
     { skip: !selectedProjectId },
   );
 
-  const isLoading = isLoadingCurrentIssues || isLoadingPrevIssues || isLoadingDashboard;
+  const missingData = !doubleDashboardData || !currentIssuesData || !prevIssuesData;
 
-  if (currentError || prevError || dashboardError) return <Text color="fg.muted">Product quality unavailable.</Text>;
-  if (isLoading || !doubleDashboardData || !currentIssuesData || !prevIssuesData) {
+  if (missingData && (currentError || prevError || dashboardError))
+    return <Text color="fg.muted">Product quality unavailable.</Text>;
+  if (missingData) {
     return (
       <Flex direction="column" justify="center" align="center" gap={4}>
         <Skeleton w="120px" h="120px" borderRadius="full" />

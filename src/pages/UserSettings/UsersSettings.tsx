@@ -4,7 +4,7 @@
 import { useMemo, useState } from 'react';
 import type { SerializedError } from '@reduxjs/toolkit';
 import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
-import { Box, Button, Flex, HStack, Spinner, Table, Text, VStack } from '@chakra-ui/react';
+import { Box, Button, Flex, Spinner, Table, Text, VStack } from '@chakra-ui/react';
 
 import {
   useGetApiV2AdminUsersQuery,
@@ -59,7 +59,7 @@ function getAvailableAction(status: UserStatus): UserAction | null {
 }
 
 export function UsersSettings() {
-  const { data: users, isLoading, isFetching, error, refetch } = useGetApiV2AdminUsersQuery();
+  const { data: users, isLoading, error, refetch } = useGetApiV2AdminUsersQuery();
   const [approveUser] = usePostApiV2AdminUsersByUserIdApproveMutation();
   const [suspendUser] = usePostApiV2AdminUsersByUserIdSuspendMutation();
   const [restoreUser] = usePostApiV2AdminUsersByUserIdRestoreMutation();
@@ -118,7 +118,7 @@ export function UsersSettings() {
     );
   }
 
-  if (error) {
+  if (error && !users) {
     return (
       <Alert.Root status="error">
         <Alert.Indicator />
@@ -152,12 +152,6 @@ export function UsersSettings() {
       <Section.Head>
         <Flex justify="space-between" align="center" gap={4}>
           <Box>Users</Box>
-          {isFetching ? (
-            <HStack color="text.secondary" gap={2}>
-              <Spinner size="xs" />
-              <Text fontSize="sm">Refreshing</Text>
-            </HStack>
-          ) : null}
         </Flex>
       </Section.Head>
       <Section.Description>Review users and manage pending, active, and suspended accounts.</Section.Description>

@@ -229,7 +229,7 @@ const DashboardContent = () => {
     />
   );
 
-  if (error) {
+  if (error && !data) {
     return (
       <MainTemplate pageHeader="Dashboard" dashboardLayout collapseSidebarOnNarrow actionButton={actionButton}>
         <Alert.Root status="error">
@@ -248,7 +248,7 @@ const DashboardContent = () => {
         <div className="dashboard-area">
           <Flex className="dashboard-content" align="stretch">
             <Filter config={dynamicFilterConfig} {...filterProps} />
-            <DashboardGrid summary={summary} history={history} isLoading={isFetching || !data} period={period} />
+            <DashboardGrid summary={summary} history={history} isLoading={isFetching && !data} period={period} />
           </Flex>
         </div>
       </FormProvider>

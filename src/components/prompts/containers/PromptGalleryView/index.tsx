@@ -30,7 +30,7 @@ export const PromptGalleryView = memo(() => {
           </Grid>
         )}
 
-        {error && (
+        {error && !data && (
           <VStack py={8}>
             <Text color="status.error.text">Failed to load prompts. Please try again.</Text>
           </VStack>
@@ -39,14 +39,12 @@ export const PromptGalleryView = memo(() => {
         {data?.prompts && (
           <Grid templateColumns="repeat(auto-fit, minmax(376px, 1fr))" gap={6} justifyContent="center">
             {data.prompts.map((prompt) => (
-              <Skeleton key={prompt.name} loading={isFetching} minH="176px" borderRadius="xl">
-                <PromptCard prompt={prompt} />
-              </Skeleton>
+              <PromptCard key={prompt.name} prompt={prompt} />
             ))}
           </Grid>
         )}
 
-        {data?.prompts?.length === 0 && !isFetching && (
+        {data?.prompts?.length === 0 && (
           <VStack py={8}>
             <Text color="text.muted">No prompts available.</Text>
           </VStack>

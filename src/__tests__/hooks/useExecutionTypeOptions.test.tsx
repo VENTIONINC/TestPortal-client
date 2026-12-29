@@ -8,7 +8,7 @@ import { normalizeExecutionTypeFilters, useExecutionTypeOptions } from '@/hooks/
 
 const queryMock = vi.hoisted(() =>
   vi.fn(() => ({
-    data: undefined as string[] | undefined,
+    currentData: undefined as string[] | undefined,
     isFetching: false,
     isError: false,
   })),
@@ -21,11 +21,11 @@ vi.mock('@/redux/apis/generatedApi', () => ({
 describe('useExecutionTypeOptions', () => {
   beforeEach(() => {
     queryMock.mockReset();
-    queryMock.mockReturnValue({ data: undefined, isFetching: false, isError: false });
+    queryMock.mockReturnValue({ currentData: undefined, isFetching: false, isError: false });
   });
 
   it('maps exact project values after the All option', () => {
-    queryMock.mockReturnValue({ data: ['Custom Release', 'Nightly'], isFetching: false, isError: false });
+    queryMock.mockReturnValue({ currentData: ['Custom Release', 'Nightly'], isFetching: true, isError: false });
 
     const { result } = renderHook(() => useExecutionTypeOptions({ projectId: 'project-1', selectedType: 'all' }));
 
@@ -45,7 +45,7 @@ describe('useExecutionTypeOptions', () => {
   });
 
   it('exposes loading state and only the All option before values load', () => {
-    queryMock.mockReturnValue({ data: undefined, isFetching: true, isError: false });
+    queryMock.mockReturnValue({ currentData: undefined, isFetching: true, isError: false });
 
     const { result } = renderHook(() => useExecutionTypeOptions({ projectId: 'project-1', selectedType: 'all' }));
 
@@ -58,7 +58,7 @@ describe('useExecutionTypeOptions', () => {
 
   it('resets a selected type that is unavailable after a project change', async () => {
     const onInvalidType = vi.fn();
-    queryMock.mockReturnValue({ data: ['Release'], isFetching: false, isError: false });
+    queryMock.mockReturnValue({ currentData: ['Release'], isFetching: false, isError: false });
 
     renderHook(() =>
       useExecutionTypeOptions({
@@ -73,7 +73,7 @@ describe('useExecutionTypeOptions', () => {
 
   it('preserves a selected type that is available in the new project', async () => {
     const onInvalidType = vi.fn();
-    queryMock.mockReturnValue({ data: ['Nightly'], isFetching: false, isError: false });
+    queryMock.mockReturnValue({ currentData: ['Nightly'], isFetching: true, isError: false });
 
     const { result } = renderHook(() =>
       useExecutionTypeOptions({
@@ -84,11 +84,12 @@ describe('useExecutionTypeOptions', () => {
     );
 
     await waitFor(() => expect(onInvalidType).not.toHaveBeenCalled());
+    expect(result.current.isLoading).toBe(false);
     expect(result.current.effectiveType).toBe('Nightly');
   });
 
   it('keeps effectiveType at all while project types are still loading', () => {
-    queryMock.mockReturnValue({ data: undefined, isFetching: true, isError: false });
+    queryMock.mockReturnValue({ currentData: undefined, isFetching: true, isError: false });
 
     const { result } = renderHook(() =>
       useExecutionTypeOptions({
@@ -102,7 +103,7 @@ describe('useExecutionTypeOptions', () => {
 
   it('resets an invalid selection when discovery fails', async () => {
     const onInvalidType = vi.fn();
-    queryMock.mockReturnValue({ data: undefined, isFetching: false, isError: true });
+    queryMock.mockReturnValue({ currentData: undefined, isFetching: false, isError: true });
 
     const { result } = renderHook(() =>
       useExecutionTypeOptions({

@@ -94,12 +94,12 @@ export const DeleteTestScenarioDialog = ({
         <VStack align="stretch" gap={4}>
           <Text color="text.secondary">
             “{scenarioTitle}” will be deleted
-            {!impact.isFetching && !impact.isError && scenario
+            {!impact.isError && scenario
               ? ` and removed from ${scenario.suites.length} ${scenario.suites.length === 1 ? `suite (${scenario.suites[0].name})` : 'suites'}`
               : ''}
             . Its results in past manual runs are kept. This can’t be undone.
           </Text>
-          {impact.isFetching ? (
+          {impact.isFetching && !scenario ? (
             <Text color="text.secondary">Loading affected suites…</Text>
           ) : impact.isError || !scenario ? (
             <Text color="text.secondary">Affected suites could not be loaded.</Text>
@@ -126,7 +126,7 @@ export const DeleteTestScenarioDialog = ({
           color="white"
           onClick={handleConfirm}
           loading={isPending}
-          disabled={isPending}
+          disabled={impact.isFetching || isPending}
           aria-label="Delete scenario"
         >
           Delete scenario
