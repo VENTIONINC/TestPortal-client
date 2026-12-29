@@ -1,7 +1,7 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
-import { useMemo, type Dispatch, type SetStateAction } from 'react';
+import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import { chakra, Box, Button, Flex, HStack, NativeSelect, Spinner, Text } from '@chakra-ui/react';
 
 import { AuthorFilter, PriorityFilter } from '@/components/test-scenarios/components/catalog/CatalogFilters';
@@ -15,7 +15,9 @@ import {
 import {
   type AutomationCoverage,
   type GetApiV2TestScenariosAutomationCoverageApiArg,
+  generatedApi,
   useGetApiV2TestScenariosAuthorsQuery,
+  useLazyGetApiV2ProjectsByProjectIdScenarioTagsQuery,
 } from '@/redux/apis/generatedApi';
 
 export type CoverageFilters = Omit<GetApiV2TestScenariosAutomationCoverageApiArg, 'projectId' | 'includeDescendants'>;
@@ -44,12 +46,16 @@ function useCoverageOptions(projectId: string, filters: CoverageFilters) {
       name: names.get(name.toLocaleLowerCase()) === 1 ? name : `${name} · suite ${id.slice(0, 8)}`,
     }));
   }, [suites.currentData]);
-  const { folderId, suiteId } = filters;
+  const { folderId, suiteId, priority, tagIds } = filters;
   const missingFolder = Boolean(
     folderId && folderId !== 'unfiled' && folders.currentData && !folderOptions.some(({ id }) => id === folderId),
   );
   const missingSuite = Boolean(suiteId && suites.currentData && !suiteOptions.some(({ id }) => id === suiteId));
-  return { folders, suites, folderOptions, suiteOptions, missingFolder, missingSuite };
+  const authors = useGetApiV2TestScenariosAuthorsQuery(
+    { projectId, folderId, suiteId, priority, tagIds },
+    { skip: missingFolder || missingSuite, refetchOnMountOrArgChange: true },
+  );
+  return { folders, suites, authors, folderOptions, suiteOptions, missingFolder, missingSuite };
 }
 
 function CoverageSelectors({
@@ -58,12 +64,8 @@ function CoverageSelectors({
   setFilters,
   options,
 }: WidgetProps & { options: ReturnType<typeof useCoverageOptions> }) {
-  const { folders, suites, folderOptions, suiteOptions, missingFolder, missingSuite } = options;
-  const { folderId, suiteId, priority, tagIds } = filters;
-  const authors = useGetApiV2TestScenariosAuthorsQuery(
-    { projectId, folderId, suiteId, priority, tagIds },
-    { skip: missingFolder || missingSuite },
-  );
+  const { folders, suites, authors, folderOptions, suiteOptions, missingFolder, missingSuite } = options;
+  const { folderId, suiteId } = filters;
   const update = (key: keyof CoverageFilters, selection: string) => {
     setFilters((previous) => {
       const next = { ...previous };
@@ -230,15 +232,52 @@ export function CoverageBreakdown({ total, automated, manual }: AutomationCovera
 }
 
 export function AutomationCoverageWidget(props: WidgetProps) {
-  const options = useCoverageOptions(props.projectId, props.filters);
+  const { projectId, filters, setFilters } = props;
+  const options = useCoverageOptions(projectId, filters);
   const unavailable = options.missingFolder || options.missingSuite;
-  const { currentData, isFetching, isError, error, refetch } = useGetApiV2TestScenariosAutomationCoverageQuery(
-    { projectId: props.projectId, ...props.filters },
+  const coverage = useGetApiV2TestScenariosAutomationCoverageQuery(
+    { projectId, ...filters },
     { refetchOnMountOrArgChange: true, skip: unavailable },
   );
-  if (error && 'status' in error && (error.status === 401 || error.status === 403)) {
-    return <Text role="alert">Project access unavailable.</Text>;
+  // Observe the tag picker's request without fetching the directory until it is opened.
+  const tags = generatedApi.endpoints.getApiV2ProjectsByProjectIdScenarioTags.useQueryState({ projectId });
+  const [reloadTags] = useLazyGetApiV2ProjectsByProjectIdScenarioTagsQuery();
+  const queries = [coverage, options.folders, options.suites, options.authors];
+  const denied = [...queries, tags].some(
+    ({ error }) => error && 'status' in error && (error.status === 401 || error.status === 403),
+  );
+  // Clearing a filter changes the cache key. Keep previously cached scopes hidden until reauthorized.
+  const [blocked, setBlocked] = useState(false);
+  useEffect(() => {
+    if (denied && !blocked) {
+      setBlocked(true);
+      setFilters({});
+    }
+  }, [denied, blocked, setFilters]);
+
+  if (denied || blocked) {
+    const retryAccess = async () => {
+      const results = await Promise.all([
+        ...queries.map((query) => query.refetch()),
+        ...(!tags.isUninitialized ? [reloadTags({ projectId })] : []),
+      ]);
+      if (results.every((result) => result.isSuccess)) setBlocked(false);
+    };
+    return (
+      <Flex gap={3} align="center" wrap="wrap">
+        <Text role="alert">Project access unavailable.</Text>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!blocked || tags.isFetching || queries.some((query) => query.isFetching)}
+          onClick={() => void retryAccess()}
+        >
+          Retry
+        </Button>
+      </Flex>
+    );
   }
+  const { currentData, isFetching, isError, refetch } = coverage;
   return (
     <>
       <CoverageSelectors {...props} options={options} />

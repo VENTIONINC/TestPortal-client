@@ -13,6 +13,8 @@ import { useTestScenarioDetail } from '@/components/test-scenarios';
 
 import { getTestScenarioEditableValues, getTestScenarioPatchPayload } from '../../../utils';
 
+const hasAutomationStatus = (scenario: TestScenario) => typeof scenario.isAutomated === 'boolean';
+
 export const useTestScenarioEdit = (projectId: string, scenarioId: string, onSaved: () => void) => {
   const detail = useTestScenarioDetail(projectId, scenarioId);
   const [updateScenario, { isLoading }] = usePatchApiV2TestScenariosByScenarioIdMutation();
@@ -39,7 +41,7 @@ export const useTestScenarioEdit = (projectId: string, scenarioId: string, onSav
   }, []);
 
   useEffect(() => {
-    if (detail.scenario && typeof detail.scenario.isAutomated === 'boolean' && !baseline) setBaseline(detail.scenario);
+    if (detail.scenario && hasAutomationStatus(detail.scenario) && !baseline) setBaseline(detail.scenario);
   }, [baseline, detail.scenario]);
 
   const adopt = (scenario: TestScenario) => {
@@ -120,7 +122,9 @@ export const useTestScenarioEdit = (projectId: string, scenarioId: string, onSav
     try {
       const result = (await detail.refetch()) as { data?: TestScenario; error?: unknown };
       if (!isCurrent()) return;
-      if (result.error || !result.data) throw result.error ?? new Error('Reload failed');
+      if (result.error || !result.data || !hasAutomationStatus(result.data)) {
+        throw result.error ?? new Error('Reload failed');
+      }
       adopt(result.data);
       setApiError(undefined);
       setSuccessMessage(undefined);
@@ -135,7 +139,7 @@ export const useTestScenarioEdit = (projectId: string, scenarioId: string, onSav
   };
 
   const loaded = baseline ?? detail.scenario;
-  const missingStatus = loaded && typeof loaded.isAutomated !== 'boolean';
+  const missingStatus = loaded && !hasAutomationStatus(loaded);
   const scenario = missingStatus ? undefined : loaded;
 
   return {

@@ -283,6 +283,29 @@ describe('TestScenarioEditContainer', () => {
     expect(screen.getByText('Pending')).toBeInTheDocument();
     expect(updateScenario).toHaveBeenCalledOnce();
   });
+  it('keeps the draft on an incomplete reload and adopts the next complete response', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    updateScenario.mockReturnValue({ unwrap: () => Promise.reject({ status: 409 }) });
+    refetch
+      .mockResolvedValueOnce({ data: { ...scenario(), isAutomated: undefined, revision: 4 } })
+      .mockResolvedValueOnce({ data: { ...scenario(), title: 'Remote', isAutomated: false, revision: 5 } });
+    setup();
+    change('Title', 'Local draft');
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Automated' }));
+    save();
+    await screen.findByText(/entire draft is preserved/);
+    const reload = () => fireEvent.click(screen.getByRole('button', { name: 'Reload saved scenario' }));
+    reload();
+    await screen.findByText(/Reload failed/);
+    expect(screen.getByRole('textbox', { name: 'Title' })).toHaveValue('Local draft');
+    expect(screen.getByRole('checkbox', { name: 'Automated' })).toBeChecked();
+    reload();
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Title' })).toHaveValue('Remote'));
+    expect(screen.getByRole('checkbox', { name: 'Automated' })).not.toBeChecked();
+    save();
+    await screen.findByText('No changes to save.');
+    expect(updateScenario).toHaveBeenCalledOnce();
+  });
   it('reloads only after confirmation and preserves input when discard is declined', async () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
     updateScenario.mockReturnValue({ unwrap: () => Promise.reject({ status: 409 }) });

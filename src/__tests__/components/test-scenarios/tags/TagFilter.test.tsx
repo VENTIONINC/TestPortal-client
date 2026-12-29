@@ -24,6 +24,15 @@ beforeEach(() => {
 });
 
 describe('TagFilter', () => {
+  it('truncates a long selection inside the trigger while retaining the full accessible name', () => {
+    const name = 'release-candidate-2026-end-to-end-test-automation-long-name';
+    list.mockReturnValue({ currentData: [{ ...tag, name }] });
+    renderWithCatalogProviders(<TagFilter projectId="p" selectedIds={['a']} onChange={vi.fn()} />);
+    const label = `Tags: ${name}`;
+    expect(screen.getByRole('button', { name: label })).toBeVisible();
+    expect(screen.getByText(label)).toHaveStyle({ overflow: 'hidden', textOverflow: 'ellipsis' });
+  });
+
   it('filters immediately, keeps the popup open on clear and restores focus on Escape', async () => {
     const user = userEvent.setup();
     function Filter() {

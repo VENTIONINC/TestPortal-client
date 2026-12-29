@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { useEffect, useRef, useState } from 'react';
-import { Button } from '@chakra-ui/react';
+import { Button, Text } from '@chakra-ui/react';
 import { FiChevronDown } from 'react-icons/fi';
 
 import { useGetApiV2ProjectsByProjectIdScenarioTagsQuery } from '@/redux/apis/generatedApi';
@@ -66,10 +66,13 @@ export function TagFilter({ projectId, selectedIds, onChange, counts }: FilterPr
           ref={ref}
           variant="outline"
           fontSize="sm"
+          maxW="100%"
           bg="bg.card"
           borderColor={hasSelection ? 'border.active' : undefined}
         >
-          {hasSelection ? `Tags: ${selectionLabel}` : 'Tags'}
+          <Text as="span" minW={0} overflow="hidden" textOverflow="ellipsis" whiteSpace="nowrap">
+            {hasSelection ? `Tags: ${selectionLabel}` : 'Tags'}
+          </Text>
           <FiChevronDown />
         </Button>
       )}
