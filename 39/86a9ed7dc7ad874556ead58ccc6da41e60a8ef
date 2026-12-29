@@ -1,0 +1,29 @@
+src/__tests__/components/dashboard/components/AutomationCoverageWidget.test.tsx
+  s_8c4da00fa83f21::t_01432af18da40f 5-7,10-13,19-25,32-36,40-67,69-79,81-98,101-120,123-136,138-251
+src/__tests__/components/test-scenarios/TestScenarioEditContainer.test.tsx
+  s_8c4da00fa83f21::t_2329e0dc89c4b7 286-308
+src/__tests__/components/test-scenarios/tags/TagFilter.test.tsx
+  s_8c4da00fa83f21::t_78f074d3dcfa66 27-35
+src/components/dashboard/components/AutomationCoverageWidget.tsx
+  s_8c4da00fa83f21::t_189a4d3feaa652 4,18,20,49,54-58,67-68,235-236,238-239,242-278,280
+src/components/test-scenarios/containers/TestScenarioEditContainer/hooks/useTestScenarioEdit.ts
+  s_8c4da00fa83f21::t_f87bb0c62859ae 16-17,44,125-127,142
+src/components/test-scenarios/tags/TagFilter.tsx
+  s_8c4da00fa83f21::t_911504fef34529 5,69,73-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3986a9ed7dc7ad874556ead58ccc6da41e60a8ef",
+  "prompts": {},
+  "sessions": {
+    "s_8c4da00fa83f21": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2be73-f6a9-73a3-bfdc-3d29236c27ee",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
