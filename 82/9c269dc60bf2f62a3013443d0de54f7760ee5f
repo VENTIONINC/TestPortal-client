@@ -1,0 +1,77 @@
+src/__tests__/components/dashboard/DashboardContainer.test.tsx
+  s_6b857169c17961::t_25dc4ff82ef051 129-132
+src/__tests__/components/dashboard/ProductQualityWidget.test.ts
+  s_6b857169c17961::t_f0dc7ea8b54f72 112-125
+src/__tests__/components/issues/IssuesList.test.tsx
+  s_6b857169c17961::t_80a371434134fe 1-54
+src/__tests__/components/manual-test-runs/ManageScenariosDialog.test.tsx
+  s_6b857169c17961::t_21673d6f8dd9ce 3,12,214-254,266
+src/__tests__/components/prompts/containers/PromptGalleryView/PromptGalleryView.test.tsx
+  s_6b857169c17961::t_8012bb8122817e 32
+src/__tests__/components/prompts/hooks/usePromptBuilder.test.tsx
+  s_6b857169c17961::t_eabf7e56777f0a 38
+src/__tests__/components/results/ResultContainer.test.tsx
+  s_6b857169c17961::t_985f49dc1bb18a 1-65
+src/__tests__/components/results/useResultsData.test.tsx
+  s_6b857169c17961::t_a83d5ded62cb61 12-17,75,84,96
+src/__tests__/components/test-scenarios/TestScenarioCatalogContainer.test.tsx
+  s_6b857169c17961::t_631eeb19364946 911-912,925-926
+src/__tests__/components/test-scenarios/TestScenarioDetailBoundary.test.tsx
+  s_6b857169c17961::t_469cebee66b459 181-182
+src/__tests__/components/test-scenarios/useTestScenarioDetail.test.tsx
+  s_6b857169c17961::t_7959d7074323d1 49-70
+src/__tests__/components/ui/components/Dialogs/delete-test-scenario/DeleteTestScenarioDialog.test.tsx
+  s_6b857169c17961::t_3fd0313c945e88 52-67
+src/__tests__/hooks/useExecutionTypeOptions.test.tsx
+  s_6b857169c17961::t_e0b0019aba0ce9 11,24,28,48,61,76,87,92,106
+src/__tests__/pages/TestScenarios/TestScenariosPage.test.tsx
+  s_6b857169c17961::t_173095bea018f8 199,201-208,210-214,218-219,221-224
+src/__tests__/pages/UserSettings/UsersSettings.test.tsx
+  s_6b857169c17961::t_6caae0f58d5eff 1-39
+src/components/dashboard/components/ProductQualityWidget/index.tsx
+  s_6b857169c17961::t_da3d4736a0e6b8 96,102,108,118,120-122
+src/components/dashboard/containers/index.tsx
+  s_6b857169c17961::t_debe5aa40ca9fe 232,251
+src/components/issues/list/issues-list.tsx
+  s_6b857169c17961::t_0eacd2bd8590ee 111,126
+src/components/manual-test-runs/components/ManageScenariosDialog/ScenarioSelectionDialog.tsx
+  s_6b857169c17961::t_9fb156e56d914c 85-87,163,209
+src/components/manual-test-runs/components/ManageScenariosDialog/hooks/useManageScenarioFilters.ts
+  s_6b857169c17961::t_b12b2a201c0956 20-22,79-82,96,100,103,138-144
+src/components/prompts/containers/PromptBuilderView/index.tsx
+  s_6b857169c17961::t_47a5545c770924 38,70
+src/components/prompts/containers/PromptGalleryView/index.tsx
+  s_6b857169c17961::t_3e7854e3e86fab 33,42,47
+src/components/results/containers/ResultContainer.tsx
+  s_6b857169c17961::t_7763dee60b30c1 102,107,180,185,191
+src/components/results/hooks/useResultsData.ts
+  s_6b857169c17961::t_587dbd7065fdfc 41,95
+src/components/test-scenarios/hooks/useTestScenarioCatalog.ts
+  s_6b857169c17961::t_0ffc20b2e8701d 712-713,742-743
+src/components/test-scenarios/hooks/useTestScenarioDetail.ts
+  s_6b857169c17961::t_f3a0458bcdf1ff 64-68,72-75,96,102
+src/components/ui/components/Dialogs/delete-test-scenario/delete-test-scenario-dialog.tsx
+  s_6b857169c17961::t_6f0082a189cba4 97,102,129
+src/hooks/useExecutionTypeOptions.ts
+  s_6b857169c17961::t_9b78eb2a578c20 31-35,37-38,73
+src/pages/TestScenarios/TestManagementTabs.tsx
+  s_6b857169c17961::t_90cbd41e17d2cf 44
+src/pages/UserSettings/UsersSettings.tsx
+  s_6b857169c17961::t_82d2a601c25764 7,62,121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "829c269dc60bf2f62a3013443d0de54f7760ee5f",
+  "prompts": {},
+  "sessions": {
+    "s_6b857169c17961": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c1f4-5b78-7d73-bbd9-c1d4123787a6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}
