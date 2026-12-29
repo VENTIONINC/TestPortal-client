@@ -3,6 +3,12 @@
 
 import { defineRecipe } from '@chakra-ui/react';
 
+const activeManualRunFilter = {
+  bg: 'blue.subtle',
+  color: 'blue.fg',
+  _hover: { bg: 'blue.muted', color: 'blue.fg' },
+} as const;
+
 export const buttonRecipe = defineRecipe({
   variants: {
     variant: {
@@ -143,6 +149,14 @@ export const buttonRecipe = defineRecipe({
           color: 'button.secondaryError.titleDisabled',
           borderColor: 'button.secondaryError.titleDisabled',
         },
+      },
+    },
+    manualRunFilter: {
+      active: activeManualRunFilter,
+      option: {
+        _checked: activeManualRunFilter,
+        focusVisibleRing: 'inside',
+        focusRingColor: 'blue.fg',
       },
     },
     size: {
