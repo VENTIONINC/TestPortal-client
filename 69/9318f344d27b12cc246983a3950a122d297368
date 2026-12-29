@@ -1,0 +1,19 @@
+src/__tests__/components/ui/components/UserMenu/UserMenu.test.tsx
+  s_2a244c44372db7::t_f90cfd8cece5e7 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "699318f344d27b12cc246983a3950a122d297368",
+  "prompts": {},
+  "sessions": {
+    "s_2a244c44372db7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c26a-0961-72b0-a2cc-7d86d00d9298",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}

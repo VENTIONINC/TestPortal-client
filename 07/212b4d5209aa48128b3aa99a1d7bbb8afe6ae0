@@ -1,0 +1,21 @@
+src/components/manual-test-runs/components/ManualRunSidebar/ManualRunSidebarFilters.tsx
+  s_890bf2d0f61f1a::t_7d17c1acc5258e 107,122-123,172,176,200,206,212
+src/theme/base/button.ts
+  s_890bf2d0f61f1a::t_f3cc669a18a769 6-11,154-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "07212b4d5209aa48128b3aa99a1d7bbb8afe6ae0",
+  "prompts": {},
+  "sessions": {
+    "s_890bf2d0f61f1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c1b9-d00c-7b92-b085-eb6ad2c9b3d0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}

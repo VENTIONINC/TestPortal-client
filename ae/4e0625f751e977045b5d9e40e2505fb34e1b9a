@@ -1,0 +1,27 @@
+src/components/mcp-token/components/TokenExpiration/TokenExpiration.tsx
+  s_cf613e718caaec::t_f7f6d925b61245 1-21
+src/components/mcp-token/components/TokenExpiration/hooks.ts
+  s_cf613e718caaec::t_25317aa3b0c971 1-28
+src/components/mcp-token/components/TokenExpiration/index.ts
+  s_cf613e718caaec::t_9cefaab49de55c 1-4
+src/components/mcp-token/components/TokenExpiration/types.ts
+  s_cf613e718caaec::t_2c6f91de65c1c2 1-6
+src/components/mcp-token/components/TokenReadyCard.tsx
+  s_cf613e718caaec::t_c0ed7b4948daad 4,11,19,48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ae4e0625f751e977045b5d9e40e2505fb34e1b9a",
+  "prompts": {},
+  "sessions": {
+    "s_cf613e718caaec": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bd6f-1932-7ab1-9ed4-94ee66c64790",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}
