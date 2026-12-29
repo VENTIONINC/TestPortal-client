@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Button, Text, Box, VStack, Circle, Flex, Icon, Portal } from '@chakra-ui/react';
+import { Button, Text, Box, VStack, Circle, Flex, Icon, Portal, Separator } from '@chakra-ui/react';
 import { LuChevronsUpDown } from 'react-icons/lu';
 
 import { useAuth } from '@/hooks';
@@ -13,7 +13,7 @@ interface UserMenuProps {
 export const UserMenu = ({ collapsed }: UserMenuProps) => {
   const { user, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
-  const [menuPosition, setMenuPosition] = useState({ bottom: 0, left: 0, width: 0 });
+  const [menuPosition, setMenuPosition] = useState({ bottom: 0, left: 0 });
   const triggerRef = useRef<HTMLDivElement>(null);
   const menuContentRef = useRef<HTMLDivElement>(null);
 
@@ -25,7 +25,6 @@ export const UserMenu = ({ collapsed }: UserMenuProps) => {
     setMenuPosition({
       bottom: window.innerHeight - triggerRect.top + 8,
       left: triggerRect.left,
-      width: triggerRect.width,
     });
   }, []);
 
@@ -64,7 +63,6 @@ export const UserMenu = ({ collapsed }: UserMenuProps) => {
   };
 
   const hoverBg = 'bg.hover';
-  const menuWidth = collapsed ? '160px' : `${menuPosition.width}px`;
 
   const initials = user.name
     ? user.name
@@ -124,8 +122,10 @@ export const UserMenu = ({ collapsed }: UserMenuProps) => {
             position="fixed"
             bottom={`${menuPosition.bottom}px`}
             left={`${menuPosition.left}px`}
-            w={menuWidth}
-            minW="160px"
+            w="233px"
+            maxW={`calc(100vw - ${menuPosition.left + 8}px)`}
+            maxH={`calc(100vh - ${menuPosition.bottom + 8}px)`}
+            overflowY="auto"
             bg="bg.panel"
             border="1px"
             borderColor="border.subtle"
@@ -141,6 +141,15 @@ export const UserMenu = ({ collapsed }: UserMenuProps) => {
             }}
           >
             <VStack gap={0} align="stretch" py={1}>
+              <VStack align="stretch" gap={0} px={3} py={2} overflowWrap="anywhere">
+                <Text fontSize="sm" fontWeight="medium" color="text.primary">
+                  {user.name}
+                </Text>
+                <Text fontSize="xs" color="text.secondary">
+                  {user.email}
+                </Text>
+              </VStack>
+              <Separator borderColor="border.subtle" />
               <Button
                 variant="ghost"
                 size="sm"
