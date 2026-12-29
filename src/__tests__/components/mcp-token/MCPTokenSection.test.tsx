@@ -55,7 +55,11 @@ it('keeps the profile pair across Settings visits, failed requests and a fresh s
     );
   const click = async (name: string) => {
     const button = await screen.findByRole('button', { name });
+    const generate = screen.getByRole('button', { name: /Generate MCP Token|Regenerate Token/ });
+    const revoke = screen.queryByRole('button', { name: 'Revoke' });
     fireEvent.click(button);
+    expect(generate).toBeDisabled();
+    if (revoke) expect(revoke).toBeDisabled();
     await waitFor(() =>
       expect(screen.getByRole('button', { name: /Generate MCP Token|Regenerate Token/ })).toBeEnabled(),
     );

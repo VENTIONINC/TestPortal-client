@@ -23,6 +23,8 @@ export const TokenHeader = memo(function TokenHeader({
   onRevoke,
   onRequest,
 }: TokenHeaderProps) {
+  const isBusy = isRequestingToken || isRevokingToken;
+
   return (
     <Section.Head>
       <Flex justify="space-between" align="center">
@@ -33,12 +35,12 @@ export const TokenHeader = memo(function TokenHeader({
         </Box>
         <HStack>
           {hasToken && (
-            <Button variant="secondaryError" onClick={onRevoke} disabled={isRevokingToken}>
+            <Button variant="secondaryError" onClick={onRevoke} disabled={isBusy}>
               <IoClose />
               {isRevokingToken ? 'Revoking...' : 'Revoke'}
             </Button>
           )}
-          <Button variant="primary" onClick={onRequest} disabled={isRequestingToken} loading={isRequestingToken}>
+          <Button variant="primary" onClick={onRequest} disabled={isBusy} loading={isRequestingToken}>
             <LuRefreshCw />
             {hasToken ? 'Regenerate Token' : 'Generate MCP Token'}
           </Button>
