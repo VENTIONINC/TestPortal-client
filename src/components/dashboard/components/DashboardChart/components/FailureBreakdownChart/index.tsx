@@ -1,22 +1,29 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
 import { formatChartLabel } from '@/utils/dateUtils';
 import { MetricsBarChart } from '@/components/ui/components/Charts/MetricsBarChart';
-import { BarChartView, BarChartValueMode, CategorySeries, CategoriesChartDatum } from '@/types/charts';
+import { CategorySeries, CategoriesChartDatum } from '@/types/charts';
+
+import { type ChartControls, useChartControls } from '../../useChartControls';
 
 export const FailureBreakdownChart = ({
   data,
+  embedded,
+  height,
+  controls,
 }: {
+  controls?: ChartControls;
+  height?: number;
+  embedded?: boolean;
   data?: {
     date: string;
     metrics: { issues: { bug: number; environment: number; script: number; performance: number; other: number } };
   }[];
 }) => {
-  const [view, setView] = useState<BarChartView>('multiple');
-  const [valueMode, setValueMode] = useState<BarChartValueMode>('count');
+  const chartControls = useChartControls(controls);
   const series: CategorySeries[] = [
     { name: 'bug', label: 'bug', color: 'dashboard.purple' },
     { name: 'environment', label: 'environment', color: 'dashboard.pink' },
@@ -47,13 +54,12 @@ export const FailureBreakdownChart = ({
 
   return (
     <MetricsBarChart
+      embedded={embedded}
+      height={height}
       title="Failure Breakdown"
       data={mapToDataToChart}
       series={series}
-      view={view}
-      onViewChange={setView}
-      valueMode={valueMode}
-      onValueModeChange={setValueMode}
+      {...chartControls}
       stackedBarSize={52}
       multipleBarSize={10}
       yDomain={[0, maxValue]}

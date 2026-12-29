@@ -15,7 +15,7 @@ const renderActiveShape = (props: any) => {
       cx={cx}
       cy={cy}
       innerRadius={innerRadius}
-      outerRadius={outerRadius + 7}
+      outerRadius={outerRadius + Math.min(7, outerRadius * 0.08)}
       startAngle={startAngle}
       endAngle={endAngle}
       fill={fill}
@@ -25,31 +25,49 @@ const renderActiveShape = (props: any) => {
 
 interface DonutChartProps {
   title: string;
+  embedded?: boolean;
   metrics: DashboardStatusMetrics;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   donutChart: any;
 }
 
-export const DonutChart = ({ title, metrics, donutChart }: DonutChartProps) => {
+export const DonutChart = ({ title, metrics, donutChart, embedded }: DonutChartProps) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const activeIndex = donutChart.data.findIndex((item: any) => item.name === 'passed');
 
+  // Fit the count inside the ring as both its diameter and the digit count change.
+  const countFontSize = `min(1.5rem, 19cqi, ${80 / String(metrics.total).length}cqi)`;
+  const legend = [
+    { label: 'passed', value: metrics.passed, color: embedded ? 'dashboard.green' : 'green.400' },
+    { label: 'failed', value: metrics.failed, color: 'dashboard.red' },
+    { label: 'skipped', value: metrics.skipped, color: embedded ? 'dashboard.gray' : 'gray.400' },
+    { label: 'timed out', value: metrics.timedOut, color: embedded ? 'dashboard.yellow' : 'yellow.400' },
+  ];
   return (
-    <Card.Root borderRadius="lg">
-      <Card.Body>
+    <Card.Root borderRadius="lg" bg={embedded ? 'transparent' : undefined} borderWidth={embedded ? 0 : undefined}>
+      <Card.Body p={embedded ? 0 : undefined}>
         <VStack gap={4} align="center">
-          <Text fontWeight="semibold" mt="2px" mb={5}>
-            {title}
-          </Text>
-          <Box position="relative" w="190px" h="190px">
+          {!embedded && (
+            <Text fontWeight="semibold" mt="2px" mb={5}>
+              {title}
+            </Text>
+          )}
+          <Box
+            position="relative"
+            maxW="full"
+            w={embedded ? '210px' : '190px'}
+            aspectRatio={1}
+            css={{ containerType: 'inline-size' }}
+          >
             <ResponsiveContainer width="100%" height="100%">
               <Chart.Root chart={donutChart}>
                 <PieChart>
                   <Pie
                     data={donutChart.data}
                     dataKey="value"
-                    innerRadius={62}
-                    outerRadius={86}
+                    isAnimationActive={embedded ? false : undefined}
+                    innerRadius="70%"
+                    outerRadius="92%"
                     startAngle={90}
                     endAngle={-270}
                     // @ts-expect-error activeIndex is a valid Recharts Pie prop at runtime
@@ -62,7 +80,7 @@ export const DonutChart = ({ title, metrics, donutChart }: DonutChartProps) => {
                       <Cell key={`cell-${index}`} fill={donutChart.color(item.color)} stroke="none" />
                     ))}
                   </Pie>
-                  ` <Tooltip cursor={false} content={<Chart.Tooltip hideLabel />} wrapperStyle={{ zIndex: 10 }} />
+                  <Tooltip cursor={false} content={<Chart.Tooltip hideLabel />} wrapperStyle={{ zIndex: 10 }} />
                 </PieChart>
               </Chart.Root>
             </ResponsiveContainer>
@@ -74,33 +92,35 @@ export const DonutChart = ({ title, metrics, donutChart }: DonutChartProps) => {
               justifyContent="center"
               pointerEvents="none"
             >
-              <VStack gap={0}>
+              <VStack gap={0} lineHeight="1.15">
                 <Text fontSize="xs" color="fg.muted">
                   Total
                 </Text>
-                <Text fontSize="2xl" fontWeight="bold">
+                <Text fontSize={countFontSize} fontWeight="bold">
                   {metrics.total}
                 </Text>
               </VStack>
             </Box>
           </Box>
-          <HStack gap={6} fontSize="sm" color="fg.muted" mt={4} wrap="wrap" justify="center">
-            <HStack>
-              <Box w="2" h="2" bg="green.400" borderRadius="xs" />
-              <Text>passed {metrics.passed}</Text>
-            </HStack>
-            <HStack>
-              <Box w="2" h="2" bg="dashboard.red" borderRadius="xs" />
-              <Text>failed {metrics.failed}</Text>
-            </HStack>
-            <HStack>
-              <Box w="2" h="2" bg="gray.400" borderRadius="xs" />
-              <Text>skipped {metrics.skipped}</Text>
-            </HStack>
-            <HStack>
-              <Box w="2" h="2" bg="yellow.400" borderRadius="xs" />
-              <Text>timed out {metrics.timedOut}</Text>
-            </HStack>
+          <HStack
+            gap={embedded ? 3 : 6}
+            fontSize="sm"
+            color="fg.muted"
+            mt={embedded ? 1 : 4}
+            wrap="wrap"
+            justify="center"
+          >
+            {legend.map(({ label, value, color }) => (
+              <HStack key={label} whiteSpace="nowrap" flexShrink={0}>
+                <Box w="2" h="2" bg={color} borderRadius="xs" />
+                <Text>
+                  {label}{' '}
+                  <Text as="span" fontWeight={embedded ? 'semibold' : undefined} color={embedded ? 'fg' : undefined}>
+                    {value}
+                  </Text>
+                </Text>
+              </HStack>
+            ))}
           </HStack>
         </VStack>
       </Card.Body>

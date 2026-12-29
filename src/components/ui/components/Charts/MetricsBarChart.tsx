@@ -30,6 +30,7 @@ type MultipleBarShapeProps = {
 };
 
 export const MetricsBarChart = ({
+  embedded = false,
   title = '',
   data,
   series,
@@ -98,11 +99,18 @@ export const MetricsBarChart = ({
           <Text fontSize="sm" fontWeight="semibold" mb={1}>
             {label}
           </Text>
-          <HStack gap={3} flexWrap="wrap">
+          <HStack
+            gap={embedded ? 1 : 3}
+            flexWrap="wrap"
+            flexDirection={embedded ? 'column' : 'row'}
+            align={embedded ? 'stretch' : 'center'}
+          >
             {series.map((item) => (
-              <HStack key={item.name} gap={2} align="center">
+              <HStack key={item.name} gap={2} align="center" whiteSpace="nowrap">
                 <Box w="8px" h="8px" borderRadius="sm" bg={item.color} />
-                <Text fontSize="md">{item.label}</Text>
+                <Text fontSize={embedded ? 'sm' : 'md'} flex={embedded ? 1 : undefined}>
+                  {item.label}
+                </Text>
                 <Text fontSize="sm" fontWeight="semibold">
                   {row[item.name] ?? 0}
                   {valueSuffix}
@@ -113,7 +121,7 @@ export const MetricsBarChart = ({
         </Box>
       );
     },
-    [valueSuffix],
+    [valueSuffix, embedded],
   );
 
   const tooltipContent = useCallback(
@@ -131,7 +139,7 @@ export const MetricsBarChart = ({
   );
 
   const tooltipCursor = useMemo(() => ({ fill: cursorFill }), [cursorFill]);
-  const tooltipWrapperStyle = useMemo(() => ({ zIndex: 10 }), []);
+  const tooltipWrapperStyle = useMemo(() => ({ zIndex: 10, width: embedded ? 'max-content' : undefined }), [embedded]);
   const xAxisPadding = useMemo(() => ({ left: 20, right: 20 }), []);
   const chartMargin = useMemo(() => ({ top: 10, right: 10, left: 0, bottom: 0 }), []);
   const multipleBarGap = 8;
@@ -149,37 +157,58 @@ export const MetricsBarChart = ({
         return <></>;
       }
 
-      const groupWidth = series.length * multipleBarSize + (series.length - 1) * multipleBarGap;
-      const groupStart = x - itemIndex * (width + multipleBarGap);
-      const activeGroupWidth = activeSeries.length * multipleBarSize + (activeSeries.length - 1) * multipleBarGap;
-      const activeGroupStart = groupStart + (groupWidth - activeGroupWidth) / 2;
+      // Recharts allocates a slot even for a zero value. Use the original
+      // slots to find the tick, then center the nonzero bars around that tick.
+      const slotGap = embedded ? 0 : multipleBarGap;
+      const slotWidth = embedded ? width : multipleBarSize;
+      const center =
+        x - itemIndex * (width + slotGap) + (series.length * slotWidth + (series.length - 1) * slotGap) / 2;
+      const barWidth = embedded ? Math.min(24, width * 0.8) : multipleBarSize;
+      const gap = embedded ? Math.min(5, width * 0.2) : multipleBarGap;
+      const offset = (activeIndex - (activeSeries.length - 1) / 2) * (barWidth + gap);
 
-      return (
-        <rect
-          x={activeGroupStart + activeIndex * (multipleBarSize + multipleBarGap)}
-          y={y}
-          width={multipleBarSize}
-          height={height}
-          fill={fill}
-        />
-      );
+      return <rect x={center + offset - barWidth / 2} y={y} width={barWidth} height={height} fill={fill} />;
     },
-    [multipleBarSize, multipleBarGap, series],
+    [embedded, multipleBarSize, multipleBarGap, series],
+  );
+
+  const legend = showLegend && (
+    <HStack
+      gap={embedded ? 3 : 5}
+      wrap={embedded ? 'wrap' : undefined}
+      justify={embedded ? 'flex-start' : 'flex-end'}
+      fontSize="sm"
+      color="fg.muted"
+    >
+      {series.map((item) => (
+        <HStack key={item.name} align="center" whiteSpace="nowrap" flexShrink={0}>
+          <Box w="10px" h="10px" borderRadius="xs" bg={item.color} />
+          <Text fontSize="3xs">{item.label}</Text>
+        </HStack>
+      ))}
+    </HStack>
   );
 
   return (
-    <Card.Root>
-      <Card.Body>
-        <Box bg="bg.cardSecondary" borderRadius="lg" p="20px">
-          <HStack justify="space-between" align="center" mb={4} gap={4} flexWrap="wrap">
-            <Text fontWeight="semibold">{title}</Text>
-            <HStack gap={4} flexWrap="wrap" justify="flex-end">
-              <HStack gap={2}>
+    <Card.Root variant={embedded ? 'subtle' : undefined} bg={embedded ? 'transparent' : undefined}>
+      <Card.Body p={embedded ? 0 : undefined}>
+        <Box bg={embedded ? 'transparent' : 'bg.cardSecondary'} borderRadius="lg" p={embedded ? 0 : '20px'}>
+          <HStack
+            justify="space-between"
+            align="center"
+            mb={embedded ? 2 : 4}
+            gap={4}
+            flexWrap={embedded ? 'wrap-reverse' : 'wrap'}
+          >
+            {embedded ? legend : <Text fontWeight="semibold">{title}</Text>}
+            <HStack gap={4} flexWrap="wrap" justify="flex-end" ms={embedded ? 'auto' : undefined}>
+              <HStack gap={2} wrap="wrap">
                 {showValueToggle && (
                   <ButtonGroup size="sm" attached variant="outline">
                     <Button
                       variant={valueMode === 'count' ? 'solid' : 'ghost'}
                       aria-label="Count view"
+                      aria-pressed={valueMode === 'count'}
                       onClick={() => onValueModeChange?.('count')}
                       w="32px"
                       minW="32px"
@@ -190,6 +219,7 @@ export const MetricsBarChart = ({
                     <Button
                       variant={valueMode === 'percent' ? 'solid' : 'ghost'}
                       aria-label="Percent view"
+                      aria-pressed={valueMode === 'percent'}
                       onClick={() => onValueModeChange?.('percent')}
                       w="32px"
                       minW="32px"
@@ -205,6 +235,7 @@ export const MetricsBarChart = ({
                       size="sm"
                       variant={view === 'stacked' ? 'solid' : 'ghost'}
                       aria-label="Stacked view"
+                      aria-pressed={view === 'stacked'}
                       onClick={() => onViewChange?.('stacked')}
                     >
                       <FiLayers />
@@ -213,6 +244,7 @@ export const MetricsBarChart = ({
                       size="sm"
                       variant={view === 'multiple' ? 'solid' : 'ghost'}
                       aria-label="Multiple view"
+                      aria-pressed={view === 'multiple'}
                       onClick={() => onViewChange?.('multiple')}
                     >
                       <FiBarChart2 />
@@ -222,28 +254,26 @@ export const MetricsBarChart = ({
               </HStack>
             </HStack>
           </HStack>
-          <Box display="flex" justifyContent="end">
-            {showLegend && (
-              <HStack gap={5} fontSize="sm" color="fg.muted">
-                {series.map((item) => (
-                  <HStack key={item.name} align="center">
-                    <Box w="10px" h="10px" borderRadius="xs" bg={item.color} />
-                    <Text fontSize="3xs">{item.label}</Text>
-                  </HStack>
-                ))}
-              </HStack>
-            )}
-          </Box>
-
-          <Box h={`${height}px`} w="calc(100% + 40px)" mx="-36px" minW={0} position="relative">
+          {!embedded && (
+            <Box display="flex" justifyContent="end">
+              {legend}
+            </Box>
+          )}
+          <Box
+            h={embedded ? `calc(${height}px + var(--dashboard-plot-extra, 0px))` : `${height}px`}
+            w={embedded ? 'full' : 'calc(100% + 40px)'}
+            mx={embedded ? 0 : '-36px'}
+            minW={0}
+            position="relative"
+          >
             <Box position="absolute" inset={0}>
               <ResponsiveContainer width="100%" height="100%">
                 <Chart.Root chart={chart} fontSize="3xs">
                   <BarChart
                     data={chart.data}
                     margin={chartMargin}
-                    barGap={view === 'stacked' ? 0 : multipleBarGap}
-                    barCategoryGap={20}
+                    barGap={view === 'stacked' || embedded ? 0 : multipleBarGap}
+                    barCategoryGap={embedded ? '10%' : 20}
                   >
                     <CartesianGrid
                       stroke={chart.color('border.main')}
@@ -259,6 +289,7 @@ export const MetricsBarChart = ({
                       stroke={chart.color('fg.muted')}
                       fontSize={12}
                       padding={xAxisPadding}
+                      minTickGap={embedded ? 12 : undefined}
                     />
                     <YAxis
                       axisLine={false}
@@ -277,7 +308,8 @@ export const MetricsBarChart = ({
                         dataKey={chart.key(item.name)}
                         fill={chart.color(item.color)}
                         stackId={view === 'stacked' ? 'issues' : undefined}
-                        barSize={view === 'stacked' ? stackedBarSize : multipleBarSize}
+                        maxBarSize={embedded && view === 'stacked' ? stackedBarSize : undefined}
+                        barSize={embedded ? undefined : view === 'stacked' ? stackedBarSize : multipleBarSize}
                         shape={
                           view === 'multiple'
                             ? (props: unknown) =>

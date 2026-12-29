@@ -15,6 +15,7 @@ interface MainTemplateProps {
   pageHeader: string;
   actionButton?: React.ReactNode;
   isIncludeBreadcrumb?: boolean;
+  dashboardLayout?: boolean;
   collapseSidebarOnNarrow?: boolean;
 }
 
@@ -33,6 +34,7 @@ export const MainTemplate = ({
   pageHeader,
   actionButton,
   isIncludeBreadcrumb,
+  dashboardLayout = false,
   collapseSidebarOnNarrow = false,
 }: MainTemplateProps) => {
   const [collapsed, setCollapsed] = useState(() =>
@@ -49,7 +51,7 @@ export const MainTemplate = ({
 
   const handleSetCollapsed = () => {
     // Trigger isTransitioning in the filter context to hide charts
-    setShowFilters((prev: boolean) => prev);
+    if (!dashboardLayout) setShowFilters((prev: boolean) => prev);
 
     setCollapsed((prev: boolean) => {
       const newState = !prev;
@@ -83,6 +85,7 @@ export const MainTemplate = ({
         }}
       >
         <Box
+          className={dashboardLayout ? 'dashboard-header' : undefined}
           position="fixed"
           top="0"
           left={collapsed ? '64px' : '250px'}
