@@ -1,0 +1,21 @@
+src/__tests__/components/mcp-token/MCPTokenSection.test.tsx
+  s_a489d0074ca0fb::t_2798a7754791bc 58-59,61-62
+src/components/mcp-token/components/TokenHeader.tsx
+  s_a489d0074ca0fb::t_a36bc177345bb2 26-27,38,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "37dbba330f1d2a04630821f117d22a892b0a4d2a",
+  "prompts": {},
+  "sessions": {
+    "s_a489d0074ca0fb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c32e-45fa-7452-8b3a-313975b72379",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
