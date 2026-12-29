@@ -1,20 +1,36 @@
 // Copyright 2026 VENSOLUTIONSGROUP LTD
 // SPDX-License-Identifier: Apache-2.0
 
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
+import { useDispatch } from 'react-redux';
 
+import type { AppDispatch } from '@/redux/store';
 import { toaster } from '@/components/ui';
 import { useAuth } from '@/hooks/useAuth';
 import {
+  generatedApi,
   usePostApiV2UsersByUserIdMcpTokenMutation,
   useDeleteApiV2UsersByUserIdMcpTokenMutation,
 } from '@/redux/apis/generatedApi';
 
 export const useMCPKeys = () => {
-  const [tokenExpiresAt, setTokenExpiresAt] = useState<string | null>(null);
+  const dispatch = useDispatch<AppDispatch>();
 
   const { user } = useAuth();
   const mcpToken = user?.mcpToken || null;
+  const tokenExpiresAt = user?.mcpTokenExpiresAt ?? null;
+  const updateCredential = useCallback(
+    (userId: string, token: string | null, expiresAt: string | null) => {
+      dispatch(
+        generatedApi.util.updateQueryData('getApiV2UsersByUserId', { userId }, (profile) => {
+          profile.mcpToken = token;
+          profile.mcpTokenExpiresAt = expiresAt;
+        }),
+      );
+    },
+    [dispatch],
+  );
+
   const [generateMcpToken, { isLoading: isRequestingToken }] = usePostApiV2UsersByUserIdMcpTokenMutation();
   const [revokeMcpToken, { isLoading: isRevokingToken }] = useDeleteApiV2UsersByUserIdMcpTokenMutation();
 
@@ -33,7 +49,7 @@ export const useMCPKeys = () => {
         userId: user.id,
       }).unwrap();
 
-      setTokenExpiresAt(response.expiresAt);
+      updateCredential(user.id, response.mcpToken, response.expiresAt);
 
       toaster.create({
         title: 'MCP Token Generated',
@@ -47,7 +63,7 @@ export const useMCPKeys = () => {
         type: 'error',
       });
     }
-  }, [user?.id, generateMcpToken]);
+  }, [user?.id, generateMcpToken, updateCredential]);
 
   const handleRevokeToken = useCallback(async () => {
     if (!user?.id) {
@@ -64,7 +80,7 @@ export const useMCPKeys = () => {
         userId: user.id,
       }).unwrap();
 
-      setTokenExpiresAt(null);
+      updateCredential(user.id, null, null);
 
       toaster.create({
         title: 'MCP Token Revoked',
@@ -78,7 +94,7 @@ export const useMCPKeys = () => {
         type: 'error',
       });
     }
-  }, [user?.id, revokeMcpToken]);
+  }, [user?.id, revokeMcpToken, updateCredential]);
 
   return {
     mcpToken,

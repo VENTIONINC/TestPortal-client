@@ -5,10 +5,10 @@ import { memo, useCallback } from 'react';
 import { Box, Text, Button, VStack, Input } from '@chakra-ui/react';
 import { LuCopy } from 'react-icons/lu';
 
-import { formatRecordTimestamp } from '@/utils/formatRecordTimestamp';
 import { InputGroup } from '@/components/ui';
 
 import { handleCopyToken } from '../utils';
+import { TokenExpiration } from './TokenExpiration';
 
 interface TokenReadyCardProps {
   mcpToken: string;
@@ -16,6 +16,7 @@ interface TokenReadyCardProps {
 }
 
 export const TokenReadyCard = memo(function TokenReadyCard({ mcpToken, tokenExpiresAt }: TokenReadyCardProps) {
+  const expiresAt = Date.parse(tokenExpiresAt ?? '');
   const onCopy = useCallback(() => {
     handleCopyToken(mcpToken);
   }, [mcpToken]);
@@ -44,13 +45,7 @@ export const TokenReadyCard = memo(function TokenReadyCard({ mcpToken, tokenExpi
           <Input value={mcpToken} readOnly fontFamily="mono" fontSize="sm" bg="bg.page" />
         </InputGroup>
       </Box>
-      {tokenExpiresAt && (
-        <Box>
-          <Text fontSize="sm" color="text.muted">
-            <strong>Expires:</strong> {formatRecordTimestamp(tokenExpiresAt)}
-          </Text>
-        </Box>
-      )}
+      {Number.isFinite(expiresAt) && <TokenExpiration key={expiresAt} expiresAt={expiresAt} />}
     </VStack>
   );
 });
