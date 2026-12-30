@@ -72,7 +72,7 @@ export const ManualRunHeader = ({
               <Fragment key={label}>
                 {index > 0 && ' · '}
                 <Tooltip content={`${label}: ${value}`} openDelay={300} closeDelay={0}>
-                  <Text as="span" tabIndex={0} cursor="help">
+                  <Text as="span" tabIndex={0} cursor="help" overflowWrap="anywhere">
                     {label === 'Build' ? `build ${value}` : value}
                   </Text>
                 </Tooltip>

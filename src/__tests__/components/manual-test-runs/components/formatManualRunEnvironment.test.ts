@@ -89,7 +89,39 @@ describe('formatManualRunEnvironment', () => {
     ]);
   });
 
-  it('omits missing, blank or unrelated fields', () => {
+  it('appends custom fields in saved order and keeps their names, even when values match', () => {
+    const environmentProperties = [
+      { name: ' Region ', value: ' EU ' },
+      { name: 'os', value: 'Linux' },
+      { name: 'OS version', value: '15' },
+      { name: 'operatingSystem', value: 'macOS' },
+      { name: 'region', value: 'US' },
+      { name: 'Deployment', value: 'blue' },
+      { name: 'Build', value: '123' },
+      { name: 'My field', value: 'EU' },
+    ];
+    expect(formatManualRunEnvironment({ ...empty, browser: 'Chrome', environmentProperties })).toEqual([
+      { label: 'Browser', value: 'Chrome' },
+      { label: 'OS', value: 'Linux' },
+      { label: 'Build', value: '123' },
+      { label: 'Region', value: 'EU' },
+      { label: 'OS version', value: '15' },
+      { label: 'Deployment', value: 'blue' },
+      { label: 'My field', value: 'EU' },
+    ]);
+  });
+
+  it('shows a custom field by itself and ignores blank entries before it', () => {
+    const environmentProperties = [
+      { name: 'own', value: ' ' },
+      { name: 'Own', value: 'local · test' },
+    ];
+    expect(formatManualRunEnvironment({ ...empty, environmentProperties })).toEqual([
+      { label: 'Own', value: 'local · test' },
+    ]);
+  });
+
+  it('omits missing names and blank values', () => {
     expect(formatManualRunEnvironment(empty)).toEqual([]);
     expect(
       formatManualRunEnvironment({
@@ -97,9 +129,8 @@ describe('formatManualRunEnvironment', () => {
         build: ' ',
         environmentProperties: [
           { name: 'Browser', value: ' ' },
-          { name: 'OS version', value: '15' },
-          { name: 'Region', value: 'EU' },
-          { name: 'Deployment', value: 'blue' },
+          { name: ' ', value: '15' },
+          { name: 'Region', value: '  ' },
         ],
       }),
     ).toEqual([]);

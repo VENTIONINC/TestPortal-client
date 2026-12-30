@@ -14,9 +14,9 @@ Use **Save as new profile** to create a reusable profile, **Update selected prof
 
 ## Run history
 
-Select a run in **Manual runs** to see its saved Browser, OS, Device, Environment and Build in the header, in that order. For example, `Chrome · Linux · Laptop · QA · build 123`. The header skips empty values. If only Build is set, it shows `build 123`. If all five are empty, it shows “Environment not set”. Deployment and custom properties stay out of this summary.
+Select a run in **Manual runs** to see its saved environment in the header. Browser, OS, Device, Environment and Build appear first, in that order. Additional properties from **Edit run details** follow in the order you saved them. For example, adding Region with the value EU gives `Chrome · Linux · Laptop · QA · build 123 · EU`.
 
-Hover over a value for 300 ms or focus it with the keyboard to see its field name and saved value, for example `Browser: Chrome` or `Build: 123`.
+Hover over a value for 300 ms or focus it with the keyboard to see its field name and saved value, for example `Region: EU`. The header skips blank names and values. If Region is the only property, the header shows `EU`. It shows “Environment not set” only when there are no populated fields.
 
 Saving changes to an active run updates the header immediately. You can read the saved summary on a completed run without reopening it. **Edit run details** stays disabled until you reopen the run.
 
