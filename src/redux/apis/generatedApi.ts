@@ -1136,6 +1136,7 @@ const injectedRtkApi = api
             folderId: queryArg.folderId,
             includeDescendants: queryArg.includeDescendants,
             suiteId: queryArg.suiteId,
+            period: queryArg.period,
           },
         }),
         providesTags: ["Test Scenarios"],
@@ -1154,6 +1155,7 @@ const injectedRtkApi = api
             priority: queryArg.priority,
             tagIds: queryArg.tagIds,
             createdByIds: queryArg.createdByIds,
+            period: queryArg.period,
           },
         }),
         providesTags: ["Test Scenarios"],
@@ -2385,6 +2387,7 @@ export type GetApiV2TestScenariosAuthorsApiArg = {
   folderId?: string | "unfiled";
   includeDescendants?: boolean;
   suiteId?: string;
+  period?: string;
 };
 export type GetApiV2TestScenariosAutomationCoverageApiResponse =
   /** status 200 Scenario catalog lookup succeeded */ AutomationCoverage;
@@ -2396,6 +2399,7 @@ export type GetApiV2TestScenariosAutomationCoverageApiArg = {
   priority?: string;
   tagIds?: string;
   createdByIds?: string;
+  period?: string;
 };
 export type GetApiV2TestScenariosPriorityCountsApiResponse =
   /** status 200 Scenario catalog lookup succeeded */ TestScenarioPriorityCountsResponse;

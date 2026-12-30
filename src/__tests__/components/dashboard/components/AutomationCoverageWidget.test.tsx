@@ -24,14 +24,14 @@ afterEach(() => {
   store.dispatch(generated.generatedApi.util.resetApiState());
 });
 
-function Widget({ projectId }: { projectId: string }) {
+function Widget({ projectId, period }: { projectId: string; period: string }) {
   const [filters, setFilters] = useState<CoverageFilters>({});
-  return <AutomationCoverageWidget projectId={projectId} filters={filters} setFilters={setFilters} />;
+  return <AutomationCoverageWidget projectId={projectId} period={period} filters={filters} setFilters={setFilters} />;
 }
-const view = (id = 'one') => (
+const view = (id = 'one', period = '1') => (
   <Provider store={store}>
     <ChakraProvider>
-      <Widget key={id} projectId={id} />
+      <Widget key={id} projectId={id} period={period} />
     </ChakraProvider>
   </Provider>
 );
@@ -64,6 +64,31 @@ describe('coverage with the API cache', () => {
           throw new Error(`Unexpected request to ${pathname}`);
       }
     });
+  });
+
+  it('changes the creation period for coverage and author counts without clearing the suite', async () => {
+    total = 6;
+    const { rerender } = render(view('one', '30'));
+    await screen.findByRole('option', { name: 'Suite A' });
+    fireEvent.change(screen.getByLabelText('Suite'), { target: { value: 'bar' } });
+    expect(await screen.findByText('50%')).toBeVisible();
+
+    total = 3;
+    rerender(view('one', '7'));
+    expect(await screen.findByText('100%')).toBeVisible();
+    expect(screen.getByLabelText('Suite')).toHaveValue('bar');
+    fireEvent.click(screen.getByText('Clear selection'));
+    await screen.findByText('100%');
+
+    const requests = vi.mocked(fetch).mock.calls.map(([request]) => new URL((request as Request).url));
+    for (const endpoint of ['automation-coverage', 'authors']) {
+      const scopes = requests
+        .filter(({ pathname }) => pathname.endsWith('/' + endpoint))
+        .map(({ searchParams }) => Object.fromEntries(searchParams));
+      expect(scopes).toContainEqual({ projectId: 'one', period: '30', suiteId: 'bar' });
+      expect(scopes).toContainEqual({ projectId: 'one', period: '7', suiteId: 'bar' });
+      expect(scopes.at(-1)).toEqual({ projectId: 'one', period: '7' });
+    }
   });
 
   it('refreshes author counts when returning with cached results', async () => {
@@ -143,7 +168,7 @@ describe('AutomationCoverageWidget', () => {
     suite.focus();
     fireEvent.change(suite, { target: { value: 'bar' } });
     expect(query).toHaveBeenLastCalledWith(
-      { projectId: 'one', folderId: 'foo', suiteId: 'bar', tagIds: 'a,z' },
+      { projectId: 'one', period: '1', folderId: 'foo', suiteId: 'bar', tagIds: 'a,z' },
       { refetchOnMountOrArgChange: true, skip: false },
     );
     query.mockReturnValue({ isFetching: true, currentData: counts });
@@ -157,7 +182,7 @@ describe('AutomationCoverageWidget', () => {
     expect(suite).toHaveValue('');
     fireEvent.change(suite, { target: { value: 'bar' } });
     rerender(view('two'));
-    expect(query).toHaveBeenLastCalledWith({ projectId: 'two' }, expect.anything());
+    expect(query).toHaveBeenLastCalledWith({ projectId: 'two', period: '1' }, expect.anything());
   });
 
   it('scopes author counts by every other filter and excludes the author selection', async () => {
@@ -168,7 +193,7 @@ describe('AutomationCoverageWidget', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Priority' }));
     fireEvent.click(await screen.findByRole('checkbox', { name: 'High' }));
     fireEvent.click(screen.getByRole('button', { name: 'Done' }));
-    const scoped = { projectId: 'one', folderId: 'foo', suiteId: 'bar', priority: 'high', tagIds: 'a,z' };
+    const scoped = { projectId: 'one', period: '1', folderId: 'foo', suiteId: 'bar', priority: 'high', tagIds: 'a,z' };
     expect(authors).toHaveBeenLastCalledWith(scoped, { skip: false, refetchOnMountOrArgChange: true });
     const currentData = { authors: [{ id: 'a1', name: 'Alice', email: 'alice@example.com', scenarioCount: 3 }] };
     authors.mockReturnValue({ currentData });
@@ -214,7 +239,7 @@ describe('AutomationCoverageWidget', () => {
     fireEvent.change(field, { target: { value: '' } });
     const remaining = label === 'Folder' ? { suiteId: 'bar' } : { folderId: 'foo' };
     expect(query).toHaveBeenLastCalledWith(
-      { projectId: 'one', ...remaining },
+      { projectId: 'one', period: '1', ...remaining },
       expect.objectContaining({ skip: false }),
     );
     expect(screen.getByText('60%')).toBeVisible();

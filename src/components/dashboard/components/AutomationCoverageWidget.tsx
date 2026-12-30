@@ -20,17 +20,21 @@ import {
   useLazyGetApiV2ProjectsByProjectIdScenarioTagsQuery,
 } from '@/redux/apis/generatedApi';
 
-export type CoverageFilters = Omit<GetApiV2TestScenariosAutomationCoverageApiArg, 'projectId' | 'includeDescendants'>;
+export type CoverageFilters = Omit<
+  GetApiV2TestScenariosAutomationCoverageApiArg,
+  'projectId' | 'includeDescendants' | 'period'
+>;
 
 interface WidgetProps {
   projectId: string;
+  period: string;
   filters: CoverageFilters;
   setFilters: Dispatch<SetStateAction<CoverageFilters>>;
 }
 
 const canonical = (ids: string[]) => [...new Set(ids)].sort().join(',');
 
-function useCoverageOptions(projectId: string, filters: CoverageFilters) {
+function useCoverageOptions({ projectId, period, filters }: WidgetProps) {
   const folders = useGetApiV2TestScenarioFoldersQuery({ projectId }, { refetchOnMountOrArgChange: true });
   const suites = useGetApiV2TestSuitesOptionsQuery({ projectId }, { refetchOnMountOrArgChange: true });
   const folderOptions = useMemo(() => flattenScenarioFolders(folders.currentData ?? []), [folders.currentData]);
@@ -52,7 +56,7 @@ function useCoverageOptions(projectId: string, filters: CoverageFilters) {
   );
   const missingSuite = Boolean(suiteId && suites.currentData && !suiteOptions.some(({ id }) => id === suiteId));
   const authors = useGetApiV2TestScenariosAuthorsQuery(
-    { projectId, folderId, suiteId, priority, tagIds },
+    { projectId, period, folderId, suiteId, priority, tagIds },
     { skip: missingFolder || missingSuite, refetchOnMountOrArgChange: true },
   );
   return { folders, suites, authors, folderOptions, suiteOptions, missingFolder, missingSuite };
@@ -232,11 +236,11 @@ export function CoverageBreakdown({ total, automated, manual }: AutomationCovera
 }
 
 export function AutomationCoverageWidget(props: WidgetProps) {
-  const { projectId, filters, setFilters } = props;
-  const options = useCoverageOptions(projectId, filters);
+  const { projectId, period, filters, setFilters } = props;
+  const options = useCoverageOptions(props);
   const unavailable = options.missingFolder || options.missingSuite;
   const coverage = useGetApiV2TestScenariosAutomationCoverageQuery(
-    { projectId, ...filters },
+    { projectId, period, ...filters },
     { refetchOnMountOrArgChange: true, skip: unavailable },
   );
   // Observe the tag picker's request without fetching the directory until it is opened.

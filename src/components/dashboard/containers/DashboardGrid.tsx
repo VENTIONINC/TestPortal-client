@@ -66,7 +66,7 @@ interface DashboardGridProps {
 
 export const WIDGET_DESCRIPTIONS = {
   automationCoverage:
-    'Percentage of test scenarios marked as automated within the selected project and applied filters.',
+    'Percentage of test scenarios marked as automated among those created in the selected period (UTC) and matching the scenario filters.',
   statistics: 'Summary counts for the selected period and execution: total test runs, passed tests, and failed tests.',
   productQuality:
     'Product quality score derived from issue distribution across categories, weighted by category importance. The score is calculated only when at least 80% of issues are categorized. Category weights are configured in the project settings.',
@@ -236,7 +236,13 @@ export const DashboardGrid = ({
       'Automation coverage',
       WIDGET_DESCRIPTIONS.automationCoverage,
       projectId && (
-        <AutomationCoverageWidget key={projectId} projectId={projectId} filters={filters} setFilters={setFilters} />
+        <AutomationCoverageWidget
+          key={projectId}
+          projectId={projectId}
+          period={period ?? '1'}
+          filters={filters}
+          setFilters={setFilters}
+        />
       ),
     ],
     stats: ['Statistics', WIDGET_DESCRIPTIONS.statistics, <StatsWidget summary={summary} history={history} />],

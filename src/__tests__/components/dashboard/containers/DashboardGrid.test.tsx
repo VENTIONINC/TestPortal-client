@@ -10,14 +10,16 @@ import { ChakraProvider } from '@/components/ui';
 vi.mock('@/components/dashboard/components/AutomationCoverageWidget', () => ({
   AutomationCoverageWidget: ({
     projectId,
+    period,
     filters,
     setFilters,
   }: {
     projectId: string;
+    period: string;
     filters: { suiteId?: string };
     setFilters: (next: { suiteId: string }) => void;
   }) => (
-    <button onClick={() => setFilters({ suiteId: 'smoke' })}>
+    <button data-period={period} onClick={() => setFilters({ suiteId: 'smoke' })}>
       Coverage for {projectId}
       {filters.suiteId && ' - ' + filters.suiteId}
     </button>
@@ -104,6 +106,20 @@ it('keeps the right column packed after a short drag and reset', () => {
   expect(positions()).toEqual(initial);
 });
 
+it('passes Dashboard Period through to coverage and retains local filters on period changes', () => {
+  const view = (period: string) => (
+    <ChakraProvider>
+      <DashboardGrid projectId="one" period={period} />
+    </ChakraProvider>
+  );
+  const { rerender } = render(view('30'));
+  fireEvent.click(screen.getByText('Coverage for one'));
+  for (const period of ['30', '7', 'yesterday', '1', '90', '180']) {
+    rerender(view(period));
+    expect(screen.getByText('Coverage for one - smoke')).toHaveAttribute('data-period', period);
+  }
+});
+
 it('keeps coverage and its help available without execution results', async () => {
   vi.stubGlobal(
     'IntersectionObserver',
@@ -117,7 +133,7 @@ it('keeps coverage and its help available without execution results', async () =
   const heading = screen.getByRole('heading', { name: 'Automation coverage' });
   const help = within(heading.parentElement!.parentElement!).getByRole('button', { name: 'About this widget' });
   fireEvent.click(help);
-  expect((await screen.findAllByText(/Percentage of test scenarios marked as automated/)).length).toBeGreaterThan(0);
+  expect((await screen.findAllByText(/created in the selected period/)).length).toBeGreaterThan(0);
   rerender(
     <ChakraProvider>
       <DashboardGrid projectId="one" isLoading />
