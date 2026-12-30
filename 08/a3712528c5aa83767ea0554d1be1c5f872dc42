@@ -1,0 +1,25 @@
+src/__tests__/components/dashboard/components/AutomationCoverageWidget.test.tsx
+  s_28a3b8854eab6f::t_04d6502f393af5 27,29,31,34,69-93,171,185,196,242
+src/__tests__/components/dashboard/containers/DashboardGrid.test.tsx
+  s_28a3b8854eab6f::t_e6d760f96d52c2 13,18,22,109-122,136
+src/components/dashboard/components/AutomationCoverageWidget.tsx
+  s_28a3b8854eab6f::t_02dc1e1da52dd2 23-26,30,37,59,239-240,243
+src/components/dashboard/containers/DashboardGrid.tsx
+  s_28a3b8854eab6f::t_87e2db5b0de37f 69,239-245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "08a3712528c5aa83767ea0554d1be1c5f872dc42",
+  "prompts": {},
+  "sessions": {
+    "s_28a3b8854eab6f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bc49-c9b0-7840-adc9-47e18464138e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
