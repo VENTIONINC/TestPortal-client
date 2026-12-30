@@ -39,7 +39,12 @@ const { setResult, refetch, detailState, complete, deleteRun, saveDetails, loadS
         assigneeId: string | null;
         tags?: { id: string; name: string; description: string }[];
       }>,
-      environmentProperties: [],
+      environmentProperties: [] as Array<{ name: string; value: string }>,
+      browser: null,
+      operatingSystem: null,
+      device: null,
+      apiEnvironment: null,
+      build: null,
     },
   }),
 );
@@ -115,6 +120,7 @@ const setUntestedScenario = () => {
 beforeEach(() => {
   unlockRunRecovery('p', 'r');
   run.status = 'in_progress';
+  run.environmentProperties = [];
   run.scenarios = [];
   refetch.mockReset();
   detailState.error = undefined;
@@ -151,6 +157,80 @@ describe('Manual runs presentation', () => {
     skippedCount: 1,
     untestedCount: 1,
   };
+
+  it('shows the five suggested environment properties in the header when separate fields are null', () => {
+    setUntestedScenario();
+    run.environmentProperties = [
+      { name: 'Environment', value: 'QA' },
+      { name: 'Browser', value: 'Chrome' },
+      { name: 'OS', value: 'Linux' },
+      { name: 'Device', value: 'Laptop' },
+      { name: 'Build', value: '123' },
+    ];
+    render(
+      <WorkspaceProvider>
+        <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={vi.fn()} />
+      </WorkspaceProvider>,
+    );
+    expect(screen.getByText(/· Started/)).toHaveTextContent(
+      'Chrome · Linux · Laptop · QA · build 123 · Started 1 Jan 2026, 09:05 by Unknown user',
+    );
+  });
+
+  it.each([
+    ['Chrome', 'Browser: Chrome'],
+    ['Linux', 'OS: Linux'],
+    ['Laptop', 'Device: Laptop'],
+    ['QA', 'Environment: QA'],
+    ['build 123', 'Build: 123'],
+  ])('labels %s in its own tooltip after 300 ms', async (display, tooltip) => {
+    setUntestedScenario();
+    run.environmentProperties = [
+      { name: 'browser', value: 'Chrome' },
+      { name: 'operatingSystem', value: 'Linux' },
+      { name: 'device', value: 'Laptop' },
+      { name: 'apiEnvironment', value: 'QA' },
+      { name: 'Build', value: '123' },
+    ];
+    vi.useFakeTimers();
+    try {
+      render(
+        <WorkspaceProvider>
+          <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={vi.fn()} />
+        </WorkspaceProvider>,
+      );
+      const field = screen.getByText(display);
+      fireEvent.pointerMove(field, { pointerType: 'mouse' });
+      await act(() => vi.advanceTimersByTimeAsync(299));
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      await act(() => vi.advanceTimersByTimeAsync(1));
+      expect(screen.getByRole('tooltip')).toHaveTextContent(tooltip);
+      expect(field).toHaveAccessibleDescription(tooltip);
+      fireEvent.pointerLeave(field, { pointerType: 'mouse' });
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      expect(field).not.toHaveAttribute('aria-describedby');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('shows saved properties on a fresh completed run load and keeps editing disabled', async () => {
+    setUntestedScenario();
+    run.status = 'completed';
+    run.environmentProperties = [
+      { name: 'Environment', value: 'QA' },
+      { name: 'Build', value: '123' },
+    ];
+    render(
+      <WorkspaceProvider>
+        <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={vi.fn()} />
+      </WorkspaceProvider>,
+    );
+    expect(screen.getByText(/· Started/)).toHaveTextContent('QA · build 123 · Started');
+    fireEvent.click(screen.getByRole('button', { name: 'Run actions' }));
+    expect(await screen.findByRole('menuitem', { name: 'Edit run details' })).toHaveAttribute('data-disabled');
+    expect(saveDetails).not.toHaveBeenCalled();
+  });
 
   it('matches the completed row timestamp to the header', () => {
     setUntestedScenario();
@@ -189,7 +269,9 @@ describe('Manual runs presentation', () => {
     );
     expect(screen.getByRole('button', { name: /Run card/ })).toHaveAttribute('aria-current', 'true');
     expect(screen.getByText('In Progress')).toBeVisible();
-    expect(screen.getByText(/Started 1 Jan 2026, 09:05 by Unknown user/)).toBeVisible();
+    expect(screen.getByText(/· Started/)).toHaveTextContent(
+      'Environment not set · Started 1 Jan 2026, 09:05 by Unknown user',
+    );
     expect(screen.getByRole('button', { name: /Run card/ })).toHaveTextContent('1 Jan 2026, 09:05');
     const segments = (label: string) => Array.from(screen.getByLabelText(label).children, (child) => child.className);
     const card = segments('4 of 5 marked');
@@ -381,6 +463,44 @@ describe('manual run confirmation dialogs', () => {
 });
 
 describe('manual run editing dialogs', () => {
+  it('discards cancelled environment edits and shows replacements and removals after save', async () => {
+    setUntestedScenario();
+    run.environmentProperties = [
+      { name: 'Browser', value: 'Chrome' },
+      { name: 'Build', value: '123' },
+    ];
+    const savedProperties = [{ name: 'Browser', value: 'Firefox' }];
+    saveDetails.mockReturnValueOnce({ unwrap: async () => ({ ...run, environmentProperties: savedProperties }) });
+    render(
+      <WorkspaceProvider>
+        <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={vi.fn()} />
+      </WorkspaceProvider>,
+    );
+    const edit = async () => {
+      fireEvent.click(await screen.findByRole('button', { name: 'Run actions' }));
+      fireEvent.click(await screen.findByRole('menuitem', { name: 'Edit run details' }));
+      return within(screen.getByRole('dialog', { name: 'Edit run details' }));
+    };
+
+    const draft = await edit();
+    fireEvent.change(draft.getByLabelText('Property 1 value'), { target: { value: 'Safari' } });
+    fireEvent.click(draft.getByRole('button', { name: 'Cancel' }));
+    expect(saveDetails).not.toHaveBeenCalled();
+    expect(screen.getByText(/· Started/)).toHaveTextContent('Chrome · build 123 · Started');
+
+    const dialog = await edit();
+    fireEvent.change(dialog.getByLabelText('Property 1 value'), { target: { value: 'Firefox' } });
+    fireEvent.click(dialog.getByRole('button', { name: 'Remove property 2' }));
+    expect(screen.getByText(/· Started/)).toHaveTextContent('Chrome · build 123 · Started');
+    fireEvent.click(dialog.getByRole('button', { name: 'Save changes' }));
+    await waitFor(() => expect(screen.getByText(/· Started/)).toHaveTextContent(/^Firefox · Started/));
+    expect(saveDetails).toHaveBeenCalledWith(
+      expect.objectContaining({
+        manualTestRunDetailsRequest: expect.objectContaining({ environmentProperties: savedProperties }),
+      }),
+    );
+  });
+
   it('returns the nested picker selection to the edit draft and restores the Change button focus', async () => {
     const store = createStore();
     const { container } = render(

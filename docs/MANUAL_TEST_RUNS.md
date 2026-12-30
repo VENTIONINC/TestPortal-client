@@ -14,7 +14,11 @@ Use **Save as new profile** to create a reusable profile, **Update selected prof
 
 ## Run history
 
-The run detail page shows all nonempty environment values. Run history displays a compact summary so runs can be distinguished at a glance. Runs created before environment tracking show that no environment was recorded.
+Select a run in **Manual runs** to see its saved Browser, OS, Device, Environment and Build in the header, in that order. For example, `Chrome · Linux · Laptop · QA · build 123`. The header skips empty values. If only Build is set, it shows `build 123`. If all five are empty, it shows “Environment not set”. Deployment and custom properties stay out of this summary.
+
+Hover over a value for 300 ms or focus it with the keyboard to see its field name and saved value, for example `Browser: Chrome` or `Build: 123`.
+
+Saving changes to an active run updates the header immediately. You can read the saved summary on a completed run without reopening it. **Edit run details** stays disabled until you reopen the run.
 
 ## Saving execution
 
