@@ -1949,7 +1949,7 @@ export type PatchApiV2UsersByUserIdIntegrationsApiArg = {
   userIntegrationsUpdateRequest: UserIntegrationsUpdateRequest;
 };
 export type PostApiV2UsersByUserIdMcpTokenApiResponse =
-  /** status 201 MCP token generated successfully */ McpTokenResponse;
+  /** status 200 MCP token generated successfully */ McpTokenResponse;
 export type PostApiV2UsersByUserIdMcpTokenApiArg = {
   userId: string;
 };
@@ -3391,7 +3391,8 @@ export type User = {
   role: UserRole;
   createdAt: string;
   updatedAt: string;
-  mcpToken?: string;
+  mcpToken?: string | null;
+  mcpTokenExpiresAt?: string | null;
   reportPortalUrl?: string | null;
   reportPortalEnabled: boolean;
   monitoringPortalUrl?: string | null;
@@ -3411,7 +3412,7 @@ export type UserIntegrationsUpdateRequest = {
   analyzeEnabled?: boolean;
 };
 export type McpTokenResponse = {
-  token: string;
+  mcpToken: string;
   expiresAt: string;
   message: string;
 };

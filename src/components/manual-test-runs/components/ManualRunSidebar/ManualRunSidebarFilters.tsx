@@ -104,8 +104,7 @@ export const ManualRunSidebarFilters = ({ runList }: ManualRunSidebarFiltersProp
         variant="outline"
         p={0}
         position="relative"
-        bg={activeRunFilterCount ? 'blue.50' : undefined}
-        color={activeRunFilterCount ? 'blue.fg' : undefined}
+        manualRunFilter={activeRunFilterCount ? 'active' : undefined}
         borderColor={filtersOpen || activeRunFilterCount ? 'blue.500' : undefined}
         aria-label={activeRunFilterCount ? `Filters, ${activeRunFilterCount} active` : 'Filters'}
         title="Filters"
@@ -120,8 +119,8 @@ export const ManualRunSidebarFilters = ({ runList }: ManualRunSidebarFiltersProp
             top="-6px"
             right="-6px"
             borderRadius="full"
-            bg="blue.500"
-            color="white"
+            bg="blue.solid"
+            color="blue.contrast"
             minW="18px"
             h="18px"
             p={0}
@@ -170,15 +169,11 @@ export const ManualRunSidebarFilters = ({ runList }: ManualRunSidebarFiltersProp
                 w="100%"
                 justifyContent="space-between"
                 fontWeight="normal"
-                bg={show === value ? 'blue.50' : undefined}
+                manualRunFilter="option"
                 onClick={() => handleSelectShow(value)}
               >
                 {label}
-                {show === value && (
-                  <Box color="blue.500">
-                    <FiCheck />
-                  </Box>
-                )}
+                {show === value && <FiCheck />}
               </Button>
             ))}
           </Box>
@@ -202,19 +197,19 @@ export const ManualRunSidebarFilters = ({ runList }: ManualRunSidebarFiltersProp
                 textAlign="left"
                 whiteSpace="normal"
                 fontWeight="normal"
-                bg={period === value ? 'blue.50' : undefined}
+                manualRunFilter="option"
                 onClick={() => handleSelectPeriod(value)}
               >
                 <Box>
                   <Text>{label}</Text>
                   {value === MANUAL_RUN_PERIOD.RECENT && (
-                    <Text fontSize="xs" color="fg.muted" fontWeight="normal">
+                    <Text fontSize="xs" color={period === value ? 'inherit' : 'fg.muted'} fontWeight="normal">
                       All runs in progress, and runs completed in the last 7 days
                     </Text>
                   )}
                 </Box>
                 {period === value && (
-                  <Box color="blue.500" flexShrink={0}>
+                  <Box flexShrink={0}>
                     <FiCheck />
                   </Box>
                 )}
