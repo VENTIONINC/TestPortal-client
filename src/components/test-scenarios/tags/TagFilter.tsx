@@ -16,9 +16,10 @@ interface FilterProps {
   selectedIds: string[];
   onChange: (ids: string[]) => void;
   counts?: Record<string, number>;
+  refetchOnOpen?: boolean;
 }
 
-export function TagFilter({ projectId, selectedIds, onChange, counts }: FilterProps) {
+export function TagFilter({ projectId, selectedIds, onChange, counts, refetchOnOpen }: FilterProps) {
   const [restoredAt, setRestoredAt] = useState(0);
   const hasSelection = selectedIds.length > 0;
   const { currentData, isError, isFetching, startedTimeStamp } = useGetApiV2ProjectsByProjectIdScenarioTagsQuery(
@@ -80,6 +81,7 @@ export function TagFilter({ projectId, selectedIds, onChange, counts }: FilterPr
         <TagPanel
           {...props}
           projectId={projectId}
+          refetchOnOpen={refetchOnOpen}
           state={(id) => selectedIds.includes(id)}
           counts={counts}
           onToggle={(tag) => onChange(toggleTag(selectedIds, tag.id))}

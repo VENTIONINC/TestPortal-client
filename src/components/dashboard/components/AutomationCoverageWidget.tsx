@@ -136,6 +136,7 @@ function CoverageSelectors({
       />
       <TagFilter
         projectId={projectId}
+        refetchOnOpen
         selectedIds={filters.tagIds?.split(',') ?? []}
         onChange={(ids) => update('tagIds', canonical(ids))}
       />

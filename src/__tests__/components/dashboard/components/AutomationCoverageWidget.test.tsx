@@ -39,9 +39,11 @@ const counts = { total: 5, automated: 3, manual: 2 };
 
 describe('coverage with the API cache', () => {
   let total: number;
+  let tagName: string;
   let denied: string | undefined;
   beforeEach(() => {
     total = 5;
+    tagName = 'Smoke';
     denied = undefined;
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (request) => {
       const { pathname } = new URL((request as Request).url);
@@ -59,7 +61,7 @@ describe('coverage with the API cache', () => {
         case 'options':
           return Response.json([{ id: 'bar', name: 'Suite A' }]);
         case 'scenario-tags':
-          return Response.json([{ id: 'tag', name: 'Smoke', description: '' }]);
+          return Response.json([{ id: 'tag', name: tagName, description: '' }]);
         default:
           throw new Error(`Unexpected request to ${pathname}`);
       }
@@ -101,6 +103,25 @@ describe('coverage with the API cache', () => {
     expect(await screen.findByText('37.5%')).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Author' }));
     await waitFor(() => expect(screen.getByText('8')).toBeVisible());
+  });
+
+  it('fetches tags lazily and refreshes the cached directory on reopening the filter', async () => {
+    render(view());
+    await screen.findByText('60%');
+    const tagRequests = () =>
+      vi.mocked(fetch).mock.calls.filter(([request]) => (request as Request).url.endsWith('/scenario-tags'));
+    expect(tagRequests()).toHaveLength(0);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Tags' }));
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Smoke' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(tagRequests()).toHaveLength(1);
+
+    tagName = 'Regression';
+    fireEvent.click(screen.getByRole('button', { name: 'Tags: Smoke' }));
+    expect(await screen.findByRole('checkbox', { name: 'Regression' })).toBeChecked();
+    expect(screen.getByRole('button', { name: 'Tags: Regression' })).toBeVisible();
+    expect(tagRequests()).toHaveLength(2);
   });
 
   it('hides cached data on a forbidden tag lookup and recovers without the previous selection', async () => {
