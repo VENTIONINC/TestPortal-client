@@ -1,0 +1,25 @@
+src/__tests__/components/dashboard/components/AutomationCoverageWidget.test.tsx
+  s_890efb284472cf::t_ad925c44ee6a47 42,46,64,108-126
+src/components/dashboard/components/AutomationCoverageWidget.tsx
+  s_890efb284472cf::t_7470db2d31a8b7 139
+src/components/test-scenarios/tags/TagFilter.tsx
+  s_890efb284472cf::t_e6ee6833976f4b 19,22,84
+src/components/test-scenarios/tags/TagPanel.tsx
+  s_890efb284472cf::t_ddea4d8b7644c7 15,30,54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dc322bb7bd0656345ec093502c4bb154b2f0d56d",
+  "prompts": {},
+  "sessions": {
+    "s_890efb284472cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c676-630a-7003-bf22-7ff7254fdbca",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
