@@ -99,11 +99,12 @@ export const ResultContainerInner = () => {
   );
 
   const [debouncedDates] = useDebounce(activeDates, 200);
-  const { data: statisticsData, isFetching: isStatsFetching } = useGetApiV2ResultsStatsQuery(
+  const { currentData: statisticsData, isFetching: isStatsFetching } = useGetApiV2ResultsStatsQuery(
     { dates: debouncedDates, projectId: selectedProjectId! },
     { skip: debouncedDates.length === 0 },
   );
 
+  const isStatsLoading = isStatsFetching && !statisticsData;
   const statistics = debouncedDates.length === 0 ? undefined : statisticsData;
 
   const activeTags = useMemo(() => {
@@ -176,18 +177,18 @@ export const ResultContainerInner = () => {
           mr={6}
           mt={4}
         >
-          <LoaderOverlay isLoading={isFetching || isStatsFetching} />
+          <LoaderOverlay isLoading={isFetching} />
           <ResultsFloatingHeader
             availableDates={availableDates}
             statistics={statistics}
             toggleDate={handleToggleDate}
-            isFetching={isStatsFetching}
+            isFetching={isStatsLoading}
             availableTags={availableTags}
             activeTags={activeTags}
             onToggleTag={handleToggleTag}
           />
           <Box position="relative">
-            <TopSectionContainer statistics={statistics} isFetching={isStatsFetching} />
+            <TopSectionContainer statistics={statistics} isFetching={isStatsLoading} />
 
             <ResultsList
               handleSelectAll={handleSelectAll}

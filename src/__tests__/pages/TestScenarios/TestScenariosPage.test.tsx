@@ -196,27 +196,32 @@ describe('TestScenariosPage', () => {
     expect(screen.getByLabelText('manual run count unavailable')).toBeInTheDocument();
   });
 
-  it('hides cached counts while refreshing or after a count request fails', () => {
-    projectState.refreshingCounts = true;
+  it('keeps matching counts through focus and retry and applies updated totals', () => {
     const { rerender } = renderPage();
+    const refresh = () =>
+      rerender(
+        <ChakraProvider>
+          <MemoryRouter initialEntries={['/test-scenarios']}>
+            <TestScenariosPage />
+          </MemoryRouter>
+        </ChakraProvider>,
+      );
 
-    expect(screen.getByLabelText('scenario count unavailable')).toBeInTheDocument();
-    expect(screen.getByLabelText('suite count unavailable')).toBeInTheDocument();
-    expect(screen.getByLabelText('manual run count unavailable')).toBeInTheDocument();
+    projectState.refreshingCounts = true;
+    refresh();
+    expect(screen.getByLabelText('12 scenarios')).toBeInTheDocument();
+    expect(screen.getByLabelText('2 suites')).toBeInTheDocument();
+    expect(screen.getByLabelText('27 manual runs')).toBeInTheDocument();
 
     projectState.refreshingCounts = false;
     projectState.failedCounts = true;
-    rerender(
-      <ChakraProvider>
-        <MemoryRouter initialEntries={['/test-scenarios']}>
-          <TestScenariosPage />
-        </MemoryRouter>
-      </ChakraProvider>,
-    );
+    refresh();
+    expect(screen.getByLabelText('27 manual runs')).toBeInTheDocument();
 
-    expect(screen.getByLabelText('scenario count unavailable')).toBeInTheDocument();
-    expect(screen.getByLabelText('suite count unavailable')).toBeInTheDocument();
-    expect(screen.getByLabelText('manual run count unavailable')).toBeInTheDocument();
+    projectState.failedCounts = false;
+    projectState.activeRunCount = 0;
+    refresh();
+    expect(screen.getByLabelText('0 manual runs')).toBeInTheDocument();
   });
 
   it('requests counts using the selected project identity', () => {

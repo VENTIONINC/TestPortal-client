@@ -29,7 +29,7 @@ vi.mock('@/components/prompts/hooks', () => ({
         },
       ],
     },
-    isFetching: false,
+    isFetching: true,
   }),
 }));
 

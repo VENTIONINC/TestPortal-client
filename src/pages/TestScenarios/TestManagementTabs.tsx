@@ -41,11 +41,7 @@ export function TestManagementTabList({ onNavigate }: { onNavigate?: (tab: TestM
     { projectId, page: 1, limit: 1, show: MANUAL_RUN_STATUS.IN_PROGRESS, period: MANUAL_RUN_PERIOD.ANY_TIME },
     { skip: !selectedProjectId },
   );
-  const counts = [
-    scenarios.isFetching || scenarios.error ? undefined : scenarios.currentData?.total,
-    suites.isFetching || suites.error ? undefined : suites.currentData?.length,
-    runs.isFetching || runs.error ? undefined : runs.currentData?.total,
-  ];
+  const counts = [scenarios.currentData?.total, suites.currentData?.length, runs.currentData?.total];
   return (
     <Tabs.List
       aria-label="Test Management"

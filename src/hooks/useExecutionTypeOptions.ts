@@ -28,12 +28,14 @@ export const useExecutionTypeOptions = ({
   selectedType,
   onInvalidType,
 }: UseExecutionTypeOptionsParams): UseExecutionTypeOptionsResult => {
-  const { data, isFetching, isError } = useGetApiV2ProjectsByIdExecutionTypesQuery(
-    { id: projectId },
-    { skip: !projectId },
-  );
+  const {
+    currentData: data,
+    isFetching,
+    isError: queryFailed,
+  } = useGetApiV2ProjectsByIdExecutionTypesQuery({ id: projectId }, { skip: !projectId });
 
-  const isTypePending = !!projectId && selectedType !== 'all' && !isError && (isFetching || data === undefined);
+  const isError = queryFailed && data === undefined;
+  const isTypePending = data === undefined;
 
   const effectiveType = useMemo(() => {
     if (!selectedType || selectedType === 'all') {
@@ -68,5 +70,5 @@ export const useExecutionTypeOptions = ({
     }
   }, [data, onInvalidType, selectedType]);
 
-  return { options, isLoading: isFetching, effectiveType };
+  return { options, isLoading: isFetching && isTypePending, effectiveType };
 };

@@ -908,7 +908,8 @@ describe('TestScenarioCatalogContainer', () => {
   it('keeps a selected sort while applying separate priority and author filters', async () => {
     const user = userEvent.setup();
     vi.mocked(useGetApiV2TestScenariosAuthorsQuery).mockReturnValue({
-      currentData: { authors: [{ id: 'user-1', name: 'Ada Lovelace', email: 'ada@example.com' }] },
+      currentData: { authors: [{ id: 'user-1', name: 'Ada Lovelace', email: 'ada@example.com', scenarioCount: 37 }] },
+      isFetching: true,
       isLoading: false,
       error: undefined,
     } as never);
@@ -921,6 +922,8 @@ describe('TestScenarioCatalogContainer', () => {
     await user.click(screen.getByRole('checkbox', { name: 'High' }));
     await user.click(screen.getByRole('button', { name: 'Done' }));
     await user.click(screen.getByRole('button', { name: 'Author' }));
+    expect(screen.getByText('37')).toBeInTheDocument();
+    expect(screen.queryByText('Updating author counts…')).not.toBeInTheDocument();
     await user.click(screen.getByRole('checkbox', { name: 'Ada Lovelace' }));
     await user.click(screen.getByRole('button', { name: 'Done' }));
 

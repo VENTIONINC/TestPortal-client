@@ -46,6 +46,28 @@ describe('useTestScenarioDetail', () => {
     mockedDetailQuery.mockReset();
   });
 
+  it('shows matching cached details immediately when reopened during a refresh', () => {
+    mockedDetailQuery.mockReturnValue({ currentData: scenario, isFetching: true, isLoading: false } as never);
+    const { result } = renderHook(() => useTestScenarioDetail('project-1', 'scenario-1'));
+
+    expect(result.current.scenario).toBe(scenario);
+    expect(result.current.isLoading).toBe(false);
+  });
+
+  it.each([403, 404])('ignores cached details through a retry after %s', (status) => {
+    mockedDetailQuery.mockReturnValue({ currentData: scenario, error: { status } } as never);
+    const { result, rerender } = renderHook(() => useTestScenarioDetail('project-1', 'scenario-1'));
+    expect(result.current.scenario).toBeUndefined();
+
+    mockedDetailQuery.mockReturnValue({ currentData: scenario, isFetching: true } as never);
+    rerender();
+    expect(result.current.scenario).toBeUndefined();
+
+    mockedDetailQuery.mockReturnValue({ currentData: scenario, isFetching: false } as never);
+    rerender();
+    expect(result.current.scenario).toBe(scenario);
+  });
+
   it('refreshes persisted metadata when only full-scenario details changes', async () => {
     let response = scenario;
     mockedDetailQuery.mockImplementation(

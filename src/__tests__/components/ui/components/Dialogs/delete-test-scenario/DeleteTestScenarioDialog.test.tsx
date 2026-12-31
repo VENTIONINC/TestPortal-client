@@ -49,6 +49,22 @@ describe('DeleteTestScenarioDialog', () => {
       isFetching: false,
     } as never);
   });
+  it('retains impact and blocks deletion while the impact refreshes', () => {
+    const query = vi.mocked(useGetApiV2TestScenariosByScenarioIdQuery);
+    query.mockReturnValue({
+      currentData: {
+        id: 'scenario-1',
+        projectId: 'project-1',
+        scenarioKey: 'CHK-001',
+        suites: [{ id: 's', name: 'Smoke' }],
+      },
+      isFetching: true,
+    } as never);
+    renderDialog();
+    expect(screen.getByRole('alertdialog')).toHaveTextContent('removed from 1 suite (Smoke)');
+    expect(screen.getByRole('button', { name: 'Delete scenario' })).toBeDisabled();
+  });
+
   it('identifies the scenario and suites, explains history, and deletes without typing', async () => {
     remove.mockReturnValue({ unwrap: async () => undefined });
     renderDialog();

@@ -108,7 +108,7 @@ export const IssuesList = () => {
     ],
   );
 
-  const { data, isFetching } = useGetIssuesWithStatsQuery(issuesQueryParams);
+  const { currentData: data, isFetching } = useGetIssuesWithStatsQuery(issuesQueryParams);
 
   return (
     <FormProvider {...formMethods}>
@@ -123,7 +123,7 @@ export const IssuesList = () => {
             w="100%"
             minW={0}
           >
-            {isFetching ? (
+            {isFetching && !data ? (
               Array.from({ length: 10 }).map((_, index) => <IssueCardSkeleton key={index} />)
             ) : data && data.issues?.length > 0 ? (
               data.issues.map((issue, index) => <IssueCard key={index} issue={issue as IssueWithStats} />)

@@ -709,12 +709,8 @@ export const useTestScenarioCatalog = (projectId: string, organizationTab?: 'sce
   const currentAuthors = authorsQuery.currentData?.authors;
   const cachedAuthorIdentities =
     authorIdentityCache.current?.projectId === projectId ? authorIdentityCache.current.authors : [];
-  const authorsForFilter = currentAuthors
-    ? currentAuthors.map((author) => ({
-        ...author,
-        scenarioCount: !authorsQuery.isFetching && !authorsQuery.error ? author.scenarioCount : undefined,
-      }))
-    : cachedAuthorIdentities.map((author) => ({ ...author, scenarioCount: undefined }));
+  const authorsForFilter =
+    currentAuthors ?? cachedAuthorIdentities.map((author) => ({ ...author, scenarioCount: undefined }));
 
   return {
     scenarios,
@@ -743,8 +739,8 @@ export const useTestScenarioCatalog = (projectId: string, organizationTab?: 'sce
     onTagChange,
     onBulkTagsApplied,
     authors: authorsForFilter,
-    authorsLoading: authorsQuery.isFetching,
-    authorsError: authorsQuery.error,
+    authorsLoading: authorsQuery.isFetching && !currentAuthors,
+    authorsError: currentAuthors ? undefined : authorsQuery.error,
     projectScenarioCount: projectCountQuery.currentData?.total ?? 0,
     unfiledScenarioCount: unfiledCountQuery.currentData?.total ?? 0,
     scope,

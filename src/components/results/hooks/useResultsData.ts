@@ -38,7 +38,7 @@ export const useResultsData = ({
     [selectedDates, effectiveFilters.from, effectiveFilters.to],
   );
   const [debouncedDates] = useDebounce(activeDates, 200);
-  const { data, isFetching } = useGetResultsQuery({
+  const { currentData: data, isFetching } = useGetResultsQuery({
     from: debouncedFilters.from,
     to: debouncedFilters.to,
     status: debouncedFilters.status || undefined,
@@ -92,6 +92,6 @@ export const useResultsData = ({
     availableDates,
     rawResults: data?.rawResults ?? [],
     availableTags: data?.availableTags ?? [],
-    isFetching,
+    isFetching: isFetching && !data,
   };
 };

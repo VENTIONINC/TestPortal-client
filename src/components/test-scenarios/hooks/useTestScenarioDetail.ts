@@ -61,11 +61,18 @@ export interface UseTestScenarioDetailResult {
 export const useTestScenarioDetail = (projectId: string, scenarioId: string): UseTestScenarioDetailResult => {
   const query = useGetApiV2TestScenariosByScenarioIdQuery({ scenarioId, projectId });
   const scopeKey = `${projectId}:${scenarioId}`;
-  const [persistedEntry, setPersistedEntry] = useState<{ scopeKey: string; scenario?: TestScenario }>({ scopeKey });
+  const [persistedEntry, setPersistedEntry] = useState<{
+    scopeKey: string;
+    scenario?: TestScenario;
+    cacheBlocked?: boolean;
+  }>({ scopeKey });
   const status = getErrorStatus(query.error);
   const isNotFound = status === 404;
   const discardCachedScenario = isNotFound || status === 403;
-  const response = query.isFetching || query.isLoading || query.error ? undefined : (query.currentData ?? query.data);
+  const cacheBlocked = persistedEntry.scopeKey === scopeKey && persistedEntry.cacheBlocked;
+  const pending = query.isFetching || query.isLoading;
+  const response =
+    query.error || (pending && cacheBlocked) ? undefined : (query.currentData ?? (pending ? undefined : query.data));
   const scopedData = isScopedScenario(response, scenarioId, projectId) ? response : undefined;
 
   const setPersistedScenario = useCallback<Dispatch<SetStateAction<TestScenario | undefined>>>(
@@ -86,13 +93,13 @@ export const useTestScenarioDetail = (projectId: string, scenarioId: string): Us
 
   useEffect(() => {
     if (discardCachedScenario) {
-      setPersistedScenario(undefined);
+      setPersistedEntry({ scopeKey, cacheBlocked: true });
       return;
     }
 
     if (!scopedData) return;
     setPersistedScenario((previous) => (isSameScenario(previous, scopedData) ? previous : scopedData));
-  }, [discardCachedScenario, scopedData, setPersistedScenario]);
+  }, [discardCachedScenario, scopeKey, scopedData, setPersistedScenario]);
 
   const scenario = discardCachedScenario
     ? undefined

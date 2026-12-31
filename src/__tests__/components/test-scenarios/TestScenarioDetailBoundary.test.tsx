@@ -178,6 +178,8 @@ describe('Test Scenario route boundaries', () => {
         </ChakraProvider>,
       );
     };
+    refresh(true);
+    expect(screen.getByRole('textbox', { name: 'Title' })).toHaveValue('Local draft');
     refresh(false, { status: 403 });
     refresh(true, { status: 403 });
     refresh(false);

@@ -35,7 +35,7 @@ export const PromptBuilderView = memo(() => {
     setSelectedProjectId,
   } = usePromptBuilder(name ?? '');
 
-  if (error) {
+  if (error && !prompt) {
     return (
       <VStack justify="center" align="center" minHeight="400px" gap={4}>
         <Text color="status.error.text" fontSize="lg">
@@ -67,7 +67,7 @@ export const PromptBuilderView = memo(() => {
                   <Spacer />
                   <Button
                     onClick={handleGenerate}
-                    disabled={isGenerating || requiredFieldsEmpty || isFetching}
+                    disabled={isGenerating || requiredFieldsEmpty || !prompt}
                     loading={isGenerating}
                     variant="primary"
                     size="sm"

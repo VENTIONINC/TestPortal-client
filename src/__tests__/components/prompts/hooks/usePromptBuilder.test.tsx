@@ -35,7 +35,7 @@ vi.mock('@/redux/apis/generatedApi', () => ({
           ? { project_id: { required: false }, task: { required: false }, execution_mode: { required: false } }
           : { result_id: { required: false } },
     },
-    isFetching: false,
+    isFetching: true,
   }),
   usePostApiV2PromptsByNameGenerateMutation: () => [state.generate],
 }));
