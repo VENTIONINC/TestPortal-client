@@ -183,6 +183,7 @@ describe('Manual runs presentation', () => {
     ['Laptop', 'Device: Laptop'],
     ['QA', 'Environment: QA'],
     ['build 123', 'Build: 123'],
+    ['Europe', 'Test region: Europe'],
   ])('labels %s in its own tooltip after 300 ms', async (display, tooltip) => {
     setUntestedScenario();
     run.environmentProperties = [
@@ -191,6 +192,7 @@ describe('Manual runs presentation', () => {
       { name: 'device', value: 'Laptop' },
       { name: 'apiEnvironment', value: 'QA' },
       { name: 'Build', value: '123' },
+      { name: 'Test region', value: 'Europe' },
     ];
     vi.useFakeTimers();
     try {
@@ -212,6 +214,18 @@ describe('Manual runs presentation', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('shows a completed run with only a custom property without the empty message', () => {
+    setUntestedScenario();
+    run.status = 'completed';
+    run.environmentProperties = [{ name: 'Own', value: 'Workstation' }];
+    render(
+      <WorkspaceProvider>
+        <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={vi.fn()} />
+      </WorkspaceProvider>,
+    );
+    expect(screen.getByText(/· Started/)).toHaveTextContent(/^Workstation · Started/);
   });
 
   it('shows saved properties on a fresh completed run load and keeps editing disabled', async () => {
@@ -463,37 +477,41 @@ describe('manual run confirmation dialogs', () => {
 });
 
 describe('manual run editing dialogs', () => {
-  it('discards cancelled environment edits and shows replacements and removals after save', async () => {
+  it.each(['Cancel', 'Save changes'])('shows only confirmed environment values after %s', async (action) => {
     setUntestedScenario();
     run.environmentProperties = [
       { name: 'Browser', value: 'Chrome' },
       { name: 'Build', value: '123' },
+      { name: 'Region', value: 'EU' },
     ];
-    const savedProperties = [{ name: 'Browser', value: 'Firefox' }];
+    const savedProperties = [
+      { name: 'Browser', value: 'Firefox' },
+      { name: 'Region', value: 'US' },
+    ];
     saveDetails.mockReturnValueOnce({ unwrap: async () => ({ ...run, environmentProperties: savedProperties }) });
     render(
       <WorkspaceProvider>
         <ManualTestRunWorkspace projectId="p" selectedRunId="r" onSelectRun={vi.fn()} />
       </WorkspaceProvider>,
     );
-    const edit = async () => {
-      fireEvent.click(await screen.findByRole('button', { name: 'Run actions' }));
-      fireEvent.click(await screen.findByRole('menuitem', { name: 'Edit run details' }));
-      return within(screen.getByRole('dialog', { name: 'Edit run details' }));
-    };
-
-    const draft = await edit();
-    fireEvent.change(draft.getByLabelText('Property 1 value'), { target: { value: 'Safari' } });
-    fireEvent.click(draft.getByRole('button', { name: 'Cancel' }));
-    expect(saveDetails).not.toHaveBeenCalled();
-    expect(screen.getByText(/· Started/)).toHaveTextContent('Chrome · build 123 · Started');
-
-    const dialog = await edit();
+    fireEvent.click(screen.getByRole('button', { name: 'Run actions' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Edit run details' }));
+    const details = await screen.findByRole('dialog', { name: 'Edit run details' });
+    const dialog = within(details);
+    expect(dialog.getByLabelText('Property 3 name')).toHaveValue('Region');
+    expect(dialog.getByLabelText('Property 3 value')).toHaveValue('EU');
+    fireEvent.change(dialog.getByLabelText('Property 3 value'), { target: { value: 'US' } });
     fireEvent.change(dialog.getByLabelText('Property 1 value'), { target: { value: 'Firefox' } });
     fireEvent.click(dialog.getByRole('button', { name: 'Remove property 2' }));
-    expect(screen.getByText(/· Started/)).toHaveTextContent('Chrome · build 123 · Started');
-    fireEvent.click(dialog.getByRole('button', { name: 'Save changes' }));
-    await waitFor(() => expect(screen.getByText(/· Started/)).toHaveTextContent(/^Firefox · Started/));
+    expect(screen.getByText(/· Started/)).toHaveTextContent('Chrome · build 123 · EU · Started');
+    fireEvent.click(dialog.getByRole('button', { name: action }));
+    await waitFor(() => expect(details).not.toBeInTheDocument());
+    if (action === 'Cancel') {
+      expect(saveDetails).not.toHaveBeenCalled();
+      expect(screen.getByText(/· Started/)).toHaveTextContent('Chrome · build 123 · EU · Started');
+      return;
+    }
+    expect(screen.getByText(/· Started/)).toHaveTextContent(/^Firefox · US · Started/);
     expect(saveDetails).toHaveBeenCalledWith(
       expect.objectContaining({
         manualTestRunDetailsRequest: expect.objectContaining({ environmentProperties: savedProperties }),
