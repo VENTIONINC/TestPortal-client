@@ -13,6 +13,7 @@ import { matchingTags, tagError, tagNameLengthError } from './tagUtils';
 export interface TagPanelProps {
   projectId: string;
   counts?: Record<string, number>;
+  runTags?: ScenarioTagSummary[];
   state: (id: string) => boolean | 'indeterminate';
   onToggle: (tag: ScenarioTagSummary, present: boolean) => void | Promise<void>;
   onCreate?: (name: string) => void | Promise<void>;
@@ -28,6 +29,7 @@ export function TagPanel({
   projectId,
   state,
   counts,
+  runTags,
   selectionSize,
   onToggle,
   onCreate,
@@ -45,11 +47,12 @@ export function TagPanel({
     };
   }, []);
   const {
-    currentData: tags = [],
+    currentData: projectTags = [],
     isLoading,
     isError,
     refetch,
-  } = useGetApiV2ProjectsByProjectIdScenarioTagsQuery({ projectId });
+  } = useGetApiV2ProjectsByProjectIdScenarioTagsQuery({ projectId }, { skip: runTags !== undefined });
+  const tags = runTags ?? projectTags;
   const [search, setSearch] = useState('');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
@@ -103,7 +106,12 @@ export function TagPanel({
           Tag {selectionSize} selected {selectionSize === 1 ? 'scenario' : 'scenarios'}
         </Text>
       )}
-      <Box position="relative" borderBottomWidth={onClear ? '1px' : undefined} borderColor="border.main">
+      <Box
+        position="relative"
+        borderBottomWidth={onClear ? '1px' : undefined}
+        borderColor="border.main"
+        css={runTags ? { '&:focus-within svg': { color: 'text.active' } } : undefined}
+      >
         {onClear && (
           <Box
             position="absolute"
@@ -130,8 +138,8 @@ export function TagPanel({
           onKeyDown={handleSearchKeyDown}
         />
       </Box>
-      {isLoading && <Text fontSize="sm">Loading tags…</Text>}
-      {isError && (
+      {!runTags && isLoading && <Text fontSize="sm">Loading tags…</Text>}
+      {!runTags && isError && (
         <HStack>
           <Text role="alert" fontSize="sm">
             Tags could not be loaded.
@@ -141,13 +149,23 @@ export function TagPanel({
           </Button>
         </HStack>
       )}
-      <Stack maxH="250px" overflowY="auto" gap={0}>
+      <Stack maxH={runTags ? '288px' : '250px'} overflowY="auto" gap={0}>
         {options.map((tag) => {
           const tagState = state(tag.id);
           const isChecked = tagState === true;
           const isIndeterminate = tagState === 'indeterminate';
           return (
-            <HStack as="label" key={tag.id} px={1} py={1} cursor="pointer" gap={2} _hover={{ bg: 'bg.subtle' }}>
+            <HStack
+              as="label"
+              key={tag.id}
+              px={1}
+              py={1}
+              minH={runTags ? '44px' : undefined}
+              flexShrink={runTags ? 0 : undefined}
+              cursor="pointer"
+              gap={runTags ? '10px' : 2}
+              _hover={{ bg: 'bg.subtle' }}
+            >
               <input
                 type="checkbox"
                 aria-label={tag.name}
@@ -191,9 +209,13 @@ export function TagPanel({
             Create tag “{newName}” and add {selectionSize === undefined ? 'it' : `to ${selectionSize}`}
           </Button>
         )}
-        {!isLoading && !isError && !options.length && !canCreate && !nameError && (
+        {(runTags || (!isLoading && !isError)) && !options.length && !canCreate && !nameError && (
           <Text fontSize="sm" p={1} color="text.secondary">
-            No matching tags
+            {runTags
+              ? runTags.length
+                ? `No matches for “${search}”`
+                : 'No scenario in this run has a tag'
+              : 'No matching tags'}
           </Text>
         )}
       </Stack>
@@ -202,7 +224,20 @@ export function TagPanel({
           {nameError || error}
         </Text>
       )}
-      <HStack borderTopWidth="1px" borderColor="border.main" pt={2} gap={1}>
+      <HStack
+        borderTopWidth="1px"
+        borderColor="border.main"
+        pt={2}
+        gap={1}
+        css={
+          runTags
+            ? {
+                '& button': { height: '32px', fontSize: '13px', borderRadius: '6px' },
+                '& button:not(:last-child)': { color: 'text.active', fontWeight: 'normal' },
+              }
+            : undefined
+        }
+      >
         {onClear && (
           <Button variant="ghost" size="xs" fontSize="sm" onClick={onClear}>
             Clear

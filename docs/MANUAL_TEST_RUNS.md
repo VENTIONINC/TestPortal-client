@@ -20,6 +20,18 @@ Hover over a value for 300 ms or focus it with the keyboard to see its field nam
 
 Saving changes to an active run updates the header immediately. You can read the saved summary on a completed run without reopening it. **Edit run details** stays disabled until you reopen the run.
 
+## Filter scenarios in a run
+
+Search for a title or key and use Status, Folder, Assignee and Tags to narrow the table. A row must match each active dropdown and the search text. Checking several values in one dropdown includes rows matching any of them. Folder matches the exact path. Status always offers five results. The other dropdowns show only values used by this run, across every page.
+
+Counts include the search and the other dropdowns. A choice with zero matches stays available. A folder, assignee or tag that disappears from the run drops out of the filter automatically. The search inside a menu only narrows its options. **Clear** removes that menu’s choices. **Done** closes it.
+
+Each run remembers its dropdown choices while you stay in Manual runs for this project. Switching runs clears Search and row selection and returns to page one. Leaving the view, reloading or changing projects discards the saved choices.
+
+**Reset filters** appears after Tags when a dropdown is active. It clears all four dropdowns and row selection for this run, returns to page one and keeps Search. If no scenarios match, the table shows **0 of 0**. Its reset action works the same way. When only Search excludes the rows, use the clear button in Search.
+
+Rows per page starts at 25 and offers 25, 50 and 100. Selection survives paging and page-size changes. The header checkbox affects the current page. **Select all** includes matches on every page. Changing Search or dropdown choices clears selection. Run progress always covers the entire run.
+
 ## Saving execution
 
 Select a step outcome with its labelled buttons. The selected button exposes its pressed state to assistive technology and supports keyboard activation. Outcomes save immediately; step notes save after 500 ms without typing or when focus leaves the notes field. Clearing saved notes saves an empty value. There is no separate step Save button.

@@ -30,6 +30,8 @@ interface ManualRunScenarioTableProps {
   runId: string;
   completed: boolean;
   writesBlocked: boolean;
+  empty: boolean;
+  onResetFilters?: () => void;
   visibleScenarios: ManualTestRunScenarioRead[];
   selectedScenarioIds: string[];
   setSelectedScenarioIds: Dispatch<SetStateAction<string[]>>;
@@ -47,6 +49,8 @@ export const ManualRunScenarioTable = ({
   runId,
   completed,
   writesBlocked,
+  empty,
+  onResetFilters,
   visibleScenarios,
   selectedScenarioIds,
   setSelectedScenarioIds,
@@ -113,7 +117,7 @@ export const ManualRunScenarioTable = ({
                 aria-label="Select visible scenarios"
                 type="checkbox"
                 style={{ width: '16px', height: '16px', display: 'block', margin: 'auto' }}
-                disabled={completed}
+                disabled={completed || empty}
                 checked={
                   visibleScenarios.length > 0 && visibleScenarios.every((item) => selectedScenarioIds.includes(item.id))
                 }
@@ -135,6 +139,31 @@ export const ManualRunScenarioTable = ({
           </Table.Row>
         </Table.Header>
         <Table.Body>
+          {empty && (
+            <Table.Row>
+              <Table.Cell colSpan={8} textAlign="center" py="48px" px="16px">
+                <Text role="status" fontSize="14px" color="text.secondary">
+                  No scenarios match these filters
+                </Text>
+                {onResetFilters && (
+                  <Button
+                    type="button"
+                    variant="plain"
+                    color="text.blackAndWhite"
+                    fontSize="16px"
+                    fontWeight="normal"
+                    h="auto"
+                    p={0}
+                    mt={3}
+                    _hover={{ textDecoration: 'underline' }}
+                    onClick={onResetFilters}
+                  >
+                    Reset filters
+                  </Button>
+                )}
+              </Table.Cell>
+            </Table.Row>
+          )}
           {visibleScenarios.map((scenario) => {
             const isRowSelected = selectedScenarioIds.includes(scenario.id);
             return (
