@@ -22,6 +22,20 @@ describe('TestScenarioForm', () => {
       value: HTMLElement.prototype.focus,
     });
   });
+  it('toggles automation using label and Space and locks it while saving', async () => {
+    const user = userEvent.setup();
+    const view = setup();
+    const box = screen.getByRole('checkbox', { name: 'Automated' });
+    await user.click(screen.getByText('Automated'));
+    expect(box).toBeChecked();
+    box.focus();
+    await user.keyboard(' ');
+    expect(box).not.toBeChecked();
+    view.unmount();
+    setup({ isSubmitting: true });
+    expect(screen.getByRole('checkbox', { name: 'Automated' })).toBeDisabled();
+  });
+
   it('keeps a new step independent of a pre-existing draft key', async () => {
     setup({ initialSteps: [{ key: 'draft-1', action: '', expectedResult: '' }] });
     fireEvent.click(screen.getByRole('button', { name: 'Add step' }));

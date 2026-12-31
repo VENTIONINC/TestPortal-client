@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { useEffect, useRef, useState } from 'react';
-import { Button } from '@chakra-ui/react';
+import { Button, Text } from '@chakra-ui/react';
 import { FiChevronDown } from 'react-icons/fi';
 
 import { useGetApiV2ProjectsByProjectIdScenarioTagsQuery } from '@/redux/apis/generatedApi';
@@ -15,10 +15,11 @@ interface FilterProps {
   projectId: string;
   selectedIds: string[];
   onChange: (ids: string[]) => void;
-  counts: Record<string, number>;
+  counts?: Record<string, number>;
+  refetchOnOpen?: boolean;
 }
 
-export function TagFilter({ projectId, selectedIds, onChange, counts }: FilterProps) {
+export function TagFilter({ projectId, selectedIds, onChange, counts, refetchOnOpen }: FilterProps) {
   const [restoredAt, setRestoredAt] = useState(0);
   const hasSelection = selectedIds.length > 0;
   const { currentData, isError, isFetching, startedTimeStamp } = useGetApiV2ProjectsByProjectIdScenarioTagsQuery(
@@ -66,10 +67,13 @@ export function TagFilter({ projectId, selectedIds, onChange, counts }: FilterPr
           ref={ref}
           variant="outline"
           fontSize="sm"
+          maxW="100%"
           bg="bg.card"
           borderColor={hasSelection ? 'border.active' : undefined}
         >
-          {hasSelection ? `Tags: ${selectionLabel}` : 'Tags'}
+          <Text as="span" minW={0} overflow="hidden" textOverflow="ellipsis" whiteSpace="nowrap">
+            {hasSelection ? `Tags: ${selectionLabel}` : 'Tags'}
+          </Text>
           <FiChevronDown />
         </Button>
       )}
@@ -77,6 +81,7 @@ export function TagFilter({ projectId, selectedIds, onChange, counts }: FilterPr
         <TagPanel
           {...props}
           projectId={projectId}
+          refetchOnOpen={refetchOnOpen}
           state={(id) => selectedIds.includes(id)}
           counts={counts}
           onToggle={(tag) => onChange(toggleTag(selectedIds, tag.id))}

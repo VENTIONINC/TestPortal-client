@@ -129,6 +129,7 @@ export const getTestScenarioCreatePayload = (
   validateMetadata(values);
   const payload: CreateTestScenarioRequest = {
     projectId,
+    isAutomated: values.isAutomated ?? false,
     priority: values.priority || 'medium',
     title: normalizeScenarioText(values.title),
     ...(folderId !== undefined ? { folderId } : {}),
@@ -155,6 +156,9 @@ export const getTestScenarioPatchPayload = (
 ): UpdateTestScenarioRequest | null => {
   validateMetadata(values);
   const payload: UpdateTestScenarioRequest = {};
+  if (values.isAutomated !== undefined && values.isAutomated !== persisted.isAutomated) {
+    payload.isAutomated = values.isAutomated;
+  }
 
   for (const field of TEST_SCENARIO_EDITABLE_FIELDS) {
     if (values[field] === undefined) continue;
@@ -206,9 +210,12 @@ export const getTestScenarioStepAppendPayload = (values: Pick<TestScenarioStep, 
 });
 
 export const getTestScenarioEditableValues = (scenario: TestScenario): TestScenarioEditableValues =>
-  TEST_SCENARIO_EDITABLE_FIELDS.reduce(
+  TEST_SCENARIO_EDITABLE_FIELDS.reduce<TestScenarioEditableValues>(
     (values, field) => ({ ...values, [field]: scenario[field] }),
-    {} as TestScenarioEditableValues,
+    {
+      title: scenario.title,
+      isAutomated: scenario.isAutomated,
+    },
   );
 
 /** A reloadable, project-scoped catalog destination for the current draft folder. */

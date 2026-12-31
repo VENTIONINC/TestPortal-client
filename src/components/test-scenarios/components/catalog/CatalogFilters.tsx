@@ -17,7 +17,7 @@ interface PriorityFilterProps {
   onChange: (value: string) => void;
 }
 
-const PriorityFilter = ({ value, counts, onChange }: PriorityFilterProps) => {
+export const PriorityFilter = ({ value, counts, onChange }: PriorityFilterProps) => {
   const [open, setOpen] = useState(false);
   const values: PriorityValue[] = ['high', 'medium', 'low'];
   const selected = value ? (value.split(',') as PriorityValue[]) : [];
@@ -95,9 +95,11 @@ const PriorityFilter = ({ value, counts, onChange }: PriorityFilterProps) => {
                         {priorityLabel(item)}
                       </Text>
                     </HStack>
-                    <Text fontSize="xs" color="text.secondary">
-                      {counts?.[item] ?? '–'}
-                    </Text>
+                    {counts && (
+                      <Text fontSize="xs" color="text.secondary">
+                        {counts[item] ?? '–'}
+                      </Text>
+                    )}
                   </HStack>
                 ))}
               </VStack>
@@ -125,7 +127,7 @@ interface AuthorFilterProps {
   onChange: (value: string[]) => void;
 }
 
-const AuthorFilter = ({ value, authors, loading, error, onChange }: AuthorFilterProps) => {
+export const AuthorFilter = ({ value, authors, loading, error, onChange }: AuthorFilterProps) => {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const selectedAuthors = authors.filter((author) => value.includes(author.id));

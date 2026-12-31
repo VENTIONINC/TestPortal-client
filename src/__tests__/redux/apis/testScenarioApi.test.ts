@@ -40,6 +40,7 @@ const creator: TestScenarioCreatorSummary = {
 
 const scenario: TestScenario = {
   tags: [],
+  isAutomated: false,
   revision: 1,
   suites: [],
   createdBy: { id: 'user-1', name: 'Creator', email: 'creator@example.test' },
@@ -184,6 +185,17 @@ describe('generated Test Scenario CRUD contract', () => {
 });
 
 describe('generated Test Scenario cache behavior', () => {
+  it('invalidates coverage for each selection only within the changed project', async () => {
+    const endpoint = 'getApiV2TestScenariosAutomationCoverage';
+    for (const args of [{ projectId: 'one' }, { projectId: 'one', priority: 'high' }, { projectId: 'two' }]) {
+      await store.dispatch(generatedApi.util.upsertQueryData(endpoint, args, { total: 2, automated: 1, manual: 1 }));
+    }
+    const affected = extendedApi.util.selectInvalidatedBy(store.getState(), [{ type: 'ScenarioCatalog', id: 'one' }]);
+    expect(
+      affected.filter((entry) => entry.endpointName === endpoint).map((entry) => entry.originalArgs.projectId),
+    ).toEqual(['one', 'one']);
+  });
+
   it('invalidates scoped author counts when the project catalog changes', async () => {
     const args = { projectId: 'project-1', folderId: 'folder-1' };
     await store.dispatch(generatedApi.util.upsertQueryData('getApiV2TestScenariosAuthors', args, { authors: [] }));
@@ -374,6 +386,24 @@ describe('generated Test Scenario cache behavior', () => {
 });
 
 describe('scenario aggregate transport safety', () => {
+  it('uses the lightweight suite directory and refreshes it only for the changed project', async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(
+        async () => new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } }),
+      );
+    const options = store.dispatch(
+      extendedApi.endpoints.getApiV2TestSuitesOptions.initiate({ projectId: 'project-1' }),
+    );
+    await options.unwrap();
+    expect((fetchMock.mock.calls[0][0] as Request).url).toContain('/api/v2/test-suites/options?projectId=project-1');
+    store.dispatch(extendedApi.util.invalidateTags([{ type: 'ScenarioSuites', id: 'project-2' }]));
+    expect(fetchMock).toHaveBeenCalledOnce();
+    store.dispatch(extendedApi.util.invalidateTags([{ type: 'ScenarioSuites', id: 'project-1' }]));
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    options.unsubscribe();
+  });
+
   it('refreshes folder and suite data after deleting a scenario', async () => {
     let folderRequests = 0;
     let suiteRequests = 0;

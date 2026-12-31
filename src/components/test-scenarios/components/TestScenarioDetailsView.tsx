@@ -3,7 +3,7 @@
 
 import type { Ref } from 'react';
 import { Box, Button, Grid, Heading, HStack, IconButton, Table, Text, VStack } from '@chakra-ui/react';
-import { FiEdit, FiFolder, FiLink, FiPlay, FiX } from 'react-icons/fi';
+import { FiCheckCircle, FiEdit, FiFolder, FiLink, FiPlay, FiX } from 'react-icons/fi';
 
 import { ContextMenuButton, Link } from '@/components/ui';
 import type { TestScenario } from '@/redux/apis/generatedApi';
@@ -337,6 +337,12 @@ export const TestScenarioDetailsView = ({
               {priorityLabel}
             </Text>
           </Box>
+          {scenario.isAutomated && (
+            <HStack gap={2} fontSize="sm" color="blue.fg">
+              <FiCheckCircle aria-hidden="true" />
+              Automated
+            </HStack>
+          )}
           <SavedScenarioCardTags
             key={scenario.id}
             projectId={projectId}

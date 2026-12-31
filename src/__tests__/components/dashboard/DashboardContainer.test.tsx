@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useGetApiV2ProjectsByProjectIdDashboardQuery } from '@/redux/apis/generatedApi';
 import { useExportDashboardPdfMutation } from '@/redux/apis/extendedApi';
+import { useSelectedProjectId } from '@/redux/slices/projects';
 import { DashboardContainer } from '@/components/dashboard/containers';
 
 const filterState = vi.hoisted(() => ({ current: { type: 'all', period: '14' } }));
@@ -80,7 +81,7 @@ vi.mock('@/components/ui', () => ({
 
 vi.mock('@/components/dashboard/containers/DashboardGrid', () => ({
   DashboardGrid: ({ isLoading, summary }: { isLoading: boolean; summary?: { totalRuns: number } }) => (
-    <div>{isLoading ? 'Pending' : summary?.totalRuns}</div>
+    <div data-testid="dashboard-grid">{isLoading ? 'Pending' : summary?.totalRuns}</div>
   ),
 }));
 
@@ -116,6 +117,14 @@ describe('DashboardContainer', () => {
     vi.clearAllMocks();
   });
 
+  it('keeps the existing grid mounted when switching projects', () => {
+    const { rerender } = render(<DashboardContainer />);
+    const grid = screen.getByTestId('dashboard-grid');
+    vi.mocked(useSelectedProjectId).mockReturnValueOnce('other-project');
+    rerender(<DashboardContainer />);
+    expect(screen.getByTestId('dashboard-grid')).toBe(grid);
+  });
+
   it('keeps stale data out of pending and failed results and recovers', () => {
     mockedDashboardQuery.mockReturnValue({ data: { summary: { totalRuns: 99 } }, isFetching: true } as never);
     const { rerender } = render(<DashboardContainer />);
@@ -123,6 +132,10 @@ describe('DashboardContainer', () => {
     mockedDashboardQuery.mockReturnValue({ error: { status: 500 } } as never);
     rerender(<DashboardContainer />);
     expect(screen.getByText(/Failed to load dashboard/)).toBeInTheDocument();
+    expect(screen.getByTestId('dashboard-grid')).toBeInTheDocument();
+    mockedDashboardQuery.mockReturnValue({ error: { status: 403 } } as never);
+    rerender(<DashboardContainer />);
+    expect(screen.queryByTestId('dashboard-grid')).toBeNull();
     mockedDashboardQuery.mockReturnValue({ currentData: { summary: { totalRuns: 42 } } } as never);
     rerender(<DashboardContainer />);
     expect(screen.getByText('42')).toBeInTheDocument();

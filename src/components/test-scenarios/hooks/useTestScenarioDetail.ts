@@ -28,6 +28,7 @@ const isSameScenario = (left: TestScenario | undefined, right: TestScenario) =>
   left.title === right.title &&
   left.contentMd === right.contentMd &&
   left.details === right.details &&
+  left.isAutomated === right.isAutomated &&
   left.priority === right.priority &&
   left.relatedIssueUrl === right.relatedIssueUrl &&
   left.preconditions === right.preconditions &&
@@ -64,7 +65,7 @@ export const useTestScenarioDetail = (projectId: string, scenarioId: string): Us
   const [persistedEntry, setPersistedEntry] = useState<{ scopeKey: string; scenario?: TestScenario }>({ scopeKey });
   const status = getErrorStatus(query.error);
   const isNotFound = status === 404;
-  const discardCachedScenario = isNotFound || status === 403;
+  const discardCachedScenario = isNotFound || status === 401 || status === 403;
   const response = query.isFetching || query.isLoading || query.error ? undefined : (query.currentData ?? query.data);
   const scopedData = isScopedScenario(response, scenarioId, projectId) ? response : undefined;
 

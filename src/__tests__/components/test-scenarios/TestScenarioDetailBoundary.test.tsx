@@ -98,6 +98,7 @@ const scenarioFor = (projectId: string) => ({
   contentMd: `# ${projectId} scenario`,
   details: `${projectId} details`,
   priority: null,
+  isAutomated: false,
   relatedIssueUrl: `https://example.test/${projectId}`,
   preconditions: null,
   testData: null,
@@ -167,6 +168,7 @@ describe('Test Scenario route boundaries', () => {
   it('preserves unsaved edits through a forbidden response and a background retry', () => {
     const view = renderWithRouter(<TestScenarioEditBoundary />);
     fireEvent.change(screen.getByRole('textbox', { name: 'Title' }), { target: { value: 'Local draft' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Automated' }));
     const cached = scenarioFor('project-a');
     const refresh = (isFetching: boolean, error?: { status: number }) => {
       mockedDetailQuery.mockReturnValue({ data: cached, currentData: cached, error, isFetching, refetch } as never);
@@ -179,8 +181,11 @@ describe('Test Scenario route boundaries', () => {
       );
     };
     refresh(false, { status: 403 });
+    expect(screen.queryByRole('checkbox', { name: 'Automated' })).toBeNull();
+    expect(screen.queryByRole('textbox', { name: 'Title' })).toBeNull();
     refresh(true, { status: 403 });
     refresh(false);
+    expect(screen.getByRole('checkbox', { name: 'Automated' })).toBeChecked();
     expect(screen.getByRole('textbox', { name: 'Title' })).toHaveValue('Local draft');
   });
 

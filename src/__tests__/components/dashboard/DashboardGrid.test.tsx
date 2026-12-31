@@ -9,8 +9,8 @@ import { PassRateChart } from '@/components/dashboard/components/DashboardChart/
 import { DashboardGrid, WIDGET_DESCRIPTIONS } from '@/components/dashboard/containers/DashboardGrid';
 
 describe('WIDGET_DESCRIPTIONS', () => {
-  it('defines help text for all six dashboard widgets', () => {
-    expect(Object.keys(WIDGET_DESCRIPTIONS)).toHaveLength(6);
+  it('defines help text for all dashboard widgets', () => {
+    expect(Object.keys(WIDGET_DESCRIPTIONS)).toHaveLength(7);
     expect(WIDGET_DESCRIPTIONS.statistics).toMatch(/total test runs/i);
     expect(WIDGET_DESCRIPTIONS.productQuality).toMatch(/80%/);
     expect(WIDGET_DESCRIPTIONS.testRuns).toMatch(/donut chart/i);
@@ -20,6 +20,9 @@ describe('WIDGET_DESCRIPTIONS', () => {
   });
 });
 
+vi.mock('@/components/dashboard/components/AutomationCoverageWidget', () => ({
+  AutomationCoverageWidget: () => <div>Coverage</div>,
+}));
 vi.mock('@/components/dashboard/containers/useGridWidth', () => ({ useGridWidth: () => ({ width: 800 }) }));
 vi.mock('@/components/dashboard/components', () => ({ ProductQualityWidget: () => <div>Independent quality</div> }));
 vi.mock('react-grid-layout/legacy', () => ({
@@ -30,6 +33,7 @@ it('distinguishes loading, empty buckets and runs without failures', () => {
   const view = (total: number, isLoading = false) => (
     <ChakraProvider>
       <DashboardGrid
+        projectId="one"
         isLoading={isLoading}
         history={
           total < 0
@@ -62,7 +66,7 @@ it('distinguishes loading, empty buckets and runs without failures', () => {
   rerender(view(125000));
   expect(screen.queryByText('No test runs')).not.toBeInTheDocument();
   expect(screen.getByText('Independent quality')).toBeInTheDocument();
-  expect(screen.getAllByRole('button', { name: 'About this widget' })).toHaveLength(6);
+  expect(screen.getAllByRole('button', { name: 'About this widget' })).toHaveLength(7);
   expect(screen.getAllByRole('button', { name: 'Stacked view' })).toHaveLength(3);
   for (const name of ['Pass rate', 'Test runs', 'Failure Breakdown', 'History regression runs']) {
     expect(screen.getByRole('figure', { name })).toBeInTheDocument();
@@ -84,7 +88,7 @@ it('keeps Reset Layout inert on defaults and clears saved changes across widths'
   const key = 'dashboard_grid_layout_v5';
   const view = (
     <ChakraProvider>
-      <DashboardGrid isLoading />
+      <DashboardGrid projectId="one" isLoading />
     </ChakraProvider>
   );
   const button = () => screen.getByRole('button', { name: 'Reset Layout' });

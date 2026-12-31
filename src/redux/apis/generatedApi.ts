@@ -1136,6 +1136,26 @@ const injectedRtkApi = api
             folderId: queryArg.folderId,
             includeDescendants: queryArg.includeDescendants,
             suiteId: queryArg.suiteId,
+            period: queryArg.period,
+          },
+        }),
+        providesTags: ["Test Scenarios"],
+      }),
+      getApiV2TestScenariosAutomationCoverage: build.query<
+        GetApiV2TestScenariosAutomationCoverageApiResponse,
+        GetApiV2TestScenariosAutomationCoverageApiArg
+      >({
+        query: (queryArg) => ({
+          url: `/api/v2/test-scenarios/automation-coverage`,
+          params: {
+            projectId: queryArg.projectId,
+            folderId: queryArg.folderId,
+            includeDescendants: queryArg.includeDescendants,
+            suiteId: queryArg.suiteId,
+            priority: queryArg.priority,
+            tagIds: queryArg.tagIds,
+            createdByIds: queryArg.createdByIds,
+            period: queryArg.period,
           },
         }),
         providesTags: ["Test Scenarios"],
@@ -1283,6 +1303,18 @@ const injectedRtkApi = api
           body: queryArg.body,
         }),
         invalidatesTags: ["Test Scenarios"],
+      }),
+      getApiV2TestSuitesOptions: build.query<
+        GetApiV2TestSuitesOptionsApiResponse,
+        GetApiV2TestSuitesOptionsApiArg
+      >({
+        query: (queryArg) => ({
+          url: `/api/v2/test-suites/options`,
+          params: {
+            projectId: queryArg.projectId,
+          },
+        }),
+        providesTags: ["Test Scenarios"],
       }),
       getApiV2TestSuitesBySuiteId: build.query<
         GetApiV2TestSuitesBySuiteIdApiResponse,
@@ -2355,6 +2387,19 @@ export type GetApiV2TestScenariosAuthorsApiArg = {
   folderId?: string | "unfiled";
   includeDescendants?: boolean;
   suiteId?: string;
+  period?: string;
+};
+export type GetApiV2TestScenariosAutomationCoverageApiResponse =
+  /** status 200 Scenario catalog lookup succeeded */ AutomationCoverage;
+export type GetApiV2TestScenariosAutomationCoverageApiArg = {
+  projectId: string;
+  folderId?: string | "unfiled";
+  includeDescendants?: boolean;
+  suiteId?: string;
+  priority?: string;
+  tagIds?: string;
+  createdByIds?: string;
+  period?: string;
 };
 export type GetApiV2TestScenariosPriorityCountsApiResponse =
   /** status 200 Scenario catalog lookup succeeded */ TestScenarioPriorityCountsResponse;
@@ -2565,6 +2610,14 @@ export type PostApiV2TestSuitesApiArg = {
     purpose?: string | null;
     release?: string | null;
   };
+};
+export type GetApiV2TestSuitesOptionsApiResponse =
+  /** status 200 Organization operation succeeded */ {
+    id: string;
+    name: string;
+  }[];
+export type GetApiV2TestSuitesOptionsApiArg = {
+  projectId: string;
 };
 export type GetApiV2TestSuitesBySuiteIdApiResponse =
   /** status 200 Organization operation succeeded */ {
@@ -3752,6 +3805,7 @@ export type TestScenario = {
   preconditions: string | null;
   testData: string | null;
   priority: "low" | "medium" | "high";
+  isAutomated: boolean;
   relatedIssueUrl: string | null;
   steps: {
     id: string;
@@ -3771,6 +3825,7 @@ export type UpdateTestScenarioRequest = {
   details?: string | null;
   preconditions?: string | null;
   testData?: string | null;
+  isAutomated?: boolean;
   priority?: "low" | "medium" | "high";
   relatedIssueUrl?: string | null;
   expectedRevision?: number;
@@ -3850,6 +3905,7 @@ export type CreateTestScenarioRequest = {
   preconditions?: string;
   testData?: string;
   priority?: "low" | "medium" | "high";
+  isAutomated?: boolean;
   relatedIssueUrl?: string | null;
   steps?: CreateTestScenarioStep[];
   tagIds?: string[];
@@ -3897,6 +3953,11 @@ export type TestScenarioAuthorOption = {
 };
 export type TestScenarioAuthorsResponse = {
   authors: TestScenarioAuthorOption[];
+};
+export type AutomationCoverage = {
+  total: number;
+  automated: number;
+  manual: number;
 };
 export type TestScenarioPriorityCountsResponse = {
   low: number;
@@ -4267,6 +4328,8 @@ export const {
   useLazyGetApiV2TestScenariosQuery,
   useGetApiV2TestScenariosAuthorsQuery,
   useLazyGetApiV2TestScenariosAuthorsQuery,
+  useGetApiV2TestScenariosAutomationCoverageQuery,
+  useLazyGetApiV2TestScenariosAutomationCoverageQuery,
   useGetApiV2TestScenariosPriorityCountsQuery,
   useLazyGetApiV2TestScenariosPriorityCountsQuery,
   useGetApiV2TestScenariosSelectionQuery,
@@ -4281,6 +4344,8 @@ export const {
   useGetApiV2TestSuitesQuery,
   useLazyGetApiV2TestSuitesQuery,
   usePostApiV2TestSuitesMutation,
+  useGetApiV2TestSuitesOptionsQuery,
+  useLazyGetApiV2TestSuitesOptionsQuery,
   useGetApiV2TestSuitesBySuiteIdQuery,
   useLazyGetApiV2TestSuitesBySuiteIdQuery,
   usePatchApiV2TestSuitesBySuiteIdMutation,

@@ -13,6 +13,7 @@ export const createReadableLabelSchema = (label: string) =>
 export const testScenarioAuthoringSchema = z.object({
   title: z.string().trim().min(1, 'Title is required'),
   details: z.string().trim().optional(),
+  isAutomated: z.boolean().optional(),
   priority: z.enum(['low', 'medium', 'high']).optional(),
   relatedIssueUrl: z
     .string()

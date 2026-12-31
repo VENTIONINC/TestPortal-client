@@ -21,6 +21,7 @@ import { aggregateDashboardStatusMetrics } from '@/components/dashboard/utils/st
 import { FailureBreakdownChart } from '@/components/dashboard/components/DashboardChart/components';
 import { HistoryRegressionRunChart } from '@/components/dashboard/components/DashboardChart/components';
 
+import { AutomationCoverageWidget, type CoverageFilters } from '../components/AutomationCoverageWidget';
 import { useChartControls } from '../components/DashboardChart/useChartControls';
 import { NoTestRuns } from '../components/ProductQualityWidget';
 import { TestDescriptionSummary, TestStat } from '../types';
@@ -55,6 +56,8 @@ const loadLayouts = () => {
 };
 
 interface DashboardGridProps {
+  projectId: string;
+  executionError?: boolean;
   summary?: TestDescriptionSummary;
   history?: DashboardResponse['history'];
   isLoading?: boolean;
@@ -62,6 +65,8 @@ interface DashboardGridProps {
 }
 
 export const WIDGET_DESCRIPTIONS = {
+  automationCoverage:
+    'Percentage of test scenarios marked as automated among those created in the selected period (UTC) and matching the scenario filters.',
   statistics: 'Summary counts for the selected period and execution: total test runs, passed tests, and failed tests.',
   productQuality:
     'Product quality score derived from issue distribution across categories, weighted by category importance. The score is calculated only when at least 80% of issues are categorized. Category weights are configured in the project settings.',
@@ -83,6 +88,7 @@ interface GridCardProps {
 }
 const GridCard = ({ id, title, description, children, onMeasure, figure, extraHeight }: GridCardProps) => {
   const ref = useRef<HTMLDivElement>(null);
+  const [helpOpen, setHelpOpen] = useState(false);
   const heading = 'dashboard-' + id;
   const inset = figure && id !== 'donut' ? 0 : extraHeight / 2;
   useLayoutEffect(() => {
@@ -113,9 +119,18 @@ const GridCard = ({ id, title, description, children, onMeasure, figure, extraHe
               {title}
             </Text>
           </Flex>
-          <Tooltip content={description} contentProps={{ maxW: '300px' }} positioning={{ placement: 'top' }}>
+          <Tooltip
+            open={helpOpen}
+            onOpenChange={({ open }) => setHelpOpen(open)}
+            closeOnClick={false}
+            content={description}
+            contentProps={{ maxW: '300px' }}
+            positioning={{ placement: 'top' }}
+          >
             <IconButton
               aria-label="About this widget"
+              onClick={() => setHelpOpen(true)}
+              onBlur={() => setHelpOpen(false)}
               variant="ghost"
               size="xs"
               color="fg.muted"
@@ -178,7 +193,21 @@ const DonutChartWidget = ({
   return <DonutChart embedded title="Test runs" metrics={metrics} donutChart={donutChart} />;
 };
 
-export const DashboardGrid = ({ summary, history, period, isLoading }: DashboardGridProps) => {
+export const DashboardGrid = ({
+  projectId,
+  summary,
+  history,
+  period,
+  isLoading,
+  executionError,
+}: DashboardGridProps) => {
+  const [filters, setFilters] = useState<CoverageFilters>({});
+  const [filterProject, setFilterProject] = useState(projectId);
+  // Reset before children render so old IDs are never queried in the new project.
+  if (filterProject !== projectId) {
+    setFilterProject(projectId);
+    setFilters({});
+  }
   // Keep view preferences while a loading or empty state replaces the charts.
   const passRateControls = useChartControls();
   const issuesControls = useChartControls();
@@ -203,6 +232,19 @@ export const DashboardGrid = ({ summary, history, period, isLoading }: Dashboard
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   };
   const widgets: Record<string, [string, string, ReactNode]> = {
+    automationCoverage: [
+      'Automation coverage',
+      WIDGET_DESCRIPTIONS.automationCoverage,
+      projectId && (
+        <AutomationCoverageWidget
+          key={projectId}
+          projectId={projectId}
+          period={period ?? '1'}
+          filters={filters}
+          setFilters={setFilters}
+        />
+      ),
+    ],
     stats: ['Statistics', WIDGET_DESCRIPTIONS.statistics, <StatsWidget summary={summary} history={history} />],
     quality: ['Product quality', WIDGET_DESCRIPTIONS.productQuality, <ProductQualityWidget period={period} />],
     donut: ['Test runs', WIDGET_DESCRIPTIONS.testRuns, <DonutChartWidget summary={summary} history={history} />],
@@ -309,9 +351,13 @@ export const DashboardGrid = ({ summary, history, period, isLoading }: Dashboard
                   title={title}
                   description={description}
                   onMeasure={onMeasure}
-                  figure={!compact && i !== 'quality' && i !== 'stats'}
+                  figure={i !== 'automationCoverage' && !compact && i !== 'quality' && i !== 'stats'}
                 >
-                  {isLoading ? (
+                  {i === 'automationCoverage' ? (
+                    content
+                  ) : executionError ? (
+                    <Text color="fg.muted">Execution data unavailable</Text>
+                  ) : isLoading ? (
                     <Skeleton aria-label="Loading dashboard" h="64px" />
                   ) : empty && i !== 'stats' ? (
                     <NoTestRuns />

@@ -4,7 +4,13 @@
 import type { TestScenario } from '@/redux/apis/generatedApi';
 
 import { SavedScenarioCardTags } from '../../components/ScenarioCardTags';
-import { TestScenarioDetailStateView, TestScenarioForm } from '../../components';
+import {
+  TestScenarioDetailStateView,
+  TestScenarioForm,
+  TestScenarioErrorState,
+  TestScenarioLoadingState,
+  TestScenarioUnavailableState,
+} from '../../components';
 import { ScenarioDraftNavigationGuard } from '../../components/ScenarioDraftNavigationGuard';
 import { useTestScenarioEdit } from './hooks/useTestScenarioEdit';
 import { useTestScenarioEditNavigation } from './hooks/useTestScenarioEditNavigation';
@@ -30,6 +36,14 @@ const ScopedScenarioEditContainer = ({ projectId, scenarioId }: TestScenarioEdit
   return (
     <>
       <ScenarioDraftNavigationGuard dirty={edit.hasUnsavedChanges} allowNavigation={edit.allowNavigation} />
+      {edit.suspended &&
+        (edit.isUnavailable ? (
+          <TestScenarioUnavailableState onBack={() => navigation.navigateBack()} />
+        ) : edit.isError ? (
+          <TestScenarioErrorState onRetry={() => void edit.retry()} onBack={() => navigation.navigateBack()} />
+        ) : (
+          <TestScenarioLoadingState />
+        ))}
       <TestScenarioDetailStateView
         scenario={edit.scenario}
         isLoading={edit.isLoading}
@@ -42,6 +56,7 @@ const ScopedScenarioEditContainer = ({ projectId, scenarioId }: TestScenarioEdit
           <TestScenarioForm
             key={`${projectId}:${scenarioId}`}
             mode="edit"
+            suspended={edit.suspended}
             initialValues={scenario}
             history={scenario}
             {...breadcrumb}

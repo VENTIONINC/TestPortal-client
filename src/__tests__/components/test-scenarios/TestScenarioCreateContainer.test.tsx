@@ -58,6 +58,9 @@ it('submits tag IDs with creation, preserves them on rejection and carries them 
     .mockReturnValue({ unwrap: () => Promise.resolve({ id: 'new', suites: [], tags: [tag] }) });
   render(card());
   fireEvent.change(title(), { target: { value: 'First' } });
+  const flag = screen.getByRole('checkbox', { name: 'Automated' });
+  expect(flag).not.toBeChecked();
+  fireEvent.click(flag);
   fireEvent.click(button('Add tags'));
   fireEvent.click(screen.getByRole('checkbox', { name: 'M1' }));
   fireEvent.click(button('Done'));
@@ -66,13 +69,16 @@ it('submits tag IDs with creation, preserves them on rejection and carries them 
   await screen.findByText('Scenario save failed');
   expect(button('Remove M1')).toBeInTheDocument();
   expect(title()).toHaveValue('First');
+  expect(flag).toBeChecked();
   fireEvent.click(button('Save scenario'));
   await screen.findByText('Scenario created.');
   expect(title()).toHaveValue('');
+  expect(flag).not.toBeChecked();
   expect(button('Remove M1')).toBeInTheDocument();
   fireEvent.change(title(), { target: { value: 'Next' } });
   fireEvent.click(button('Save scenario'));
   await waitFor(() => expect(create).toHaveBeenCalledTimes(3));
+  expect(create.mock.calls.map(([r]) => r.createTestScenarioRequest.isAutomated)).toEqual([true, true, false]);
   for (const [request] of create.mock.calls) {
     expect(request.createTestScenarioRequest.tagIds).toEqual(['milestone']);
   }

@@ -12,6 +12,7 @@ import { matchingTags, tagError, tagNameLengthError } from './tagUtils';
 
 export interface TagPanelProps {
   projectId: string;
+  refetchOnOpen?: boolean;
   counts?: Record<string, number>;
   state: (id: string) => boolean | 'indeterminate';
   onToggle: (tag: ScenarioTagSummary, present: boolean) => void | Promise<void>;
@@ -26,6 +27,7 @@ export interface TagPanelProps {
 
 export function TagPanel({
   projectId,
+  refetchOnOpen,
   state,
   counts,
   selectionSize,
@@ -49,7 +51,7 @@ export function TagPanel({
     isLoading,
     isError,
     refetch,
-  } = useGetApiV2ProjectsByProjectIdScenarioTagsQuery({ projectId });
+  } = useGetApiV2ProjectsByProjectIdScenarioTagsQuery({ projectId }, { refetchOnMountOrArgChange: refetchOnOpen });
   const [search, setSearch] = useState('');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');

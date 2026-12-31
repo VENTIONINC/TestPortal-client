@@ -8,6 +8,7 @@ export const scenarioCloneDraft = (source: TestScenario) => ({
     details: source.details,
     preconditions: source.preconditions,
     testData: source.testData,
+    isAutomated: false,
     priority: source.priority,
     relatedIssueUrl: source.relatedIssueUrl,
   },

@@ -19,6 +19,7 @@ export type TestScenarioEditableValues = Pick<TestScenario, 'title'> &
   Partial<Record<Exclude<TestScenarioEditableField, 'title' | 'priority'>, string | null>> & {
     scenarioKey?: string | null;
   } & {
+    isAutomated?: boolean;
     priority?: TestScenario['priority'] | '' | null;
   };
 

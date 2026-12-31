@@ -131,6 +131,9 @@ export const extendedApi = generatedApi
       getApiV2TestScenarioFolders: {
         providesTags: (_result, _error, arg) => [{ type: 'ScenarioFolders', id: arg.projectId }],
       },
+      getApiV2TestSuitesOptions: {
+        providesTags: (_result, _error, arg) => [{ type: 'ScenarioSuites', id: arg.projectId }],
+      },
       getApiV2TestSuites: {
         providesTags: (_result, _error, arg) => [{ type: 'ScenarioSuites', id: arg.projectId }],
       },
@@ -139,6 +142,9 @@ export const extendedApi = generatedApi
       },
       getApiV2TestScenariosAuthors: {
         providesTags: (_result, _error, arg) => [TAGS.TestScenario, scenarioCatalogTag(arg.projectId)],
+      },
+      getApiV2TestScenariosAutomationCoverage: {
+        providesTags: (_result, _error, arg) => [scenarioCatalogTag(arg.projectId)],
       },
       getApiV2TestScenariosPriorityCounts: {
         providesTags: (_result, _error, arg) => [TAGS.TestScenario, scenarioCatalogTag(arg.projectId)],
@@ -508,6 +514,7 @@ export const {
   usePostApiV2TestScenarioFoldersRestorationMutation,
   usePostApiV2TestScenariosFolderRestorationMutation,
   useGetApiV2TestSuitesQuery,
+  useGetApiV2TestSuitesOptionsQuery,
   usePostApiV2TestSuitesMutation,
   useGetApiV2TestSuitesBySuiteIdQuery,
   usePatchApiV2TestSuitesBySuiteIdMutation,
@@ -519,6 +526,7 @@ export const {
   usePostApiV2TestSuitesMovesMutation,
   usePostApiV2TestSuitesMoveRestorationMutation,
   usePutApiV2TestSuitesBySuiteIdMembersOrderMutation,
+  useGetApiV2TestScenariosAutomationCoverageQuery,
   useGetApiV2TestScenariosPriorityCountsQuery,
   usePatchApiV2TestScenariosBulkFolderMutation,
   usePostApiV2ManualTestRunsMutation,

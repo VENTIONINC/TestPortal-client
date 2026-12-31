@@ -16,6 +16,7 @@ vi.mock('@/redux/apis/generatedApi', async (importOriginal) => {
 const mockedDetailQuery = vi.mocked(useGetApiV2TestScenariosByScenarioIdQuery);
 
 const scenario: TestScenario = {
+  isAutomated: false,
   revision: 1,
   tags: [],
   suites: [],
